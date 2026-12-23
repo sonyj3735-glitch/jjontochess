@@ -181,7 +181,8 @@
       top4,
       winRate,
       pickRate,
-      tier: comp.liveMatchedGames >= 15 ? calcTierGrade(avgPlace, top4) : (comp.tier || calcTierGrade(avgPlace, top4)),
+      /* 19개 정석 덱 티어(S 4개 · A 7개 · B 8개) 고정 유지 */
+      tier: comp.tier || calcTierGrade(avgPlace, top4),
     };
   }
 
