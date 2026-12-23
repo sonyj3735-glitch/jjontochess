@@ -176,15 +176,16 @@ foreach ($f in $friends) {
       $losses = [int]$ranked.losses
     }
 
-    # 최근 8게임 조회 (공유 매치 캐시로 API 호출 최소화)
-    $matchIds = Invoke-RiotApi "https://asia.api.riotgames.com/tft/match/v1/matches/by-puuid/$encPuuid/ids?count=8"
-    $recent = New-Object System.Collections.ArrayList
+    # 최근 20게임 중 19시즌 솔로 랭크(queue_id 1100, tft_set_number 19) 최대 10판만 조회
+    $matchIds = Invoke-RiotApi "https://asia.api.riotgames.com/tft/match/v1/matches/by-puuid/$encPuuid/ids?count=20"
     $rankedRecent = New-Object System.Collections.ArrayList
+    $recentBoards = New-Object System.Collections.ArrayList
     $traitCount = @{}
     $itemCount = @{}
     $lastUnits = @()
 
     foreach ($mid in $matchIds) {
+      if ($rankedRecent.Count -ge 10) { break }
       try {
         if ($matchCache.ContainsKey($mid)) {
           $m = $matchCache[$mid]
@@ -192,31 +193,29 @@ foreach ($f in $friends) {
           $m = Invoke-RiotApi "https://asia.api.riotgames.com/tft/match/v1/matches/$([System.Uri]::EscapeDataString($mid))"
           $matchCache[$mid] = $m
         }
+        if ([int]$m.info.queue_id -ne 1100 -or [int]$m.info.tft_set_number -ne 19) { continue }
         $me = $null
         foreach ($p in $m.info.participants) {
           if ($p.puuid -eq $puuid) { $me = $p; break }
         }
         if ($me -and $me.placement) {
           $pl = [int]$me.placement
-          [void]$recent.Add($pl)
-          if ([int]$m.info.queue_id -eq 1100) {
-            [void]$rankedRecent.Add($pl)
-          }
+          [void]$rankedRecent.Add($pl)
           foreach ($tr in $me.traits) {
-            if ([int]$tr.tier_current -ge 1) {
-              $tname = ([string]$tr.name) -replace '^TFT\d+_', '' -replace '^Set\d+_', ''
-              if ($traitCount.ContainsKey($tname)) {
-                $traitCount[$tname] = $traitCount[$tname] + 1
-              } else {
-                $traitCount[$tname] = 1
+            if ([int]$tr.tier_current -ge 1 -and ([string]$tr.name) -notmatch 'UniqueTrait') {
+              $tname = ([string]$tr.name) -replace '^DA_19_|^DA_|^TFT\d+_|^Set\d+_', '' -replace '19$', ''
+              if ($tname) {
+                if ($traitCount.ContainsKey($tname)) { $traitCount[$tname] = $traitCount[$tname] + 1 }
+                else { $traitCount[$tname] = 1 }
               }
             }
           }
-          # 선호 아이템 집계 + 가장 최근 판(첫 매치) 챔피언(별레벨·장착아이템 포함) 추출
           if ($me.units) {
+            $bNames = @($me.units | Where-Object { $_.character_id } | ForEach-Object { [string]$_.character_id })
+            if ($bNames.Count -gt 0) { [void]$recentBoards.Add($bNames) }
             if ($lastUnits.Count -eq 0) {
               $uList = New-Object System.Collections.ArrayList
-              foreach ($u in ($me.units | Sort-Object -Property rarity -Descending)) {
+              foreach ($u in ($me.units | Sort-Object -Property rarity)) {
                 if ($u.character_id) {
                   $uItems = @()
                   if ($u.itemNames) {
@@ -249,19 +248,28 @@ foreach ($f in $friends) {
       }
     }
 
-    $statSource = if ($rankedRecent.Count -ge 3) { $rankedRecent } else { $recent }
-    $totalGames = $wins + $losses
-    $top4Rate = 0
-    $winRate = 0
-    $avgPlace = 0
-    if ($statSource.Count -gt 0) {
-      $top4Cnt = ($statSource | Where-Object { $_ -le 4 }).Count
-      $winCnt = ($statSource | Where-Object { $_ -eq 1 }).Count
-      $sumPl = ($statSource | Measure-Object -Sum).Sum
-      $top4Rate = [Math]::Round(($top4Cnt / $statSource.Count) * 100, 1)
-      $winRate = [Math]::Round(($winCnt / $statSource.Count) * 100, 1)
-      $avgPlace = [Math]::Round($sumPl / $statSource.Count, 2)
+    if ($rankedRecent.Count -eq 0) {
+      $obj = [ordered]@{
+        id = [string]$f.id; name = $displayName; riotId = $riotId; tag = $tag
+        tier = "UNRANKED"; division = ""; lp = 0; games = 0; wins = 0; losses = 0
+        top4Rate = 0; winRate = 0; avgPlace = 0; favoriteComp = ""
+        mainItems = @(); lastUnits = @(); recentBoards = @(); recent = @()
+        noSet19Ranked = $true
+        memo = "19시즌 랭크 게임 전적이 없습니다"
+        fetchedOk = $true
+      }
+      [void]$results.Add($obj)
+      Write-Host "  완료: 19시즌 랭크 게임 전적 없음" -ForegroundColor DarkYellow
+      continue
     }
+
+    $totalGames = $wins + $losses
+    $top4Cnt = ($rankedRecent | Where-Object { $_ -le 4 }).Count
+    $winCnt = ($rankedRecent | Where-Object { $_ -eq 1 }).Count
+    $sumPl = ($rankedRecent | Measure-Object -Sum).Sum
+    $top4Rate = [Math]::Round(($top4Cnt / $rankedRecent.Count) * 100, 1)
+    $winRate = [Math]::Round(($winCnt / $rankedRecent.Count) * 100, 1)
+    $avgPlace = [Math]::Round($sumPl / $rankedRecent.Count, 2)
 
     $favTrait = ""
     if ($traitCount.Count -gt 0) {
@@ -282,7 +290,7 @@ foreach ($f in $friends) {
       tier = $tier
       division = $division
       lp = $lp
-      games = if ($totalGames -gt 0) { $totalGames } else { $recent.Count }
+      games = if ($totalGames -gt 0) { $totalGames } else { $rankedRecent.Count }
       wins = $wins
       losses = $losses
       top4Rate = $top4Rate
@@ -291,8 +299,10 @@ foreach ($f in $friends) {
       favoriteComp = $favTrait
       mainItems = $topItems
       lastUnits = $lastUnits
-      recent = @($recent)
-      memo = "Riot API 실시간 전적 (최근 $($statSource.Count)게임 기준)"
+      recentBoards = @($recentBoards)
+      recent = @($rankedRecent)
+      noSet19Ranked = $false
+      memo = "19시즌 랭크 게임 기준 (최근 $($rankedRecent.Count)판 집계)"
       fetchedOk = $true
     }
     [void]$results.Add($obj)

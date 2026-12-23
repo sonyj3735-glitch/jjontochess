@@ -1,0 +1,105 @@
+/* 덱 찾기 탭. 색과 글꼴은 styles.css의 변수를 그대로 쓴다 */
+.df h2 { margin: 22px 0 10px; font-size: 16px; }
+.df h3 { margin: 14px 0 8px; font-size: 13px; color: var(--text-sub); }
+.df-pick > h2:first-child, .df-out > h2, .df-result-head h2 { margin-top: 0; }
+.df button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.df-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.df-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.df-lead, .df-note { margin: 4px 0 0; color: var(--text-sub); font-size: 14px; }
+.df-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+
+.df-quick { display: flex; align-items: center; gap: 10px; }
+.df-quick label { flex-shrink: 0; font-size: 14px; font-weight: 700; }
+.df-quick .input { flex: 1; min-width: 0; min-height: 44px; font-size: 16px; }
+.df-quick .btn { min-height: 44px; }
+.df-msg { min-height: 21px; margin: 6px 0 0; font-size: 13.5px; color: var(--amber); }
+
+/* 높이를 고정해 고른 것이 늘어도 아래 버튼이 밀리지 않게 한다 */
+.df-hand { display: flex; align-items: center; gap: 6px; height: 44px; margin: 2px 0 18px; padding: 0 2px; overflow-x: auto; scrollbar-width: thin; }
+.df-hand > span { font-size: 13px; color: var(--text-muted); }
+.df-hand button { flex-shrink: 0; min-height: 32px; padding: 0 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-surface-3); font-size: 13px; cursor: pointer; }
+.df-hand button:hover { background: var(--bg-hover); }
+.df-hand i { margin-left: 6px; font-style: normal; color: var(--text-muted); }
+
+.df-pick-btn { position: relative; border: 0; background: none; font-size: 12px; color: var(--text-sub); cursor: pointer; }
+.df-pick-btn b { color: var(--gold); }
+.df-pick-btn[aria-pressed="true"] { color: var(--gold); font-weight: 700; }
+
+.df-parts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.df-part { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px 6px 8px; background: var(--bg-surface); border: 1px solid var(--border); border-radius: 8px; text-align: left; }
+.df-part:hover { background: var(--bg-hover); }
+.df-part[aria-pressed="true"] { border-color: var(--gold); }
+.df-part img { width: 32px; height: 32px; border-radius: 4px; }
+.df-part span { flex: 1; min-width: 0; line-height: 1.25; word-break: keep-all; }
+.df-part b { font-size: 18px; }
+
+.df-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 8px 6px; margin-bottom: 12px; }
+.df-item, .df-champ { --cost: transparent; display: flex; flex-direction: column; justify-content: flex-start; padding: 0; }
+.df-champ.cost-1 { --cost: #8592a6; }
+.df-champ.cost-2 { --cost: #22c55e; }
+.df-champ.cost-3 { --cost: #38bdf8; }
+.df-champ.cost-4 { --cost: #c084fc; }
+.df-champ.cost-5, .df-champ.cost-7 { --cost: #f59e0b; }
+.df-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--cost); border-radius: 6px; opacity: 0.62; }
+.df-item img { width: 44px; margin: 0 auto; opacity: 0.85; }
+.df-item span { display: block; margin-top: 3px; line-height: 1.25; word-break: keep-all; }
+.df-champ span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.7; }
+.df-grid button:hover img { opacity: 1; }
+.df-grid [aria-pressed="true"] img { opacity: 1; box-shadow: 0 0 0 2px var(--bg-base), 0 0 0 4px var(--gold); }
+.df-grid b { position: absolute; top: 0; right: 2px; padding: 0 5px; border-radius: 4px; background: var(--bg-base); font-size: 14px; }
+.df-grid b:empty { display: none; }
+
+.df-levels { display: flex; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.df-levels button { flex: 1; min-height: 44px; padding: 0; border: 0; background: var(--bg-surface); font-weight: 700; cursor: pointer; }
+.df-levels button + button { border-left: 1px solid var(--border); }
+.df-levels button:hover { background: var(--bg-hover); }
+.df-levels button[aria-pressed="true"] { background: var(--gold); color: var(--bg-base); }
+.df-levels span { margin-left: 1px; font-size: 12px; font-weight: 500; }
+
+.df-out { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; scroll-margin-top: 140px; outline: none; }
+.df-results { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+.df-results .df-result { padding: 14px 0 16px; border-bottom: 1px solid var(--border); }
+.df-result-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-bottom: 6px; }
+.df-result-head h2, .df-result-head h3 { margin: 0; font-size: 19px; color: var(--text-main); }
+.df-result-head span { font-size: 13px; color: var(--text-sub); }
+.df-why { margin: 0 0 12px; font-size: 13.5px; }
+.df-why > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); padding: 3px 0; }
+.df-why dt { color: var(--text-muted); }
+.df-why dd { margin: 0; word-break: keep-all; }
+.df-tagitem { display: inline-flex; align-items: center; gap: 5px; margin: 0 12px 4px 0; }
+.df-tagitem img { width: 22px; height: 22px; border-radius: 4px; }
+.df-tagitem small { color: var(--text-muted); font-size: 12px; }
+.df-plan { margin: 12px 0; font-size: 14.5px; white-space: pre-line; word-break: keep-all; }
+.df .hex-board-stage { --hex-w: 58px; --hex-h: 67px; --hex-gap: 5px; border-radius: 8px; }
+/* styles.css의 좁은 화면용 고정 크기를 이 탭 안에서만 푼다 */
+.df .hex-slot { width: var(--hex-w); height: var(--hex-h); }
+.df .hex-row.offset { margin-left: 0; }
+.df .hex-slot.occupied { cursor: default; }
+.df .hex-slot.occupied:not(.df-own) .hex-portrait { opacity: 0.55; }
+.df-jump { display: none; }
+
+/* 작은 창: 제목을 빼고 바로 쓰는 부분만 */
+.df-pip { padding: 12px; }
+.df-pip .df-title, .df-pip [data-df-pop], .df-pip [data-df-guide], .df-pip .df-quick label { display: none; }
+.df-pip .df-top { justify-content: flex-end; margin-bottom: 8px; }
+.df-pip .df-out { scroll-margin-top: 12px; }
+
+/* 휴대폰에서 상단 메뉴가 33px로 줄어들어 탭을 누를 수 없던 문제: 메뉴에 한 줄을 다 준다 */
+@media (max-width: 980px) {
+  .main-nav { flex-basis: 100%; }
+}
+@media (max-width: 900px) {
+  .df-layout { grid-template-columns: minmax(0, 1fr); }
+  .df-parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .df-out { position: static; max-height: none; overflow: visible; }
+  .df-pinned .df-out { order: -1; }
+  .df { padding-bottom: 56px; }
+  .df-jump:not(:empty) { position: fixed; z-index: 40; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg-surface-2); border-top: 1px solid var(--border-strong); font-weight: 700; }
+}
+@media (max-width: 480px) {
+  .df-quick label { display: none; }
+  .df .hex-board-stage { --hex-w: 42px; --hex-h: 49px; --hex-gap: 3px; padding: 16px 4px; }
+  .df .hex-row + .hex-row { margin-top: -8px; }
+  .df .hex-champ-name { font-size: 10px; bottom: 5px; }
+  .df .hex-item-img { width: 14px; height: 14px; }
+}

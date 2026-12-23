@@ -1,0 +1,165 @@
+/* 세트 19 챔피언 94명 공식 라이엇 Data Dragon (16.24.1) 초상화 URL (세라핀 포함 100%) */
+window.TFT_PORTRAITS = {
+    "아리":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_19_Ahri.png",
+    "아칼리 (True Damage)":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Akali_TrueDamage19.png",
+    "아칼리 (K/DA)":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_AkaliKDA19.png",
+    "알리스타":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Alistar19.png",
+    "알룬":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Alune19.png",
+    "아무무":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Amumu19.png",
+    "애니":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Annie19.png",
+    "아펠리오스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aphelios19.png",
+    "애쉬":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ashe19.png",
+    "오로라":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Aurora19.png",
+    "바드":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Bard19.png",
+    "내셔 남작":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_BaronNashor19.png",
+    "브라움":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Braum19.png",
+    "브라이어":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Briar19.png",
+    "카밀":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Camille19.png",
+    "드레이븐":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Draven19.png",
+    "문도 박사":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_DrMundo19.png",
+    "에코":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ekko19.png",
+    "엘리스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Elise19.png",
+    "이블린":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Evelynn19.png",
+    "이즈리얼":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ezreal19.png",
+    "갈리오":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Galio19.png",
+    "가렌":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Garen19.png",
+    "나르":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gnar19.png",
+    "그라가스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gragas19.png",
+    "그레이브즈":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Graves19.png",
+    "그웬":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Gwen19.png",
+    "일라오이":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Illaoi19.png",
+    "잔나":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Janna19.png",
+    "잭스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jax19.png",
+    "진":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jhin19.png",
+    "징크스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Jinx19.png",
+    "카이사":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kaisa19.png",
+    "카서스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Karthus19.png",
+    "카타리나":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Katarina19.png",
+    "케일":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayle19.png",
+    "케인":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kayn19.png",
+    "케넨":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kennen19.png",
+    "코부코":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Kobuko19.png",
+    "크산테":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_KSante19.png",
+    "리 신":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_LeeSin19.png",
+    "레오나":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Leona19.png",
+    "릴리아":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lillia19.png",
+    "로크":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Locke19.png",
+    "루시안":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lucian19.png",
+    "룰루":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lulu19.png",
+    "럭스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Lux19.png",
+    "말자하":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Malzahar19.png",
+    "멜":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mel19.png",
+    "미스 포츈":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_MissFortune19.png",
+    "모데카이저":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Mordekaiser19.png",
+    "나서스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nasus19.png",
+    "니코":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Neeko19.png",
+    "니달리":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nidalee19.png",
+    "누누와 윌럼프":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Nunu19.png",
+    "올라프":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Olaf19.png",
+    "파이크":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Pyke19.png",
+    "키아나":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Qiyana19.png",
+    "라칸":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Rakan19.png",
+    "렐":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Rell19.png",
+    "레나타 글라스크":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_RenataGlasc19.png",
+    "레넥톤":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Renekton19.png",
+    "사미라":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Samira19.png",
+    "세나":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Senna19.png",
+    "세트":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sett19.png",
+    "쉬바나":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Shyvana19.png",
+    "스미치":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Smeech19.png",
+    "소나":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png",
+    "스웨인":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Swain19.png",
+    "신드라":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Syndra19.png",
+    "탈리야":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taliyah19.png",
+    "타릭":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Taric19.png",
+    "티모":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Teemo19.png",
+    "쓰레쉬":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Thresh19.png",
+    "티버":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tibbers19.png",
+    "트리스타나":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Tristana19.png",
+    "트위스티드 페이트":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_TwistedFate19.png",
+    "바루스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Varus19.png",
+    "베인":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vayne19.png",
+    "바이":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vi19.png",
+    "비에고":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Viego19.png",
+    "블라디미르":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Vladimir19.png",
+    "오공":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Wukong19.png",
+    "자야":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Xayah19.png",
+    "야스오":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yasuo19.png",
+    "요네":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yone19.png",
+    "요릭":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yorick19.png",
+    "유나라":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yunara19.png",
+    "유미":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Yuumi19.png",
+    "자크":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zac19.png",
+    "제리":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zeri19.png",
+    "직스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ziggs19.png",
+    "조이":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
+    "세라핀":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png"
+};
+
+/* 세라핀 3단계 진화 전용 초상화·시너지 정보 (3성 0개: 인디 / 1~3개: 떠오르는 별 / 4개 이상: 슈퍼스타) */
+window.TFT_SERAPHINE_FORMS = {
+  indie: {
+    key: "indie",
+    traitName: "인디",
+    label: "인디",
+    minThreeStars: 0,
+    img: "https://cdn.metatft.com/file/metatft/champions/da_seraphineindie19.png",
+    fallback: "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Seraphine_1.jpg",
+    icon: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_IndieTrait.png",
+    desc: "전투 후 새로운 추종자를 끌어모아 무작위 챔피언 1명을 제공합니다. 대상에게 음파를 연속 발사해 마법 피해를 입힙니다."
+  },
+  rising: {
+    key: "rising",
+    traitName: "떠오르는 별",
+    label: "떠오르는 별",
+    minThreeStars: 1,
+    img: "https://cdn.metatft.com/file/metatft/champions/da_seraphinerisingstar19.png",
+    fallback: "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Seraphine_2.jpg",
+    icon: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_RisingStarTrait.png",
+    desc: "3성 챔피언 1명 이상 달성 시 진화! 특별 구독자 보상을 제공하고, 주변 적에게 추가 음파 6개를 발사합니다."
+  },
+  superstar: {
+    key: "superstar",
+    traitName: "슈퍼스타",
+    label: "슈퍼스타",
+    minThreeStars: 4,
+    img: "https://cdn.metatft.com/file/metatft/champions/da_seraphinesuperstar19.png",
+    fallback: "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Seraphine_3.jpg",
+    icon: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
+    desc: "3성 챔피언 4명 이상 달성 시 최종 진화! 대형 구독자 보상과 함께 스킬 사용 시 모든 적에게 고음 광역 마법 피해를 날립니다."
+  }
+};
+
+/* 소나 프로듀서 5개 밴드 전용 초상화 (HEARTSTEEL · Ionic Spark · K/DA · 펜타킬 · True Damage) */
+window.TFT_SONA_FORMS = {
+  base: {
+    band: "",
+    label: "기본 (DJ 소나)",
+    img: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png"
+  },
+  "HEARTSTEEL": {
+    band: "HEARTSTEEL",
+    label: "HEARTSTEEL",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_heartsteel.png"
+  },
+  "Ionic Spark": {
+    band: "Ionic Spark",
+    label: "Ionic Spark",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_ionicspark.png"
+  },
+  "K/DA": {
+    band: "K/DA",
+    label: "K/DA",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_kda.png"
+  },
+  "펜타킬": {
+    band: "펜타킬",
+    label: "펜타킬",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_pentakill.png"
+  },
+  "True Damage": {
+    band: "True Damage",
+    label: "True Damage",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_truedamage.png"
+  }
+};

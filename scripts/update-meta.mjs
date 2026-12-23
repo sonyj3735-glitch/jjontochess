@@ -99,6 +99,7 @@ const TRAIT_KO = {
 const resolveChamp = (id) => {
   if (!id) return '';
   if (/seraphine/i.test(String(id))) return '세라핀';
+  if (/sona/i.test(String(id))) return '소나';
   const raw = String(id).toLowerCase();
   if (champNameByKey.has(raw)) return champNameByKey.get(raw);
   const clean = String(id).replace(/^DA_|^TFT\d+_|^19_|19$|_19_/g, '').toLowerCase();

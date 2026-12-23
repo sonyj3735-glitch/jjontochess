@@ -70,36 +70,40 @@ async function fetchFriendStats(friend) {
   const losses = ranked?.losses || 0;
 
   const matchIds = await fetchJson(
-    `https://${REGION}.api.riotgames.com/tft/match/v1/matches/by-puuid/${encodeURIComponent(puuid)}/ids?count=8`
+    `https://${REGION}.api.riotgames.com/tft/match/v1/matches/by-puuid/${encodeURIComponent(puuid)}/ids?count=20`
   );
 
-  const recent = [];
   const rankedRecent = [];
   const traitCounts = {};
   const itemCounts = {};
+  const recentBoards = [];
   let lastUnits = [];
 
   for (const mid of matchIds || []) {
+    if (rankedRecent.length >= 10) break;
     try {
       let m = matchCache.get(mid);
       if (!m) {
         m = await fetchJson(`https://${REGION}.api.riotgames.com/tft/match/v1/matches/${encodeURIComponent(mid)}`);
         matchCache.set(mid, m);
       }
+      /* 19시즌 솔로 랭크 게임(queue_id 1100, tft_set_number 19)만 집계 */
+      if (Number(m.info?.queue_id) !== 1100 || Number(m.info?.tft_set_number) !== 19) continue;
       const me = m.info?.participants?.find((p) => p.puuid === puuid);
       if (me?.placement) {
-        recent.push(me.placement);
-        if (m.info?.queue_id === 1100) rankedRecent.push(me.placement);
+        rankedRecent.push(me.placement);
         for (const tr of me.traits || []) {
-          if (tr.tier_current >= 1) {
-            const clean = String(tr.name || '').replace(/^TFT\d+_/, '').replace(/^Set\d+_/, '');
-            traitCounts[clean] = (traitCounts[clean] || 0) + 1;
+          if (tr.tier_current >= 1 && !/UniqueTrait/i.test(String(tr.name || ''))) {
+            const clean = String(tr.name || '').replace(/^DA_19_|^DA_|^TFT\d+_|^Set\d+_/g, '').replace(/19$/, '');
+            if (clean) traitCounts[clean] = (traitCounts[clean] || 0) + 1;
           }
         }
         if (Array.isArray(me.units) && me.units.length) {
+          const boardNames = me.units.map((u) => String(u.character_id || '')).filter(Boolean);
+          if (boardNames.length) recentBoards.push(boardNames);
           if (lastUnits.length === 0) {
             lastUnits = [...me.units]
-              .sort((a, b) => (Number(b.rarity) || 0) - (Number(a.rarity) || 0))
+              .sort((a, b) => (Number(a.rarity) || 0) - (Number(b.rarity) || 0))
               .filter((u) => u.character_id)
               .map((u) => ({
                 name: String(u.character_id),
@@ -125,10 +129,36 @@ async function fetchFriendStats(friend) {
     }
   }
 
-  const statSource = rankedRecent.length >= 3 ? rankedRecent : recent;
-  const top4Count = statSource.filter((p) => p <= 4).length;
-  const winCount = statSource.filter((p) => p === 1).length;
-  const avgPlace = statSource.length ? statSource.reduce((a, b) => a + b, 0) / statSource.length : 0;
+  const hasSet19Ranked = rankedRecent.length > 0;
+  if (!hasSet19Ranked) {
+    return {
+      id: friend.id || `f_${friend.riotId}_${friend.tag}`,
+      name: friend.name || friend.riotId,
+      riotId: friend.riotId,
+      tag: friend.tag,
+      tier: 'UNRANKED',
+      division: '',
+      lp: 0,
+      games: 0,
+      wins: 0,
+      losses: 0,
+      top4Rate: 0,
+      winRate: 0,
+      avgPlace: 0,
+      favoriteComp: '',
+      mainItems: [],
+      lastUnits: [],
+      recentBoards: [],
+      recent: [],
+      noSet19Ranked: true,
+      memo: '19시즌 랭크 게임 전적이 없습니다',
+      fetchedOk: true,
+    };
+  }
+
+  const top4Count = rankedRecent.filter((p) => p <= 4).length;
+  const winCount = rankedRecent.filter((p) => p === 1).length;
+  const avgPlace = rankedRecent.reduce((a, b) => a + b, 0) / rankedRecent.length;
   const topTrait = Object.entries(traitCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
   const topItems = Object.entries(itemCounts).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
   const totalGames = wins + losses;
@@ -141,17 +171,19 @@ async function fetchFriendStats(friend) {
     tier,
     division,
     lp,
-    games: totalGames > 0 ? totalGames : recent.length,
+    games: totalGames > 0 ? totalGames : rankedRecent.length,
     wins,
     losses,
-    top4Rate: statSource.length ? Number(((top4Count / statSource.length) * 100).toFixed(1)) : 0,
-    winRate: statSource.length ? Number(((winCount / statSource.length) * 100).toFixed(1)) : 0,
+    top4Rate: Number(((top4Count / rankedRecent.length) * 100).toFixed(1)),
+    winRate: Number(((winCount / rankedRecent.length) * 100).toFixed(1)),
     avgPlace: Number(avgPlace.toFixed(2)),
     favoriteComp: topTrait,
     mainItems: topItems,
     lastUnits,
-    recent,
-    memo: `Riot API 실시간 전적 (최근 ${statSource.length}게임 기준)`,
+    recentBoards,
+    recent: rankedRecent,
+    noSet19Ranked: false,
+    memo: `19시즌 랭크 게임 기준 (최근 ${rankedRecent.length}판 집계)`,
     fetchedOk: true,
   };
 }

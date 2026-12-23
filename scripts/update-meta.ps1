@@ -127,6 +127,7 @@ function Resolve-TraitName([string]$rawTrait) {
 function Resolve-ChampName([string]$charId) {
   if ([string]::IsNullOrWhiteSpace($charId)) { return "" }
   if ($charId -match 'Seraphine') { return "세라핀" }
+  if ($charId -match 'Sona') { return "소나" }
   $raw = $charId.ToLower()
   if ($champNameByKey.ContainsKey($raw)) { return $champNameByKey[$raw] }
   $clean = ($charId -replace '^DA_|^TFT\d+_|^19_|19$|_19_', '').ToLower()
