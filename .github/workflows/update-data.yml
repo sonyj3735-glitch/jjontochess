@@ -2,15 +2,21 @@ name: Update TFT Data Automatically
 
 on:
   schedule:
-    - cron: '*/30 * * * *'
-  workflow_dispatch:
+    # 정각(00분)·30분 혼잡을 피해 매시 11·31·51분 실행 (하루 약 6만+ 보드 누적)
+    - cron: '11,31,51 * * * *'
+  workflow_dispatch: # GitHub Actions 탭에서 버튼 클릭으로 즉시 수동 실행 가능
 
 permissions:
   contents: write
 
+concurrency:
+  group: tft-data-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -18,7 +24,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v5
         with:
-          node-version: '24'
+          node-version: '22'
 
       - name: Update friends ranking (Riot API)
         env:
@@ -29,6 +35,7 @@ jobs:
         continue-on-error: true
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+          META_MATCHES_PER_TIER: '12'
         run: node scripts/update-meta.mjs
 
       - name: Update YouTube tips (Free RSS)
