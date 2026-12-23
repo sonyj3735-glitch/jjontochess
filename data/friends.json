@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 23. PM 7:42:33 KST",
+  "updatedAt": "2026. 12. 23. PM 9:45:51 KST",
   "source": "riot_api",
   "friends": [
     {
@@ -111,70 +111,71 @@
       "tag": "자살안함",
       "tier": "PLATINUM",
       "division": "IV",
-      "lp": 8,
-      "games": 79,
-      "wins": 44,
-      "losses": 35,
+      "lp": 50,
+      "games": 82,
+      "wins": 45,
+      "losses": 37,
       "top4Rate": 28.6,
-      "winRate": 0,
-      "avgPlace": 5.29,
-      "favoriteComp": "DA_Heartsteel19",
+      "winRate": 14.3,
+      "avgPlace": 5.43,
+      "favoriteComp": "DA_Juggernaut19",
       "mainItems": [
-        "DA_HandOfJustice",
-        "DA_GuinsoosRageblade",
-        "DA_GargoyleStoneplate"
+        "DA_GargoyleStoneplate",
+        "DA_StrikersFlail",
+        "DA_SpearOfShojin"
       ],
       "lastUnits": [
         {
-          "name": "DA_Pyke19",
+          "name": "DA_TwistedFate19",
+          "stars": 1,
+          "items": []
+        },
+        {
+          "name": "DA_Rell19",
           "stars": 1,
           "items": []
         },
         {
           "name": "DA_Vayne19",
           "stars": 2,
-          "items": [
-            "DA_KrakensFury",
-            "DA_GuinsoosRageblade",
-            "DA_GiantSlayer"
-          ]
-        },
-        {
-          "name": "DA_Yorick19",
-          "stars": 2,
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_BrambleVest"
-          ]
-        },
-        {
-          "name": "DA_Zac19",
-          "stars": 2,
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_WarmogsArmor",
-            "DA_SpiritVisage"
-          ]
+          "items": []
         },
         {
           "name": "DA_Braum19",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "DA_Draven19",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "DA_Kaisa19",
-          "stars": 1,
+          "stars": 2,
           "items": [
-            "DA_GuinsoosRageblade"
+            "DA_SunfireCape"
           ]
         },
         {
-          "name": "DA_Gnar19",
+          "name": "DA_Kaisa19",
+          "stars": 3,
+          "items": [
+            "DA_KrakensFury",
+            "DA_GiantSlayer",
+            "DA_Quicksilver"
+          ]
+        },
+        {
+          "name": "DA_Draven19",
+          "stars": 3,
+          "items": [
+            "DA_SpearOfShojin",
+            "DA_InfinityEdge",
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "name": "DA_Swain19",
+          "stars": 3,
+          "items": [
+            "DA_DragonsClaw",
+            "DA_Evenshroud",
+            "DA_SunfireCape"
+          ]
+        },
+        {
+          "name": "DA_Illaoi19",
           "stars": 2,
           "items": []
         },
@@ -185,14 +186,14 @@
         }
       ],
       "recent": [
+        1,
+        5,
+        8,
         5,
         8,
         7,
         4,
-        1,
-        2,
-        5,
-        6
+        1
       ],
       "memo": "Riot API 실시간 전적 (최근 7게임 기준)",
       "fetchedOk": true
@@ -204,81 +205,87 @@
       "tag": "blue",
       "tier": "GOLD",
       "division": "III",
-      "lp": 38,
-      "games": 16,
+      "lp": 0,
+      "games": 18,
       "wins": 10,
-      "losses": 6,
-      "top4Rate": 75,
+      "losses": 8,
+      "top4Rate": 50,
       "winRate": 37.5,
-      "avgPlace": 2.88,
-      "favoriteComp": "DA_Juggernaut19",
+      "avgPlace": 3.75,
+      "favoriteComp": "DA_Choreographer19",
       "mainItems": [
+        "DA_GuinsoosRageblade",
         "DA_GargoyleStoneplate",
-        "DA_SpiritVisage",
-        "DA_GuinsoosRageblade"
+        "DA_InfinityEdge"
       ],
       "lastUnits": [
         {
-          "name": "DA_Nunu19",
+          "name": "DA_Aphelios19",
           "stars": 1,
-          "items": [
-            "DA_AdaptiveHelm",
-            "DA_Component_ChainVest"
-          ]
+          "items": []
         },
         {
-          "name": "DA_KSante19",
+          "name": "DA_MissFortune19",
           "stars": 2,
           "items": [
-            "DA_SpiritVisage",
-            "DA_Crownguard",
-            "DA_Evenshroud"
+            "DA_InfinityEdge",
+            "DA_GuinsoosRageblade",
+            "DA_LastWhisper"
           ]
         },
         {
-          "name": "DA_Bard19",
+          "name": "DA_Garen19",
           "stars": 2,
           "items": [
-            "DA_Bard19_UniqueItem"
+            "DA_GargoyleStoneplate",
+            "DA_Component_GiantsBelt",
+            "DA_SteraksGage"
           ]
         },
         {
-          "name": "DA_Renekton19",
-          "stars": 3,
+          "name": "DA_Yone19",
+          "stars": 2,
           "items": [
-            "DA_SteraksGage",
-            "DA_Artifact_TitanicHydra",
-            "DA_EdgeOfNight"
+            "DA_TitansResolve",
+            "DA_HandOfJustice",
+            "DA_Bloodthirster"
           ]
         },
         {
-          "name": "DA_Jax19",
+          "name": "DA_Yasuo19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Ashe19",
-          "stars": 3,
-          "items": [
-            "DA_GuinsoosRageblade",
-            "DA_KrakensFury"
-          ]
+          "name": "DA_Briar19",
+          "stars": 2,
+          "items": []
         },
         {
-          "name": "DA_Taric19",
-          "stars": 1,
+          "name": "DA_Viego19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Camille19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Kayn19",
+          "stars": 2,
           "items": []
         }
       ],
       "recent": [
+        5,
+        8,
         6,
         3,
         1,
         1,
         5,
-        1,
-        3,
-        3
+        1
       ],
       "memo": "Riot API 실시간 전적 (최근 8게임 기준)",
       "fetchedOk": true
