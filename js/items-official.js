@@ -1,4 +1,4 @@
-/* Riot 공식 TFT 아이템 + 세트 19 상징(20종) 데이터 */
+/* 세트 19 공식 아이템 도감 데이터 (완성 39 · 찬란한 36 · 유물 41 · 상징 20 · 재료 10) */
 window.TFT_OFFICIAL_ITEMS = {
     "updatedAt":  "2026-12-23 15:18 KST",
     "source":  "CommunityDragon (세트 19 전수 점검 완료)",
@@ -206,7 +206,7 @@ window.TFT_OFFICIAL_ITEMS = {
                                      "연습용 장갑"
                                  ],
                       "stats":  "공격력 +35%, 치명타 확률 +35%",
-                      "effect":  "정밀을 얻습니다.",
+                      "effect":  "스킬에 치명타가 적용될 수 있습니다. 이미 스킬에 치명타가 적용될 수 있다면 대신 치명타 피해량이 10% 증가합니다.",
                       "fit":  [
                                   "애쉬",
                                   "드레이븐",
@@ -248,7 +248,7 @@ window.TFT_OFFICIAL_ITEMS = {
                                      "연습용 장갑"
                                  ],
                       "stats":  "주문력 +35, 치명타 확률 +35%",
-                      "effect":  "정밀을 얻습니다.",
+                      "effect":  "스킬에 치명타가 적용될 수 있습니다. 이미 스킬에 치명타가 적용될 수 있다면 대신 치명타 피해량이 10% 증가합니다.",
                       "fit":  [
                                   "아리",
                                   "럭스",
@@ -395,7 +395,7 @@ window.TFT_OFFICIAL_ITEMS = {
                                      "쓸데없이 큰 지팡이"
                                  ],
                       "stats":  "주문력 +55, 피해 증폭 +15%",
-                      "effect":  "평범해 보이지만 우주를 창조하거나 파괴할 수 있는 모자입니다. @TFTUnitProperty.:TFT_Augment_DeadlierCaps_TRAKey@",
+                      "effect":  "모든 요소로부터 얻는 주문력 15% 증가",
                       "fit":  [
                                   "아리",
                                   "이블린",
@@ -664,7 +664,7 @@ window.TFT_OFFICIAL_ITEMS = {
                                      "연습용 장갑"
                                  ],
                       "stats":  "방어력 +20, 치명타 확률 +20%, 체력 +250",
-                      "effect":  "내구력 5% 획득. 체력이 50% 이상일 때 대신 내구력 15% 획득 @TFTUnitProperty.:TFT_Augment_WarmogsBuckle_TRAKey@",
+                      "effect":  "내구력 5% 획득. 체력이 50%를 넘으면 대신 내구력 15% 획득",
                       "fit":  [
                                   "타릭",
                                   "가렌",
@@ -706,7 +706,7 @@ window.TFT_OFFICIAL_ITEMS = {
                                      "연습용 장갑"
                                  ],
                       "stats":  "치명타 확률 +20%, 체력 +150",
-                      "effect":  "매 라운드: 무작위 아이템 2개 장착 [아이템 슬롯 3개 차지] @TFTUnitProperty.:TFT_BindOnEquipTRA@",
+                      "effect":  "매 라운드: 무작위 아이템 2개 장착 [아이템 슬롯 3개 차지]",
                       "fit":  [
                                   "비에고",
                                   "아칼리 (True Damage)",
@@ -727,7 +727,7 @@ window.TFT_OFFICIAL_ITEMS = {
                                      "쓸데없이 큰 지팡이"
                                  ],
                       "stats":  "공격력 +20%, 주문력 +20, 마나 재생 +1, 모든 피해 흡혈 +18%",
-                      "effect":  "입힌 피해량의 20%만큼 체력 비율이 가장 낮은 아군의 체력 회복 아군 체력 회복량: @TFTUnitProperty.item:TFT_Tracker_Value1@",
+                      "effect":  "입힌 피해량의 20%만큼 체력 비율이 가장 낮은 아군의 체력 회복",
                       "fit":  [
                                   "말자하",
                                   "신드라",
@@ -832,7 +832,7 @@ window.TFT_OFFICIAL_ITEMS = {
                                      "B.F. 대검"
                                  ],
                       "stats":  "공격력 +55%, 피해 증폭 +10%",
-                      "effect":  "이 검의 주인은 더없는 평화와 안정을 찾게 됩니다. 주인의 적들도 마찬가지고요. @TFTUnitProperty.:TFT_Augment_TragicalBlade_TRAKey@",
+                      "effect":  "모든 요소로부터 얻는 공격력 15% 증가",
                       "fit":  [
                                   "애쉬",
                                   "드레이븐",
@@ -979,7 +979,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_infinityedgeradiant.png",
                       "recipe":  null,
                       "stats":  "공격력 +75%, 치명타 확률 +75%",
-                      "effect":  "정밀을 얻습니다.",
+                      "effect":  "스킬에 치명타가 적용될 수 있습니다. 이미 스킬에 치명타가 적용될 수 있다면 대신 치명타 피해량이 20% 증가합니다.",
                       "fit":  [
                                   "애쉬",
                                   "드레이븐",
@@ -1015,7 +1015,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_jeweledgauntletradiant.png",
                       "recipe":  null,
                       "stats":  "주문력 +75, 치명타 확률 +75%",
-                      "effect":  "정밀을 얻습니다.",
+                      "effect":  "스킬에 치명타가 적용될 수 있습니다. 이미 스킬에 치명타가 적용될 수 있다면 대신 치명타 피해량이 20% 증가합니다.",
                       "fit":  [
                                   "아리",
                                   "럭스",
@@ -1141,7 +1141,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_rabadonsdeathcapradiant.png",
                       "recipe":  null,
                       "stats":  "주문력 +100, 피해 증폭 +50%",
-                      "effect":  "기적과 재앙의 현장에 있기도 했고 직접 일으키기도 했습니다. @TFTUnitProperty.:TFT_Augment_DeadlierCaps_TRAKey@",
+                      "effect":  "모든 요소로부터 얻는 주문력 30% 증가",
                       "fit":  [
                                   "아리",
                                   "이블린",
@@ -1339,7 +1339,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_nightharvesterradiant.png",
                       "recipe":  null,
                       "stats":  "방어력 +40, 치명타 확률 +40%, 체력 +600",
-                      "effect":  "내구력 10% 획득. 체력이 50% 이상일 때 대신 내구력 30% 획득 @TFTUnitProperty.:TFT_Augment_WarmogsBuckle_TRAKey@",
+                      "effect":  "내구력 10% 획득. 체력이 50%를 넘으면 대신 내구력 30% 획득",
                       "fit":  [
                                   "타릭",
                                   "가렌",
@@ -1375,7 +1375,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_thiefsglovesradiant.png",
                       "recipe":  null,
                       "stats":  "치명타 확률 +20%, 체력 +150",
-                      "effect":  "매 라운드: 무작위 찬란한 아이템 2개 장착 [아이템 슬롯 3개 차지] @TFTUnitProperty.:TFT_BindOnEquipTRA@",
+                      "effect":  "매 라운드: 무작위 찬란한 아이템 2개 장착 [아이템 슬롯 3개 차지]",
                       "fit":  [
                                   "비에고",
                                   "아칼리 (True Damage)",
@@ -1393,7 +1393,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_hextechgunbladeradiant.png",
                       "recipe":  null,
                       "stats":  "공격력 +40%, 주문력 +40, 마나 재생 +2, 모든 피해 흡혈 +35%",
-                      "effect":  "입힌 피해량의 40%만큼 체력 비율이 가장 낮은 아군의 체력 회복 아군 체력 회복량: @TFTUnitProperty.item:TFT_Tracker_Value1@",
+                      "effect":  "입힌 피해량의 40%만큼 체력 비율이 가장 낮은 아군의 체력 회복",
                       "fit":  [
                                   "말자하",
                                   "신드라",
@@ -1483,7 +1483,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_deathbladeradiant.png",
                       "recipe":  null,
                       "stats":  "공격력 +100%, 피해 증폭 +20%",
-                      "effect":  "주변에 적이 있으면 빛납니다. 사실 적이든 아군이든 생명체만 있으면 빛나죠. @TFTUnitProperty.:TFT_Augment_TragicalBlade_TRAKey@",
+                      "effect":  "모든 요소로부터 얻는 공격력 30% 증가",
                       "fit":  [
                                   "애쉬",
                                   "드레이븐",
@@ -1518,8 +1518,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "탱커",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft7_item_shimmerscalemogulsmail.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +300",
+                      "effect":  "피해를 입으면 방어력 1, 마법 저항력 1, 체력 3 획득. (최대 35회 중첩) 최대 중첩 시 1골드 획득. 이후 11초마다 1골드 획득 고유 - 중복 적용 불가",
                       "fit":  [
                                   "타릭",
                                   "브라움",
@@ -1536,8 +1536,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AD 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft7_item_shimmerscalegamblersblade.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "공격 속도 +55%",
+                      "effect":  "보유한 골드마다 추가 공격 속도 1% 획득. (최대 30골드) 기본 공격할 때마다 6% 확률로 1골드 획득 고유 - 중복 적용 불가",
                       "fit":  [
                                   "카이사",
                                   "애쉬",
@@ -1554,8 +1554,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AP 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornnmuramana.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "공격력 +15% · 주문력 +15% · 마나 재생 +1",
+                      "effect":  "전투 중 처음으로 스킬을 사용하면 5초 동안 마나 110 획득",
                       "fit":  [
                                   "멜",
                                   "룰루",
@@ -1572,8 +1572,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_blightingjewel.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "주문력 +20% · 마나 재생 +2",
+                      "effect":  "마법 피해를 입히면 대상의 마법 저항력 2 감소. 대상의 마법 저항력이 0이면 대신 장착 유닛이 마나 2 획득 지속 피해 효과는 적 하나당 0.5초마다 한 번만 발동됩니다.",
                       "fit":  [
                                   "멜",
                                   "말자하",
@@ -1590,8 +1590,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AD 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornnthecollector.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "공격력 +35% · 치명타 확률 +20%",
+                      "effect":  "기본 공격 및 스킬로 최대 체력의 12%보다 체력이 낮은 적을 처형. 챔피언 처형 시 25% 확률로 1골드를 떨어뜨림 골드 획득량: 고유 - 중복 적용 불가",
                       "fit":  [
                                   "드레이븐",
                                   "사미라",
@@ -1608,8 +1608,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_titanichydra.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +300 · 공격력 +20% · 공격 속도 +20%",
+                      "effect":  "기본 공격 시 대상 및 인접한 적에게 장착 유닛 최대 체력의 2%+공격력의 4%만큼 추가 물리 피해를 입힘",
                       "fit":  [
                                   "잭스",
                                   "모데카이저",
@@ -1626,8 +1626,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "탱커",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_lightshieldcrest.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "방어력 +55 · 마법 저항력 +55",
+                      "effect":  "3초마다 체력 비율이 가장 낮은 아군에게 5초 동안 방어력과 마법 저항력을 합한 수치의 70%만큼 피해를 흡수하는 보호막을 씌움 사망 시 모든 아군에게 이 보호막 부여",
                       "fit":  [
                                   "브라움",
                                   "타릭",
@@ -1644,8 +1644,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_silvermeredawn.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "공격력 +150% · 방어력 +30 · 마법 저항력 +30 · 모든 피해 흡혈 +30%",
+                      "effect":  "기절에 면역이 되며 기본 공격 시 대상을 0.8초 동안 기절시킴 장착 유닛의 공격 속도는 0.5에서 고정",
                       "fit":  [
                                   "잭스",
                                   "올라프",
@@ -1680,8 +1680,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AP 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornnzhonyasparadox.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "주문력 +25% · 방어력 +25 · 마법 저항력 +25",
+                      "effect":  "전투당 한 번, 체력이 40%일 때 3초 동안 대상으로 지정할 수 없는 저지 불가 및 무적 상태 진입 고유 - 중복 적용 불가",
                       "fit":  [
                                   "이블린",
                                   "모데카이저",
@@ -1698,8 +1698,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AP 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_horizonfocus.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +250 · 방어력 +20 · 마법 저항력 +20 · 마나 재생 +2",
+                      "effect":  "적을 기절시키면 벼락을 떨어뜨려 대상 최대 체력의 30%에 해당하는 마법 피해를 입힙니다.",
                       "fit":  [
                                   "아무무",
                                   "브라움",
@@ -1716,8 +1716,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AD 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_rapidfirecannon.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "공격 속도 +55% · 피해 증폭 +8%",
+                      "effect":  "공격 사거리가 +1 증가하며 적을 처치할 때마다 1씩 증가합니다.",
                       "fit":  [
                                   "모데카이저",
                                   "요네",
@@ -1734,8 +1734,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AP 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_ludenstempest.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "공격력 +55% · 주문력 +55%",
+                      "effect":  "대상 처치 후 남는 피해량의 100%+130에 해당하는 마법 피해를 대상과 가장 가까운 적 두 명에게 입힙니다.",
                       "fit":  [
                                   "아리",
                                   "럭스",
@@ -1752,8 +1752,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AP 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/ornn_items/tft_item_artifact_lichbane.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "주문력 +55% · 공격 속도 +10%",
+                      "effect":  "스킬을 사용한 후 첫 번째 기본 공격 시 의 추가 마법 피해를 입힘 스테이지에 비례해 피해량 증가",
                       "fit":  [
                                   "이블린",
                                   "아칼리 (K/DA)",
@@ -1770,8 +1770,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AD 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_navoriflickerplade.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "주문력 +10% · 공격 속도 +20%",
+                      "effect":  "기본 공격 시 중첩되는 공격 속도 4% 획득. 또한 기본 공격 3회마다 공격력 2%, 주문력 2% 획득",
                       "fit":  [
                                   "카이사",
                                   "애쉬",
@@ -1788,8 +1788,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AP 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_dawncore.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "공격력 +20% · 주문력 +20% · 마나 재생 +1",
+                      "effect":  "장착 유닛 스킬 사용 시 마나 소모량 10 감소. 이후 다음 스킬 사용 시 마나 소모량 5% 감소 (최소 15)",
                       "fit":  [
                                   "룰루",
                                   "소나",
@@ -1806,8 +1806,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "탱커",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_aegisofdawn.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +400 · 방어력 +50",
+                      "effect":  "2.5초마다 1칸 내 적의 방어력을 3 훔치고 장착 유닛 방어력의 만큼 체력 회복 황혼의 방패도 장착하고 있을 경우 이 아이템의 효과가 대신 1.25초마다 발동됨 스테이지에 비례해 체력 회복량 증가",
                       "fit":  [
                                   "타릭",
                                   "레오나",
@@ -1824,8 +1824,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AD 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_fishbones.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "공격력 +35% · 공격 속도 +25%",
+                      "effect":  "기본 공격 시 무작위 적을 대상으로 지정. 공격 사거리 +2 증가",
                       "fit":  [
                                   "진",
                                   "징크스",
@@ -1842,8 +1842,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "탱커",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/particles/tft/item_icons/ornn_items/tft9_ornnitem_hullbreaker.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "방어력 +60 · 마법 저항력 +60",
+                      "effect":  "전투 시작: 인접한 아군이 없다면 체력 500, 공격력 15%, 주문력 15% 획득",
                       "fit":  [
                                   "잭스",
                                   "모데카이저",
@@ -1860,8 +1860,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_stattikshiv.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "주문력 +25% · 공격 속도 +40%",
+                      "effect":  "기본 공격 3회마다 6명의 적에게 15+장착 유닛 주문력의 35%만큼 추가 마법 피해를 입힘",
                       "fit":  [
                                   "카이사",
                                   "제리",
@@ -1896,8 +1896,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "탱커",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_aegisofdusk.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +400 · 마법 저항력 +70",
+                      "effect":  "2.5초마다 1칸 내 적의 마법 저항력을 3 훔치고 장착 유닛 마법 저항력의 18%만큼 마법 피해를 입힘 새벽의 방패도 장착하고 있을 경우 이 아이템의 효과가 대신 1.25초마다 발동됨 스테이지에 비례해 피해량 증가",
                       "fit":  [
                                   "타릭",
                                   "브라움",
@@ -1965,7 +1965,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft9_item_ornnprototypeforge.png",
                       "recipe":  null,
                       "stats":  "치명타 확률 +30%, 체력 +200",
-                      "effect":  "매 라운드: 무작위 오른 유물 2개 장착 [아이템 슬롯 3개 차지] @TFTUnitProperty.:TFT_BindOnEquipTRA@",
+                      "effect":  "매 라운드: 무작위 오른 유물 2개 장착 [아이템 슬롯 3개 차지]",
                       "fit":  [
                                   "비에고",
                                   "오공",
@@ -1998,8 +1998,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AD 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_witsend.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +300 · 방어력 +20 · 마법 저항력 +20 · 공격 속도 +25%",
+                      "effect":  "기본 공격 시 의 추가 마법 피해를 입힘 입히는 모든 마법 피해량의 25%만큼 장착 유닛이 체력 회복 스테이지에 비례해 피해량 증가",
                       "fit":  [
                                   "카이사",
                                   "제리",
@@ -2032,8 +2032,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornninfinityforce.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +300 · 공격력 +30% · 주문력 +30% · 방어력 +30 · 마법 저항력 +30 · 공격 속도 +30%",
+                      "effect":  "없는 게 없습니다!",
                       "fit":  [
                                   "비에고",
                                   "야스오",
@@ -2082,8 +2082,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "탱커",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_theindomitable.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +500 · 방어력 +20 · 마법 저항력 +20",
+                      "effect":  "장착 시 이동 속도 대폭 감소 최대 체력 15% 획득 및 저지 불가 상태가 되고 현재 대상을 근접 공격 사거리로 끌어당김 고유 - 중복 적용 불가",
                       "fit":  [
                                   "브라움",
                                   "자크",
@@ -2204,8 +2204,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AP 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_seekersarmguard.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "주문력 +25% · 방어력 +15 · 마법 저항력 +15 · 모든 피해 흡혈 +25%",
+                      "effect":  "처치 관여 시 장착 유닛의 방어력, 마법 저항력, 주문력 20 증가",
                       "fit":  [
                                   "이블린",
                                   "스웨인",
@@ -2302,8 +2302,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AP 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_voidgauntlet.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +300",
+                      "effect":  "최대 체력의 30% 및 매초 2% 추가 저장. 사망 시 4칸 내 적에게 저장한 체력만큼의 마법 피해를 나누어 입힘 고유 - 중복 적용 불가",
                       "fit":  [
                                   "말자하",
                                   "신드라",
@@ -2320,8 +2320,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "탱커",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_forbiddenidol.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +500 · 마나 재생 +2",
+                      "effect":  "보호막 흡수량의 50%가 최대 체력으로 전환됩니다.",
                       "fit":  [
                                   "타릭",
                                   "가렌",
@@ -2338,8 +2338,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AD 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_mittens.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "공격 속도 +65% · 피해 증폭 +15%",
+                      "effect":  "착용자의 몸집이 줄고 이동 속도가 증가하며 둔화, 화상, 상처 효과에 면역이 됨 둔화: 공격 속도 감소 화상: 매초 대상 최대 체력의 일정 비율만큼 고정 피해 상처: 체력 회복량 감소",
                       "fit":  [
                                   "키아나",
                                   "야스오",
@@ -2374,8 +2374,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AP 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_eternalpact.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "주문력 +35% · 마나 재생 +1",
+                      "effect":  "전투당 한 번, 최대 체력이 가장 많은 아군 챔피언과 결속. 해당 아군 사망 시 마나 재생 10, 주문력 40% 획득. 해당 아군이 스킬 사용 시 마나 10 획득. 6초마다 해당 아군에게 장착 유닛 주문력의 200%에 해당하는 보호막 부여",
                       "fit":  [
                                   "그웬",
                                   "이블린",
@@ -2410,8 +2410,8 @@ window.TFT_OFFICIAL_ITEMS = {
                       "role":  "AD 딜러",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_hellfirehatchet.png",
                       "recipe":  null,
-                      "stats":  "",
-                      "effect":  "인게임 아이템 효과를 확인하세요.",
+                      "stats":  "체력 +400 · 모든 피해 흡혈 +20%",
+                      "effect":  "기본 공격 시 장착 유닛 최대 체력의 3%만큼 추가 물리 피해를 입힘. 잃은 체력 1%당 공격 속도 2% 획득",
                       "fit":  [
                                   "올라프",
                                   "잭스",
@@ -2429,7 +2429,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft16_artifact_kappajuice.png",
                       "recipe":  null,
                       "stats":  "공격력 +25%, 주문력 +25, 공속 +25%",
-                      "effect":  "장착 유닛이 처치에 관여할 때마다 모자 착용. 장착 유닛이 모자 하나당 공격력 및 주문력 1% 획득. 사망 시 모든 모자의 20% 상실 (모자 수: @TFTUnitProperty.trait:TFT_Item_Artifact_CappaJuice_NumHats@)",
+                      "effect":  "장착 유닛이 처치에 관여할 때마다 모자 착용. 장착 유닛이 모자 하나당 공격력 및 주문력 1% 획득. 사망 시 모든 모자의 20% 상실",
                       "fit":  [
                                   "아리",
                                   "룰루",
