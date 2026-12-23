@@ -17,7 +17,10 @@ window.TFTChampions = (function () {
   const traits = BASE.traits;
   champions.sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, 'ko'));
 
-  const find = (name) => champions.find((c) => c.name === name) || champions.find((c) => strip(c.name) === strip(name));
+  const find = (name) => {
+    const resolved = (window.TFTNormalize && window.TFTNormalize.championName(name)) || name;
+    return champions.find((c) => c.name === resolved) || champions.find((c) => strip(c.name) === strip(resolved));
+  };
 
   function portrait(name, cls) {
     const c = find(name);
@@ -55,7 +58,7 @@ window.TFTChampions = (function () {
     return esc(raw).replace(/\s*\+\s*(\d+레벨)/g, ' <span style="white-space:nowrap">+ $1</span>');
   }
 
-  function tipHtml(c) {
+  function tipHtml(c, el) {
     const i = INFO[c.name] || {};
     const pick = (kind) => traits.filter((t) => t.kind === kind && c.traits.includes(t.name)).map((t) => t.name).join(', ');
     const bandText = pick('band') || '없음';
@@ -70,6 +73,27 @@ window.TFTChampions = (function () {
       ? `<div style="display:flex;flex-wrap:wrap;gap:4px">${effList.map(effectBadge).join('')}</div>`
       : `<span style="color:var(--text-muted)">없음</span>`;
 
+    const bestItems = typeof window.TFTGetChampBestItems === 'function' ? window.TFTGetChampBestItems(c.name) : [];
+    const bestItemsHtml = bestItems.length
+      ? `<div class="champ-tip-items">${bestItems.map((it) => `<img class="champ-tip-item-img" src="${esc(it.icon)}" alt="${esc(it.name)}" title="${esc(it.name)}" />`).join('')}</div>`
+      : '';
+
+    let seraEvoHtml = '';
+    if (c.name === '세라핀' && window.TFT_SERAPHINE_FORMS) {
+      const activeStage = el?.dataset?.seraphineStage || '';
+      const forms = [window.TFT_SERAPHINE_FORMS.indie, window.TFT_SERAPHINE_FORMS.rising, window.TFT_SERAPHINE_FORMS.superstar].filter(Boolean);
+      const condMap = { indie: '3성 0', rising: '3성 1+', superstar: '3성 4+' };
+      seraEvoHtml = `<div class="seraphine-forms-row">${forms.map((f) => `
+        <div class="seraphine-form-chip ${activeStage === f.key ? 'is-active' : ''}" title="${esc(f.desc)}">
+          <img src="${esc(f.img)}" alt="${esc(f.label)}" onerror="this.src='${esc(f.fallback || '')}'" />
+          <div>
+            <strong>${esc(f.label)}</strong>
+            <small>${condMap[f.key] || ''}</small>
+          </div>
+        </div>
+      `).join('')}</div>`;
+    }
+
     return `<div class="champ-tip-head">
         <strong style="font-size:15px">${esc(c.name)}</strong>
         <span class="tag tag-gold">${c.cost}코스트</span>
@@ -81,6 +105,8 @@ window.TFTChampions = (function () {
         ${row('해금 방법', unlockHtml)}
         ${row('유형', esc(typeText))}
         ${row('핵심사항', effHtml)}
+        ${seraEvoHtml ? row('진화 단계', seraEvoHtml) : ''}
+        ${bestItemsHtml ? row('추천 템', bestItemsHtml) : ''}
       </dl>`;
   }
 
@@ -93,7 +119,7 @@ window.TFTChampions = (function () {
   function show(el) {
     const c = el && find(el.dataset.champ);
     if (!c) { tip.hidden = true; return; }
-    tip.innerHTML = tipHtml(c);
+    tip.innerHTML = tipHtml(c, el);
     tip.hidden = false;
     const r = el.getBoundingClientRect();
     const w = tip.offsetWidth;

@@ -36,21 +36,45 @@ async function fetchRiot(url, maxRetry = 4) {
 
 const itemNameById = new Map();
 const itemNameByNorm = new Map();
+const normalItemNames = new Set();
 try {
   const itemsJson = JSON.parse(await fs.readFile(path.join(root, 'data', 'items.json'), 'utf-8'));
   for (const it of itemsJson.items || []) {
     if (it.id && it.name) {
       itemNameById.set(it.id, it.name);
-      const norm = String(it.id).replace(/^TFT\d*_Item_(Artifact_)?|^DA_/g, '').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+      const norm = String(it.id).replace(/^TFT\d*_Item_(Artifact_)?|^DA_(Item_|Artifact_)?/g, '').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
       if (norm && !itemNameByNorm.has(norm)) itemNameByNorm.set(norm, it.name);
+      if (it.category === 'normal' && !/^전략가의 /.test(it.name)) normalItemNames.add(it.name);
     }
   }
 } catch {}
+/* 세트 19 Riot Match API 신규 영문 ID(DA_*) <-> 공식 한글 완성 아이템 매핑 보강 */
+for (const [k, v] of Object.entries({
+  spiritvisage: '정령의 형상', redemption: '정령의 형상', sunfirecape: '태양불꽃 망토',
+  evenshroud: '저녁갑주', spectralgauntlet: '저녁갑주', krakensfury: '크라켄의 분노',
+  runaanshurricane: '크라켄의 분노', protectorsvow: '수호자의 맹세', frozenheart: '수호자의 맹세',
+  voidstaff: '공허의 지팡이', statikkshiv: '공허의 지팡이', edgeofnight: '밤의 끝자락',
+  guardianangel: '밤의 끝자락', strikersflail: '타격대의 철퇴', guardbreaker: '타격대의 철퇴',
+  powergauntlet: '타격대의 철퇴', steadfastheart: '굳건한 심장', nightharvester: '굳건한 심장',
+  redbuff: '붉은 덩굴정령', rapidfirecannon: '붉은 덩굴정령', nashorstooth: '내셔의 이빨',
+  leviathan: '내셔의 이빨', bluebuff: '푸른 파수꾼', archangelsstaff: '대천사의 지팡이',
+  rabadonsdeathcap: '라바돈의 죽음모자', deathblade: '죽음의 검', giantslayer: '거인 학살자',
+  madredsbloodrazor: '거인 학살자', handofjustice: '정의의 손길', titansresolve: '거인의 결의',
+  quicksilver: '수은', thiefsgloves: '도적의 장갑', dragonsclaw: '용의 발톱',
+  bramblevest: '덤불 조끼', ionicspark: '이온 충격기', hextechgunblade: '마법공학 총검',
+  bloodthirster: '피바라기', steraksgage: '스테락의 도전', adaptivehelm: '적응형 투구',
+  warmogsarmor: '워모그의 갑옷', gargoylestoneplate: '가고일 돌갑옷', crownguard: '크라운가드',
+  morellonomicon: '모렐로노미콘', lastwhisper: '최후의 속삭임', infinityedge: '무한의 대검',
+  jeweledgauntlet: '보석 건틀릿', spearofshojin: '쇼진의 창', guinsoosrageblade: '구인수의 격노검',
+})) {
+  if (!itemNameByNorm.has(k)) itemNameByNorm.set(k, v);
+}
 
 const champNameByKey = new Map();
 try {
   const portRaw = await fs.readFile(path.join(root, 'js', 'champion-portraits.js'), 'utf-8');
-  const portObj = JSON.parse(portRaw.replace(/^[\s\S]*?window\.TFT_PORTRAITS\s*=\s*/, '').replace(/;\s*$/, ''));
+  const mPort = portRaw.match(/window\.TFT_PORTRAITS\s*=\s*(\{[\s\S]*?\});/);
+  const portObj = JSON.parse(mPort ? mPort[1] : portRaw.replace(/^[\s\S]*?window\.TFT_PORTRAITS\s*=\s*/, '').replace(/;\s*$/, ''));
   for (const [kor, url] of Object.entries(portObj)) {
     const m = String(url).match(/\/([^/]+)\.png$/);
     if (m) {
@@ -64,8 +88,9 @@ try {
 const TRAIT_KO = {
   '8bit': '8비트', beachpop: '비치 팝', classical: '클래식', hyperpop: '하이퍼팝',
   ionicspark: 'Ionic Spark', jazz: '재즈', kda: 'K/DA', pentakill: '펜타킬',
-  truedamage: 'True Damage', heartsteel: 'HEARTSTEEL', rock: '락', indie: '인디',
-  illbeats: '일비트', tango: '탱고', bodyguard: '경호대', juggernaut: '전쟁기계',
+  truedamage: 'True Damage', heartsteel: 'HEARTSTEEL', rock: '락',
+  indie: '인디', risingstar: '떠오르는 별', superstar: '슈퍼스타',
+  illbeats: '일류 비트', tango: '탱고', bodyguard: '경호대', juggernaut: '전쟁기계',
   frontman: '프론트맨', choreographer: '안무가', slayer: '학살자', renegade: '무법자',
   prodigy: '신동', starmaker: '스타 제조기', rapidfire: '신속타격대', trickshot: '재주꾼',
   marksman: '명사수', arcanist: '비전 마법사', spellweaver: '주문술사', bruiser: '난동꾼',
@@ -73,6 +98,7 @@ const TRAIT_KO = {
 
 const resolveChamp = (id) => {
   if (!id) return '';
+  if (/seraphine/i.test(String(id))) return '세라핀';
   const raw = String(id).toLowerCase();
   if (champNameByKey.has(raw)) return champNameByKey.get(raw);
   const clean = String(id).replace(/^DA_|^TFT\d+_|^19_|19$|_19_/g, '').toLowerCase();
@@ -100,6 +126,7 @@ let tierSamples = {
 let levelTotals = {};
 let compBuckets = {};
 let itemBuckets = {};
+let champItemBuckets = {};
 
 try {
   const saved = JSON.parse(await fs.readFile(statePath, 'utf-8'));
@@ -108,7 +135,20 @@ try {
   if (saved.tierSamples) tierSamples = { ...tierSamples, ...saved.tierSamples };
   if (saved.levelTotals) levelTotals = saved.levelTotals;
   if (saved.compBuckets) compBuckets = saved.compBuckets;
-  if (saved.itemBuckets) itemBuckets = saved.itemBuckets;
+  if (saved.itemBuckets) {
+    /* 기존 누적 itemBuckets 안의 Seraphine19_Indie 등 미정규화 챔피언 키 자동 정리 */
+    itemBuckets = saved.itemBuckets;
+    for (const ib of Object.values(itemBuckets)) {
+      if (!ib || !ib.champs) continue;
+      const cleanCh = {};
+      for (const [ck, cnt] of Object.entries(ib.champs)) {
+        const normC = /seraphine/i.test(ck) ? '세라핀' : ck;
+        cleanCh[normC] = (cleanCh[normC] || 0) + (Number(cnt) || 0);
+      }
+      ib.champs = cleanCh;
+    }
+  }
+  if (saved.champItemBuckets) champItemBuckets = saved.champItemBuckets;
   console.log(`기존 누적 상태 로드: ${seenMatches.size}매치 (패치 ${gamePatch})`);
 } catch {}
 
@@ -170,7 +210,7 @@ for (const t of TIERS) {
           if (!gamePatch) gamePatch = pm[1];
           else if (pm[1] !== gamePatch && newMatches === 0) {
             console.log(`새 패치 감지 (${gamePatch} -> ${pm[1]}) -> 누적 초기화`);
-            compBuckets = {}; itemBuckets = {}; levelTotals = {};
+            compBuckets = {}; itemBuckets = {}; champItemBuckets = {}; levelTotals = {};
             Object.keys(tierSamples).forEach((k) => { tierSamples[k] = 0; });
             gamePatch = pm[1];
           }
@@ -201,7 +241,21 @@ for (const t of TIERS) {
               if (pl <= 4) ib.top4Count++;
               if (pl === 1) ib.winCount++;
               ib.byLevel[lvKey] = (ib.byLevel[lvKey] || 0) + 1;
-              if (uChamp) ib.champs[uChamp] = (ib.champs[uChamp] || 0) + 1;
+              if (uChamp) {
+                ib.champs[uChamp] = (ib.champs[uChamp] || 0) + 1;
+                /* 챔피언별 완성 아이템 승률/등수 누적 집계 (champItemBuckets) */
+                if (normalItemNames.size === 0 || normalItemNames.has(kItem)) {
+                  if (!champItemBuckets[uChamp]) champItemBuckets[uChamp] = {};
+                  if (!champItemBuckets[uChamp][kItem]) {
+                    champItemBuckets[uChamp][kItem] = { games: 0, sumPlace: 0, top4Count: 0, winCount: 0 };
+                  }
+                  const cb = champItemBuckets[uChamp][kItem];
+                  cb.games++;
+                  cb.sumPlace += pl;
+                  if (pl <= 4) cb.top4Count++;
+                  if (pl === 1) cb.winCount++;
+                }
+              }
             }
           }
 
@@ -282,6 +336,39 @@ for (const [k, v] of Object.entries(itemBuckets)) {
   };
 }
 
+/* 챔피언별 완성 아이템 승률/Place Delta 상위 8개 산출 (베이지안 보정 m=5) */
+const CHAMP_PRIOR_M = 5;
+const champItemStats = {};
+for (const [chName, itMap] of Object.entries(champItemBuckets)) {
+  const rows = [];
+  let totalG = 0;
+  let totalP = 0;
+  for (const st of Object.values(itMap || {})) {
+    totalG += st.games || 0;
+    totalP += st.sumPlace || 0;
+  }
+  const champAvg = totalG > 0 ? totalP / totalG : 4.5;
+  for (const [itName, st] of Object.entries(itMap || {})) {
+    if (!st.games) continue;
+    if (normalItemNames.size > 0 && !normalItemNames.has(itName)) continue;
+    const avg = st.sumPlace / st.games;
+    const rawDelta = avg - champAvg;
+    const delta = (rawDelta * st.games) / (st.games + CHAMP_PRIOR_M);
+    rows.push({
+      item: itName,
+      games: st.games,
+      avgPlace: Number(avg.toFixed(2)),
+      top4Rate: Number(((st.top4Count / st.games) * 100).toFixed(1)),
+      delta: Number(delta.toFixed(3)),
+    });
+  }
+  if (rows.length) {
+    /* 표본 2판 이상 우선 + 등수 변화(delta)가 낮을수록(승률 높을수록) 상위 노출 */
+    rows.sort((a, b) => (b.games >= 2 ? 1 : 0) - (a.games >= 2 ? 1 : 0) || a.delta - b.delta || b.games - a.games);
+    champItemStats[chName] = rows.slice(0, 8);
+  }
+}
+
 const comps = Object.values(compBuckets)
   .filter((b) => b.totalGames >= 3)
   .sort((a, b) => b.totalGames - a.totalGames)
@@ -317,7 +404,7 @@ const updatedAt = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })
 await fs.writeFile(
   statePath,
   JSON.stringify(
-    { updatedAt, gamePatch, totalMatches: seenArr.length, totalBoards, seenMatchIds: seenArr, tierSamples, levelTotals, compBuckets, itemBuckets },
+    { updatedAt, gamePatch, totalMatches: seenArr.length, totalBoards, seenMatchIds: seenArr, tierSamples, levelTotals, compBuckets, itemBuckets, champItemBuckets },
     null,
     2
   ),
@@ -325,7 +412,7 @@ await fs.writeFile(
 );
 
 if (comps.length > 0) {
-  const payload = { updatedAt, source: 'riot_api_kr', patch: '19.2b', gamePatch, totalMatches: seenArr.length, totalBoards, tierSamples, itemStats, comps };
+  const payload = { updatedAt, source: 'riot_api_kr', patch: '19.2b', gamePatch, totalMatches: seenArr.length, totalBoards, tierSamples, itemStats, champItemStats, comps };
   const jsonText = JSON.stringify(payload, null, 2);
   await fs.writeFile(path.join(root, 'data', 'meta.json'), jsonText, 'utf-8');
   await fs.writeFile(

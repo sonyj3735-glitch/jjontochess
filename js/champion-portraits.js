@@ -93,5 +93,39 @@ window.TFT_PORTRAITS = {
     "제리":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zeri19.png",
     "직스":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Ziggs19.png",
     "조이":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Zoe19.png",
-    "세라핀":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/champion/Seraphine.png"
+    "세라핀":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Seraphine19_Indie.png"
+};
+
+/* 세라핀 3단계 진화 전용 초상화·시너지 정보 (3성 0개: 인디 / 1~3개: 떠오르는 별 / 4개 이상: 슈퍼스타) */
+window.TFT_SERAPHINE_FORMS = {
+  indie: {
+    key: "indie",
+    traitName: "인디",
+    label: "인디",
+    minThreeStars: 0,
+    img: "https://cdn.metatft.com/file/metatft/champions/da_seraphineindie19.png",
+    fallback: "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Seraphine_1.jpg",
+    icon: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_IndieTrait.png",
+    desc: "전투 후 새로운 추종자를 끌어모아 무작위 챔피언 1명을 제공합니다. 대상에게 음파를 연속 발사해 마법 피해를 입힙니다."
+  },
+  rising: {
+    key: "rising",
+    traitName: "떠오르는 별",
+    label: "떠오르는 별",
+    minThreeStars: 1,
+    img: "https://cdn.metatft.com/file/metatft/champions/da_seraphinerisingstar19.png",
+    fallback: "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Seraphine_2.jpg",
+    icon: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_RisingStarTrait.png",
+    desc: "3성 챔피언 1명 이상 달성 시 진화! 특별 구독자 보상을 제공하고, 주변 적에게 추가 음파 6개를 발사합니다."
+  },
+  superstar: {
+    key: "superstar",
+    traitName: "슈퍼스타",
+    label: "슈퍼스타",
+    minThreeStars: 4,
+    img: "https://cdn.metatft.com/file/metatft/champions/da_seraphinesuperstar19.png",
+    fallback: "https://ddragon.leagueoflegends.com/cdn/img/champion/tiles/Seraphine_3.jpg",
+    icon: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-trait/DA_Seraphine19_SuperstarTrait.png",
+    desc: "3성 챔피언 4명 이상 달성 시 최종 진화! 대형 구독자 보상과 함께 스킬 사용 시 모든 적에게 고음 광역 마법 피해를 날립니다."
+  }
 };

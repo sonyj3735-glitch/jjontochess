@@ -1,4 +1,4 @@
-/* 세트 19 챔피언 설명 카드 데이터 (공식 32명 해금 기물 검증 완료 · 유형/핵심사항 정리) */
+/* 세트 19 챔피언 설명 카드 데이터 (공식 32명 해금 기물 검증 완료 · 94명 공식 역할군 전수 검수) */
 window.TFT_SET19_INFO = {
     "엘리스":  {
                 "main":  "AP 탱커",
@@ -9,7 +9,7 @@ window.TFT_SET19_INFO = {
                             ]
             },
     "나르":  {
-               "main":  "AP 딜러",
+               "main":  "AD 딜러",
                "role":  "",
                "effects":  [
 
@@ -52,7 +52,7 @@ window.TFT_SET19_INFO = {
                             ]
             },
     "니코":  {
-               "main":  "AP 유틸",
+               "main":  "AP 딜러",
                "role":  "",
                "effects":  [
 
@@ -101,7 +101,7 @@ window.TFT_SET19_INFO = {
                            ]
            },
     "조이":  {
-               "main":  "AP 유틸",
+               "main":  "AP 딜러",
                "role":  "",
                "effects":  [
 
@@ -181,7 +181,7 @@ window.TFT_SET19_INFO = {
                "unlock":  "하이퍼팝을 켠 상태로 하이퍼팝 챔피언이 스킬 10회 사용"
            },
     "럭스":  {
-               "main":  "AP 유틸",
+               "main":  "AP 딜러",
                "role":  "",
                "effects":  [
 
@@ -202,7 +202,7 @@ window.TFT_SET19_INFO = {
                             ]
             },
     "레나타 글라스크":  {
-                     "main":  "AP 유틸",
+                     "main":  "AP 딜러",
                      "role":  "",
                      "effects":  [
 
@@ -262,7 +262,7 @@ window.TFT_SET19_INFO = {
                             ]
             },
     "브라이어":  {
-                 "main":  "AD 딜러",
+                 "main":  "AD 브루저",
                  "role":  "",
                  "effects":  [
                                  "체력 회복"
@@ -333,7 +333,7 @@ window.TFT_SET19_INFO = {
                             ]
             },
     "신드라":  {
-                "main":  "AP 유틸",
+                "main":  "AP 딜러",
                 "role":  "",
                 "effects":  [
 
@@ -371,7 +371,7 @@ window.TFT_SET19_INFO = {
                  "unlock":  "마법사/원거리 딜러에게 쇠사슬 조끼 장착 + 7레벨"
              },
     "알룬":  {
-               "main":  "AP 유틸",
+               "main":  "AP 딜러",
                "role":  "",
                "effects":  [
 
@@ -430,14 +430,14 @@ window.TFT_SET19_INFO = {
                             ]
             },
     "로크":  {
-               "main":  "AP 딜러",
+               "main":  "AP 브루저",
                "role":  "",
                "effects":  [
 
                            ]
            },
     "멜":  {
-              "main":  "AP 유틸",
+              "main":  "AP 딜러",
               "role":  "",
               "effects":  [
 
@@ -523,7 +523,7 @@ window.TFT_SET19_INFO = {
                "unlock":  "서로 다른 비치 팝 또는 전쟁기계 챔피언 5명 + 7레벨"
            },
     "아칼리 (K/DA)":  {
-                       "main":  "AD 딜러",
+                       "main":  "AD 브루저",
                        "role":  "",
                        "effects":  [
 
@@ -601,7 +601,7 @@ window.TFT_SET19_INFO = {
                             ]
             },
     "누누와 윌럼프":  {
-                    "main":  "AP 딜러",
+                    "main":  "AP 탱커",
                     "role":  "",
                     "effects":  [
                                     "체력 회복"
@@ -631,7 +631,7 @@ window.TFT_SET19_INFO = {
                 "unlock":  "비치 팝 칸에서 코스트별 챔피언 1명씩 전투 시작"
             },
     "티모":  {
-               "main":  "AP 유틸",
+               "main":  "AP 딜러",
                "role":  "",
                "effects":  [
 
@@ -677,7 +677,7 @@ window.TFT_SET19_INFO = {
                   "unlock":  "앙상블 5명을 모두 모으고 가장 강한 말자하로 피해 60,000"
               },
     "라칸":  {
-               "main":  "AP 유틸",
+               "main":  "AP 브루저",
                "role":  "",
                "effects":  [
                                "광역 매혹 · 기절"
@@ -685,7 +685,7 @@ window.TFT_SET19_INFO = {
                "unlock":  "8레벨 이상에서 4연승 또는 3연패"
            },
     "스미치":  {
-                "main":  "AD 딜러",
+                "main":  "AD 브루저",
                 "role":  "",
                 "effects":  [
 

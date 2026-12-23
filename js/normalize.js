@@ -36,12 +36,27 @@ window.TFTNormalize = (function () {
     ksante: '크산테',
     nunu: '누누와 윌럼프',
     모데: '모데카이저',
+    seraphine: '세라핀',
+    seraphine19: '세라핀',
+    seraphine19indie: '세라핀',
+    seraphineindie19: '세라핀',
+    seraphineindie: '세라핀',
+    seraphine19risingstar: '세라핀',
+    seraphinerisingstar19: '세라핀',
+    seraphinerisingstar: '세라핀',
+    seraphine19superstar: '세라핀',
+    seraphinesuperstar19: '세라핀',
+    seraphinesuperstar: '세라핀',
+    da_seraphine19_indie: '세라핀',
+    da_seraphine19_risingstar: '세라핀',
+    da_seraphine19_superstar: '세라핀',
   });
 
   function championName(raw) {
     if (!raw) return '';
     const s = String(raw).trim();
     if (SET19.costs[s] !== undefined) return s;
+    if (/seraphine/i.test(s)) return '세라핀';
     const low = s.toLowerCase();
     if (champByNorm[low]) return champByNorm[low];
     const norm = s
@@ -59,7 +74,9 @@ window.TFTNormalize = (function () {
     beachpop: '비치 팝', classical: '클래식', hyperpop: '하이퍼팝',
     ionicspark: 'Ionic Spark', jazz: '재즈', kda: 'K/DA',
     pentakill: '펜타킬', truedamage: 'True Damage', heartsteel: 'HEARTSTEEL',
-    rock: '락', indie: '인디', illbeats: '일비트', tango: '탱고',
+    rock: '락', indie: '인디', risingstar: '떠오르는 별', superstar: '슈퍼스타',
+    seraphine19indietrait: '인디', seraphine19risingstartrait: '떠오르는 별', seraphine19superstartrait: '슈퍼스타',
+    illbeats: '일류 비트', tango: '탱고',
     bodyguard: '경호대', juggernaut: '전쟁기계', frontman: '프론트맨',
     choreographer: '안무가', slayer: '학살자', renegade: '무법자',
     prodigy: '신동', starmaker: '스타 제조기', rapidfire: '신속타격대',
@@ -638,6 +655,30 @@ window.TFTNormalize = (function () {
     return { carries, levels };
   }
 
+  /* 보드 위 3성 챔피언 수에 따른 세라핀 진화 단계 계산 (0: 인디 / 1~3: 떠오르는 별 / 4+: 슈퍼스타) */
+  function getSeraphineForm(placedUnits) {
+    const FORMS = window.TFT_SERAPHINE_FORMS || {};
+    const uniqueThreeStars = new Set();
+    (placedUnits || []).forEach((u) => {
+      if (Number(u.stars) >= 3 && u.name) uniqueThreeStars.add(u.name);
+    });
+    const threeStarCount = uniqueThreeStars.size;
+    const base = threeStarCount >= 4
+      ? FORMS.superstar
+      : threeStarCount >= 1
+        ? FORMS.rising
+        : FORMS.indie;
+    if (!base) {
+      return {
+        key: threeStarCount >= 4 ? 'superstar' : threeStarCount >= 1 ? 'rising' : 'indie',
+        traitName: threeStarCount >= 4 ? '슈퍼스타' : threeStarCount >= 1 ? '떠오르는 별' : '인디',
+        label: threeStarCount >= 4 ? '슈퍼스타' : threeStarCount >= 1 ? '떠오르는 별' : '인디',
+        threeStarCount,
+      };
+    }
+    return { ...base, threeStarCount };
+  }
+
   function calcBoardTraits(placedUnits) {
     const uniqueByName = new Map();
     placedUnits.forEach((u) => {
@@ -648,6 +689,7 @@ window.TFTNormalize = (function () {
     });
     const names = [...uniqueByName.keys()];
     const ICONS_MAP = window.TFT_TRAIT_ICONS || {};
+    const seraForm = names.includes('세라핀') ? getSeraphineForm(placedUnits) : null;
     const list = [];
     (SET19.traits || []).forEach((t) => {
       const matchedNames = names.filter((n) => t.champions.includes(n));
@@ -687,8 +729,14 @@ window.TFTNormalize = (function () {
           rankWeight = activeIdx + 1;
         }
       }
+      const isSeraphineUnique = t.name === '인디 / 떠오르는 별 / 슈퍼스타' && seraForm;
+      const displayName = isSeraphineUnique ? seraForm.traitName : t.name;
+      const displayIcon = isSeraphineUnique
+        ? (seraForm.icon || ICONS_MAP[seraForm.traitName] || ICONS_MAP[t.name] || '')
+        : (ICONS_MAP[t.name] || '');
       list.push({
-        name: t.name,
+        name: displayName,
+        rawName: t.name,
         kind: t.kind,
         count,
         breakpoints: bps,
@@ -696,7 +744,8 @@ window.TFTNormalize = (function () {
         tierLevel: activeIdx + 1,
         tierStyle,
         rankWeight,
-        icon: ICONS_MAP[t.name] || '',
+        icon: displayIcon,
+        seraphineForm: isSeraphineUnique ? seraForm : null,
       });
     });
     list.sort((a, b) => Number(b.active) - Number(a.active) || b.rankWeight - a.rankWeight || b.count - a.count || a.name.localeCompare(b.name, 'ko'));
@@ -1035,6 +1084,7 @@ window.TFTNormalize = (function () {
     mergeLiveStatsIntoCurated,
     buildLevelBoards,
     calcBoardTraits,
+    getSeraphineForm,
     calcTotalComponents,
     matchesQuery,
     computeSpecialHexes,

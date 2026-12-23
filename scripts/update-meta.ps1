@@ -86,7 +86,11 @@ $champNameByKey = @{}
 $portPath = Join-Path $RootDir "js\champion-portraits.js"
 if (Test-Path $portPath) {
   $pRaw = [IO.File]::ReadAllText($portPath, [Text.Encoding]::UTF8)
-  $pJson = (($pRaw -replace '^[\s\S]*?window\.TFT_PORTRAITS\s*=\s*', '') -replace ';\s*$', '') | ConvertFrom-Json
+  if ($pRaw -match '(?s)window\.TFT_PORTRAITS\s*=\s*(\{.*?\});') {
+    $pJson = $Matches[1] | ConvertFrom-Json
+  } else {
+    $pJson = (($pRaw -replace '^[\s\S]*?window\.TFT_PORTRAITS\s*=\s*', '') -replace ';\s*$', '') | ConvertFrom-Json
+  }
   foreach ($prop in $pJson.PSObject.Properties) {
     $kor = $prop.Name
     $url = [string]$prop.Value
@@ -122,6 +126,7 @@ function Resolve-TraitName([string]$rawTrait) {
 }
 function Resolve-ChampName([string]$charId) {
   if ([string]::IsNullOrWhiteSpace($charId)) { return "" }
+  if ($charId -match 'Seraphine') { return "세라핀" }
   $raw = $charId.ToLower()
   if ($champNameByKey.ContainsKey($raw)) { return $champNameByKey[$raw] }
   $clean = ($charId -replace '^DA_|^TFT\d+_|^19_|19$|_19_', '').ToLower()

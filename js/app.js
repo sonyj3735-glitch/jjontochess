@@ -300,6 +300,7 @@
     itemRole: 'ALL',
     itemSearch: '',
     metaItemStats: liveMetaSeed?.itemStats || null,
+    metaChampItemStats: liveMetaSeed?.champItemStats || null,
 
     cheeseBadge: 'ALL',
     cheeseSearch: '',
@@ -664,6 +665,7 @@
         if (mRes.data.updatedAt) state.metaUpdatedAt = mRes.data.updatedAt;
         if (mRes.data.tierSamples) state.metaTierSamples = mRes.data.tierSamples;
         if (mRes.data.itemStats) state.metaItemStats = mRes.data.itemStats;
+        if (mRes.data.champItemStats) state.metaChampItemStats = mRes.data.champItemStats;
         if (mRes.data.patch) state.patch = mRes.data.patch;
         updatedAny = true;
       }
@@ -1296,6 +1298,7 @@
       items: u.items || [],
     }));
     const boardTraits = NORM.calcBoardTraits(placed);
+    const seraForm = placed.some((u) => u.name === '세라핀') && NORM.getSeraphineForm ? NORM.getSeraphineForm(placed) : null;
     const specialHexes = NORM.computeSpecialHexes ? NORM.computeSpecialHexes(placed, cur, true) : [];
     const totalComps = NORM.calcTotalComponents(placed.filter((u) => u.items.length));
 
@@ -1322,7 +1325,9 @@
           }
           return '<div class="hex-slot"><div class="hex-shape"><div class="hex-shape-inner"></div></div></div>';
         }
-        const imgUrl = PICS[u.name] || '';
+        const isSera = u.name === '세라핀' && seraForm;
+        const imgUrl = isSera ? (seraForm.img || PICS[u.name] || '') : (PICS[u.name] || '');
+        const fallbackAttr = isSera && seraForm.fallback ? ` onerror="this.onerror=null;this.src='${esc(seraForm.fallback)}'"` : '';
         const isLocked = Boolean(INFO[u.name]?.unlock);
         const stars = '★'.repeat(u.stars || 2);
         const itemsHtml = (u.items || []).slice(0, 3).map((itName) => {
@@ -1330,12 +1335,12 @@
           return itObj?.icon ? `<img class="hex-item-img" src="${esc(itObj.icon)}" alt="${esc(itName)}" title="${esc(itName)}" />` : '';
         }).join('');
         return `
-          <div class="hex-slot occupied cost-${u.cost}" data-champ="${esc(u.name)}" tabindex="0">
+          <div class="hex-slot occupied cost-${u.cost}" data-champ="${esc(u.name)}" ${isSera ? `data-seraphine-stage="${esc(seraForm.key)}"` : ''} tabindex="0">
             <div class="hex-stars star-${u.stars || 2}">${stars}</div>
             ${isLocked ? '<div class="hex-lock" title="해금 기물">🔒</div>' : ''}
             <div class="hex-shape">
               <div class="hex-shape-inner">
-                ${imgUrl ? `<img class="hex-portrait" src="${esc(imgUrl)}" alt="${esc(u.name)}" loading="lazy" />` : ''}
+                ${imgUrl ? `<img class="hex-portrait" src="${esc(imgUrl)}" alt="${esc(u.name)}" loading="lazy"${fallbackAttr} />` : ''}
                 <div class="hex-champ-name">${esc(u.name.replace(/\s*\(.*?\)/g, ''))}</div>
               </div>
             </div>
@@ -1372,7 +1377,7 @@
                     return `${idx > 0 ? '<span>▸</span>' : ''}<span class="${hit ? 'bp-on' : ''}">${bp}</span>`;
                   }).join('');
               return `
-                <div class="synergy-pill ${t.active ? 'active' : 'inactive'} tier-${esc(tierCls)}">
+                <div class="synergy-pill ${t.active ? 'active' : 'inactive'} tier-${esc(tierCls)}" data-synergy-tip="${esc(t.name)}">
                   <div class="synergy-hex-wrap">
                     <div class="synergy-hex-inner">
                       ${t.icon ? `<img class="synergy-hex-icon" src="${esc(t.icon)}" alt="${esc(t.name)}" loading="lazy" />` : `<span style="font-size:11px;font-weight:800">${t.count}</span>`}
@@ -1700,6 +1705,7 @@
           state.metaUpdatedAt = parsed.updatedAt || new Date().toLocaleString('ko-KR');
           if (parsed.tierSamples) state.metaTierSamples = parsed.tierSamples;
           if (parsed.itemStats) state.metaItemStats = parsed.itemStats;
+          if (parsed.champItemStats) state.metaChampItemStats = parsed.champItemStats;
           closeModal();
           render();
           toast(`한국 서버 ${parsed.comps.length}개 메타 조합 통계를 불러왔습니다!`);
@@ -1855,6 +1861,7 @@
     const lv = activeLevel && levels[activeLevel] ? activeLevel : (levels[defaultLv] ? defaultLv : 8);
     const placed = levels[lv] || [];
     const boardTraits = NORM.calcBoardTraits(placed);
+    const seraForm = placed.some((u) => u.name === '세라핀') && NORM.getSeraphineForm ? NORM.getSeraphineForm(placed) : null;
     const targetBoard = levels[defaultLv] || placed;
     const itemHolders = targetBoard.filter((u) => Array.isArray(u.items) && u.items.length);
     const totalComps = NORM.calcTotalComponents(itemHolders.length ? itemHolders : comp.carries);
@@ -1897,7 +1904,9 @@
           }
           return `<div class="hex-slot ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" data-hex-r="${r}" data-hex-c="${c}"><div class="hex-shape"><div class="hex-shape-inner">${devOn ? '<span style="font-size:15px;color:rgba(148,163,184,0.28)">+</span>' : ''}</div></div></div>`;
         }
-        const imgUrl = PICS[u.name] || '';
+        const isSera = u.name === '세라핀' && seraForm;
+        const imgUrl = isSera ? (seraForm.img || PICS[u.name] || '') : (PICS[u.name] || '');
+        const fallbackAttr = isSera && seraForm.fallback ? ` onerror="this.onerror=null;this.src='${esc(seraForm.fallback)}'"` : '';
         const isLocked = Boolean(INFO[u.name]?.unlock);
         const stars = '★'.repeat(u.stars || 2);
         const itemsHtml = (u.items || []).slice(0, 3).map((itName) => {
@@ -1907,12 +1916,12 @@
             : '';
         }).join('');
         return `
-          <div class="hex-slot occupied cost-${u.cost} ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" ${devOn ? 'draggable="true"' : ''} data-hex-r="${r}" data-hex-c="${c}" data-champ="${esc(u.name)}" tabindex="0">
+          <div class="hex-slot occupied cost-${u.cost} ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" ${devOn ? 'draggable="true"' : ''} data-hex-r="${r}" data-hex-c="${c}" data-champ="${esc(u.name)}" ${isSera ? `data-seraphine-stage="${esc(seraForm.key)}"` : ''} tabindex="0">
             <div class="hex-stars star-${u.stars || 2}">${stars}</div>
             ${isLocked ? '<div class="hex-lock" title="해금 기물">🔒</div>' : ''}
             <div class="hex-shape">
               <div class="hex-shape-inner">
-                ${imgUrl ? `<img class="hex-portrait" src="${esc(imgUrl)}" alt="${esc(u.name)}" loading="lazy" />` : ''}
+                ${imgUrl ? `<img class="hex-portrait" src="${esc(imgUrl)}" alt="${esc(u.name)}" loading="lazy"${fallbackAttr} />` : ''}
                 <div class="hex-champ-name">${esc(u.name.replace(/\s*\(.*?\)/g, ''))}</div>
               </div>
             </div>
@@ -1988,7 +1997,7 @@
                   return `${idx > 0 ? '<span>▸</span>' : ''}<span class="${hit ? 'bp-on' : ''}">${bp}</span>`;
                 }).join('');
             return `
-              <div class="synergy-pill ${t.active ? 'active' : 'inactive'} tier-${esc(tierCls)}">
+              <div class="synergy-pill ${t.active ? 'active' : 'inactive'} tier-${esc(tierCls)}" data-synergy-tip="${esc(t.name)}">
                 <div class="synergy-hex-wrap">
                   <div class="synergy-hex-inner">
                     ${t.icon ? `<img class="synergy-hex-icon" src="${esc(t.icon)}" alt="${esc(t.name)}" loading="lazy" />` : `<span style="font-size:11px;font-weight:800">${t.count}</span>`}
@@ -2650,6 +2659,100 @@
     };
   }
 
+  /* 챔피언별 Riot API 실시간 승률(Place Delta) 기반 추천 완성 아이템 5개 반환 (역할군 가중치 제거) */
+  window.TFTGetChampBestItems = function (champName) {
+    const cn = NORM.championName(champName) || champName;
+    if (!cn) return [];
+
+    const normals = state.items
+      .filter((it) => !it.hidden && it.category === 'normal' && it.icon && !/^전략가의 /.test(it.name))
+      .map(resolveItemWithLiveStats);
+    const normalByName = new Map(normals.map((it) => [it.name, it]));
+
+    const picked = [];
+    const seen = new Set();
+    const pushItem = (rawName, liveDelta = null) => {
+      if (picked.length >= 5) return;
+      const k = NORM.itemName(rawName);
+      if (!k || seen.has(k)) return;
+      const obj = normalByName.get(k);
+      if (!obj) return;
+      seen.add(k);
+      picked.push({
+        name: obj.name,
+        icon: obj.icon,
+        delta: typeof liveDelta === 'number' ? liveDelta : (obj.isLiveStat ? obj.liveDelta : null),
+      });
+    };
+
+    /* 1순위: Riot API 실시간 챔피언별 장착 아이템 승률(Place Delta) 통계 (champItemStats) */
+    const rawChampStats = state.metaChampItemStats && (state.metaChampItemStats[cn] || null);
+    if (Array.isArray(rawChampStats) && rawChampStats.length) {
+      [...rawChampStats]
+        .sort((a, b) => (a.delta ?? 9) - (b.delta ?? 9) || (b.games || 0) - (a.games || 0))
+        .forEach((row) => pushItem(row.item || row.name, typeof row.delta === 'number' ? row.delta : null));
+    }
+
+    /* 2순위: Riot API 실시간 아이템별 대표 챔피언(itemStats.topChamps)에 해당 챔피언이 포함된 완성 아이템 (승률 높은 순) */
+    if (picked.length < 5) {
+      const apiTopMatches = normals
+        .filter((it) => it.isLiveStat && (it.effectiveFit || []).some((f) => (NORM.championName(f) || f) === cn))
+        .sort((a, b) => (a.liveDelta ?? 9) - (b.liveDelta ?? 9));
+      apiTopMatches.forEach((it) => pushItem(it.name, it.liveDelta));
+    }
+
+    /* 3순위: 메타 덱 · 연승 빌드업 · 실시간 수집 덱 · 공식 추천 챔피언(it.fit)에 실제 매칭된 아이템 (승률 높은 순, 역할군 추정 없음) */
+    if (picked.length < 5) {
+      const deckCounts = {};
+      const addDeckItem = (itName, weight = 1) => {
+        const k = NORM.itemName(itName);
+        if (k && normalByName.has(k)) deckCounts[k] = (deckCounts[k] || 0) + weight;
+      };
+      (state.comps || []).forEach((comp) => {
+        const targetBoard = (comp.levelBoards && comp.levelBoards[comp.targetLevel || 8]) || comp.units || [];
+        targetBoard.forEach((u) => {
+          if (u.name === cn && Array.isArray(u.items)) u.items.forEach((it) => addDeckItem(it, 2));
+        });
+        (comp.carries || []).forEach((u) => {
+          if (u.name === cn && Array.isArray(u.items)) u.items.forEach((it) => addDeckItem(it, 2));
+        });
+      });
+      (WIN_STREAK_BUILDUPS || []).forEach((b) => {
+        (b.units || []).forEach((u) => {
+          if (u.name === cn && Array.isArray(u.items)) u.items.forEach((it) => addDeckItem(it, 2));
+        });
+      });
+      if (liveMetaSeed && Array.isArray(liveMetaSeed.comps)) {
+        liveMetaSeed.comps.forEach((lc) => {
+          (lc.carries || []).forEach((u) => {
+            if ((NORM.championName(u.name) || u.name) === cn && Array.isArray(u.items)) {
+              u.items.forEach((it) => addDeckItem(it, 3));
+            }
+          });
+        });
+      }
+      normals.forEach((it) => {
+        if ((it.fit || []).some((f) => (NORM.championName(f) || f) === cn)) {
+          addDeckItem(it.name, 1);
+        }
+      });
+
+      const candidates = Object.keys(deckCounts)
+        .filter((k) => !seen.has(k))
+        .map((k) => ({ it: normalByName.get(k), cnt: deckCounts[k] }))
+        .filter((x) => x.it)
+        .sort((a, b) =>
+          (a.it.isLiveStat && b.it.isLiveStat
+            ? (a.it.liveDelta - b.it.liveDelta)
+            : (b.cnt - a.cnt)) ||
+          (a.it.liveDelta ?? 9) - (b.it.liveDelta ?? 9)
+        );
+      candidates.forEach((x) => pushItem(x.it.name, x.it.isLiveStat ? x.it.liveDelta : null));
+    }
+
+    return picked;
+  };
+
   function renderRecipeVisual(recipe) {
     if (!recipe || !recipe.length) return '';
     return `<div class="recipe-visual">${recipe.map((partName, idx) => {
@@ -2661,9 +2764,18 @@
   }
 
   function renderFitChampsVisual(champs) {
-    const list = Array.isArray(champs) ? champs.filter(Boolean).slice(0, 4) : [];
-    if (!list.length) return '';
-    return `<div class="fit-champs-visual">${list.map((cName) => `
+    const rawList = Array.isArray(champs) ? champs.filter(Boolean) : [];
+    const seen = new Set();
+    const list = [];
+    rawList.forEach((raw) => {
+      const resolved = NORM.championName(raw) || raw;
+      if (!resolved || seen.has(resolved)) return;
+      seen.add(resolved);
+      list.push(resolved);
+    });
+    const finalList = list.slice(0, 4);
+    if (!finalList.length) return '';
+    return `<div class="fit-champs-visual">${finalList.map((cName) => `
       <span class="fit-champ-chip">
         ${window.TFTChampions.portrait(cName, 'small')}
         <span>${esc(cName)}</span>
@@ -2672,7 +2784,7 @@
   }
 
   function renderItemTooltipHtml(it) {
-    const catLabel = { normal: '완성', radiant: '찬란한', artifact: '유물', component: '조합 재료' };
+    const catLabel = { normal: '완성', emblem: '상징', radiant: '찬란한', artifact: '유물', component: '조합 재료' };
     return `
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
         ${ICONS.itemEmblem(it)}
@@ -2708,6 +2820,92 @@
   itemHoverTip.className = 'item-hover-tip';
   itemHoverTip.hidden = true;
   document.body.appendChild(itemHoverTip);
+
+  /* 덱 조합 시너지 호버 툴팁 (효과 + 소속 챔피언 목록 · 챔피언 호버 시 이름만 표시) */
+  const synergyHoverTip = document.createElement('div');
+  synergyHoverTip.className = 'synergy-hover-tip';
+  synergyHoverTip.hidden = true;
+  document.body.appendChild(synergyHoverTip);
+  let synHideTimer = null;
+
+  function showSynergyHoverTip(pillEl) {
+    if (!pillEl) return;
+    if (synHideTimer) { clearTimeout(synHideTimer); synHideTimer = null; }
+    const tName = pillEl.dataset.synergyTip;
+    const seraStageNames = { '인디': 'indie', '떠오르는 별': 'rising', '슈퍼스타': 'superstar' };
+    const seraStageKey = seraStageNames[tName] || '';
+    const tr = ((window.TFT_SET19 && window.TFT_SET19.traits) || []).find(
+      (x) => x.name === tName || (seraStageKey && x.name === '인디 / 떠오르는 별 / 슈퍼스타')
+    );
+    if (!tr) { synergyHoverTip.hidden = true; return; }
+    const seraForm = seraStageKey && window.TFT_SERAPHINE_FORMS ? window.TFT_SERAPHINE_FORMS[seraStageKey] : null;
+    const displayTitle = seraForm ? seraForm.traitName : tr.name;
+    const icon = (seraForm && seraForm.icon) || (window.TFT_TRAIT_ICONS || {})[displayTitle] || (window.TFT_TRAIT_ICONS || {})[tr.name] || '';
+    const PICS = window.TFT_PORTRAITS || {};
+    const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
+    const isUnique = tr.kind === 'unique';
+    const stepsHtml = Array.isArray(tr.steps) && tr.steps.length
+      ? `<ul class="syn-tip-steps">${tr.steps.map((s) => {
+          const isCurSera = seraForm && s.includes(seraForm.traitName);
+          const cls = /^프리즘/.test(s) ? 'is-prism' : (isCurSera ? 'is-current-stage' : '');
+          return `<li class="${cls}">${esc(s)}</li>`;
+        }).join('')}</ul>`
+      : '';
+    const champsHtml = (tr.champions || []).map((cn) => {
+      const cost = COSTS[cn] || 1;
+      const img = (cn === '세라핀' && seraForm && seraForm.img) ? seraForm.img : (PICS[cn] || '');
+      const shortName = cn.replace(/\s*\(.*?\)/g, '');
+      return `
+        <div class="syn-tip-champ cost-${cost}" data-only-name="${esc(shortName)}">
+          ${img ? `<img src="${esc(img)}" alt="${esc(shortName)}" loading="lazy" />` : `<span>${esc(shortName.slice(0, 2))}</span>`}
+          <span class="syn-tip-name-pop">${esc(shortName)}</span>
+        </div>
+      `;
+    }).join('');
+
+    synergyHoverTip.innerHTML = `
+      <div class="syn-tip-head">
+        ${icon ? `<span class="trait-card-icon ${isUnique ? 'is-unique' : ''}"><img src="${esc(icon)}" alt="${esc(displayTitle)}" /></span>` : ''}
+        <strong style="font-size:14.5px;${isUnique ? 'color:#fdba74' : ''}">${esc(displayTitle)}</strong>
+        ${seraForm ? `<span class="tag tag-gold" style="font-size:10.5px">현재 진화 단계</span>` : ''}
+        ${tr.breakpoints && tr.breakpoints.length > 1 ? `<span class="tag tag-gold" style="font-size:10.5px">${tr.breakpoints.join(' / ')}</span>` : ''}
+      </div>
+      ${tr.desc ? `<p class="syn-tip-desc">${esc(tr.desc)}</p>` : ''}
+      ${stepsHtml}
+      ${champsHtml ? `<div class="syn-tip-champs-label">소속 챔피언 (${tr.champions.length}명)</div><div class="syn-tip-champs">${champsHtml}</div>` : ''}
+    `;
+    synergyHoverTip.hidden = false;
+
+    const r = pillEl.getBoundingClientRect();
+    const w = synergyHoverTip.offsetWidth;
+    const h = synergyHoverTip.offsetHeight;
+    let left = r.right + 10;
+    if (left + w > window.innerWidth - 10) left = Math.max(10, r.left - w - 10);
+    let top = r.top - 8;
+    if (top + h > window.innerHeight - 10) top = Math.max(10, window.innerHeight - h - 10);
+    synergyHoverTip.style.left = left + 'px';
+    synergyHoverTip.style.top = top + 'px';
+  }
+
+  function scheduleHideSynergyTip() {
+    if (synHideTimer) clearTimeout(synHideTimer);
+    synHideTimer = setTimeout(() => { synergyHoverTip.hidden = true; }, 140);
+  }
+
+  synergyHoverTip.addEventListener('mouseenter', () => {
+    if (synHideTimer) { clearTimeout(synHideTimer); synHideTimer = null; }
+  });
+  synergyHoverTip.addEventListener('mouseleave', scheduleHideSynergyTip);
+
+  document.addEventListener('mouseover', (e) => {
+    const pill = e.target.closest ? e.target.closest('[data-synergy-tip]') : null;
+    if (pill) {
+      showSynergyHoverTip(pill);
+    } else if (!synergyHoverTip.hidden && !synergyHoverTip.contains(e.target)) {
+      scheduleHideSynergyTip();
+    }
+  });
+  document.addEventListener('scroll', () => { synergyHoverTip.hidden = true; }, true);
 
   function showItemHoverTip(tileEl) {
     if (!tileEl) { itemHoverTip.hidden = true; return; }
