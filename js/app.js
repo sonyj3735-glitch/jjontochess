@@ -643,49 +643,93 @@
     };
   }
 
-  /* 배포 환경(HTTP)에서 자동 업데이트 JSON이 있으면 병합 */
-  async function syncRemoteDataIfAvailable(silent = true) {
+  /* 배포 환경(GitHub Pages)에서 서버 자동 업데이트 JSON을 즉시 불러와 병합 */
+  async function syncRemoteDataIfAvailable(silent = true, scope = 'all') {
     if (window.location.protocol === 'file:') {
-      if (!silent) toast('로컬 파일 모드입니다. 배포(GitHub Pages/Vercel) 후 자동 업데이트가 활성화됩니다.');
+      if (!silent) toast('로컬 파일 모드입니다. 배포된 GitHub 사이트에서 최신 서버 데이터를 바로 불러옵니다.');
       return false;
     }
     let updatedAny = false;
-    const fRes = await STORE.tryFetchJson('./data/friends.json');
-    if (fRes.ok && Array.isArray(fRes.data?.friends) && fRes.data.friends.length) {
-      state.friends = fRes.data.friends.map(normalizeFriendRow);
-      if (fRes.data.updatedAt) state.updatedAt = fRes.data.updatedAt;
-      state.dataMode = 'live';
-      updatedAny = true;
+    if (scope === 'all' || scope === 'ranking') {
+      const fRes = await STORE.tryFetchJson('./data/friends.json');
+      if (fRes.ok && Array.isArray(fRes.data?.friends) && fRes.data.friends.length) {
+        state.friends = fRes.data.friends.map(normalizeFriendRow);
+        if (fRes.data.updatedAt) state.updatedAt = fRes.data.updatedAt;
+        state.dataMode = 'live';
+        updatedAny = true;
+      }
     }
-    const mRes = await STORE.tryFetchJson('./data/meta.json');
-    if (mRes.ok && Array.isArray(mRes.data?.comps) && mRes.data.comps.length) {
-      state.comps = buildAuthoritativeComps(mRes.data.comps);
-      state.metaLive = Boolean(mRes.data.source === 'riot_api_kr');
-      if (mRes.data.updatedAt) state.metaUpdatedAt = mRes.data.updatedAt;
-      if (mRes.data.tierSamples) state.metaTierSamples = mRes.data.tierSamples;
-      if (mRes.data.itemStats) state.metaItemStats = mRes.data.itemStats;
-      if (mRes.data.patch) state.patch = mRes.data.patch;
-      updatedAny = true;
+    if (scope === 'all' || scope === 'meta' || scope === 'items') {
+      const mRes = await STORE.tryFetchJson('./data/meta.json');
+      if (mRes.ok && Array.isArray(mRes.data?.comps) && mRes.data.comps.length) {
+        state.comps = buildAuthoritativeComps(mRes.data.comps);
+        state.metaLive = Boolean(mRes.data.source === 'riot_api_kr');
+        if (mRes.data.updatedAt) state.metaUpdatedAt = mRes.data.updatedAt;
+        if (mRes.data.tierSamples) state.metaTierSamples = mRes.data.tierSamples;
+        if (mRes.data.itemStats) state.metaItemStats = mRes.data.itemStats;
+        if (mRes.data.patch) state.patch = mRes.data.patch;
+        updatedAny = true;
+      }
     }
-    const cRes = await STORE.tryFetchJson('./data/cheese.json');
-    if (cRes.ok && Array.isArray(cRes.data?.items) && cRes.data.items.length) {
-      state.cheese = cRes.data.items;
-      state.cheeseLastCheck = cRes.data.updatedAt || new Date().toLocaleString('ko-KR');
-      updatedAny = true;
+    if (scope === 'all' || scope === 'items') {
+      const iRes = await STORE.tryFetchJson('./data/items.json');
+      if (iRes.ok && Array.isArray(iRes.data?.items) && iRes.data.items.length) {
+        const devItemOv = (DEV && DEV.getOverrides().items) || {};
+        state.items = iRes.data.items
+          .map((it) => {
+            const ov = devItemOv[it.id] || devItemOv[it.name];
+            const merged = ov ? { ...it, ...ov } : it;
+            return {
+              ...merged,
+              fit: toList(merged.fit),
+              recipe: toList(merged.recipe).length ? toList(merged.recipe) : null,
+            };
+          })
+          .filter((it) => !it.hidden);
+        if (iRes.data.updatedAt) state.itemsUpdatedAt = iRes.data.updatedAt;
+        updatedAny = true;
+      }
     }
-    const vRes = await STORE.tryFetchJson('./data/videos.json');
-    if (vRes.ok && Array.isArray(vRes.data?.videos) && vRes.data.videos.length) {
-      state.videos = vRes.data.videos;
-      updatedAny = true;
+    if (scope === 'all' || scope === 'hub') {
+      const cRes = await STORE.tryFetchJson('./data/cheese.json');
+      if (cRes.ok && Array.isArray(cRes.data?.items) && cRes.data.items.length) {
+        state.cheese = cRes.data.items;
+        state.cheeseLastCheck = cRes.data.updatedAt || new Date().toLocaleString('ko-KR');
+        updatedAny = true;
+      }
+      const vRes = await STORE.tryFetchJson('./data/videos.json');
+      if (vRes.ok && Array.isArray(vRes.data?.videos) && vRes.data.videos.length) {
+        state.videos = vRes.data.videos;
+        updatedAny = true;
+      }
     }
     updateHeaderIndicators();
     if (updatedAny) {
       render();
-      if (!silent) toast('최신 데이터로 새로고침했습니다.');
-    } else if (!silent) {
-      toast('이미 최신 데이터 상태입니다.');
     }
     return updatedAny;
+  }
+
+  /* 원클릭 새로고침 (로딩 표시 -> GitHub 서버 최신 데이터 즉시 반영) */
+  async function handleQuickRefresh(btnEl, scope, label) {
+    if (!btnEl || btnEl.disabled) return;
+    const origHtml = btnEl.innerHTML;
+    btnEl.disabled = true;
+    btnEl.innerHTML = '<span class="spin-dot"></span> 새로고침 중...';
+    const minWait = new Promise((r) => setTimeout(r, 420));
+    const [ok] = await Promise.all([syncRemoteDataIfAvailable(true, scope), minWait]);
+    if (document.body.contains(btnEl)) {
+      btnEl.disabled = false;
+      btnEl.innerHTML = origHtml;
+    }
+    if (ok) {
+      const ts = scope === 'ranking' ? state.updatedAt : state.metaUpdatedAt;
+      toast(`${label} 새로고침 완료! (기준: ${ts})`);
+    } else if (window.location.protocol === 'file:') {
+      toast('로컬 파일 모드입니다. 배포된 사이트에서는 최신 서버 데이터로 즉시 새로고침됩니다.');
+    } else {
+      toast(`${label} 이미 최신 상태입니다.`);
+    }
   }
 
   /* =========================================================
@@ -753,17 +797,15 @@
           <p class="page-desc">우리 멤버 10명의 티어·TOP4 확률·평균 등수를 Riot API로 불러와 한눈에 비교합니다.</p>
         </div>
         <div class="hero-actions">
-          <button class="btn btn-cyan" id="openRiotRefreshBtn" type="button">${ICONS.ui('refresh')} RIOT API 새로고침</button>
+          <button class="btn btn-cyan" id="refreshFriendsBtn" type="button">${ICONS.ui('refresh')} 새로고침</button>
           ${isDev() ? `<button class="btn btn-primary" id="addFriendBtn" type="button">${ICONS.ui('plus')} 친구 추가</button>` : ''}
         </div>
       </div>
 
       <div class="info-banner">
         <div>
-          <strong>${state.dataMode === 'live' ? 'Riot API 연동 완료' : '친구 10명 등록 완료 · Riot API 전적 갱신 대기 중'}</strong> ·
-          ${state.dataMode === 'live'
-            ? '최신 전적이 반영되었습니다. <strong>RIOT API 새로고침</strong> 버튼으로 언제든 다시 갱신할 수 있어요.'
-            : '폴더 안의 <strong><code>전적새로고침.bat</code></strong>을 더블클릭하고 API 키만 넣으면 10명 전적이 자동으로 채워집니다!'}
+          <strong>실시간 전적 연동 중</strong> ·
+          서버에서 자동으로 최신 전적을 갱신합니다. <strong>새로고침</strong> 버튼을 누르면 바로 최신 전적을 불러옵니다.
         </div>
         <span style="font-size:12px;color:var(--text-muted)">기준: ${esc(state.updatedAt)}</span>
       </div>
@@ -1139,7 +1181,7 @@
         </div>
         <div class="hero-actions">
           ${isDev() ? `<button class="btn btn-primary" id="addCompBtn" type="button">${ICONS.ui('plus')} 새 덱 추가</button>` : ''}
-          <button class="btn btn-cyan" id="openMetaRefreshBtn" type="button">${ICONS.ui('refresh')} RIOT API 메타 새로고침</button>
+          <button class="btn btn-cyan" id="refreshMetaBtn" type="button">${ICONS.ui('refresh')} 새로고침</button>
           <a class="btn btn-sm" href="https://lolchess.gg/meta" target="_blank" rel="noopener noreferrer">롤체지지 ${ICONS.ui('external')}</a>
           <a class="btn btn-sm" href="https://www.metatft.com/comps" target="_blank" rel="noopener noreferrer">MetaTFT ${ICONS.ui('external')}</a>
           <a class="btn btn-sm" href="https://tftlabs.gg" target="_blank" rel="noopener noreferrer">TFT Labs ${ICONS.ui('external')}</a>
@@ -1148,10 +1190,9 @@
 
       <div class="info-banner">
         <div>
-          <strong>${state.metaLive ? '한국 서버 Riot API 실시간 집계 완료' : '세트 19 티어별 메타 구조 로드됨'}</strong> ·
+          <strong>한국 서버 전 티어 메타 통계</strong> ·
           선택된 티어 <strong>${selectedTiers.length}개</strong> (${selectedTiers.length === ALL_RANK_TIERS.length ? '전체 티어 종합' : selectedTiers.map((t) => TIER_LABEL[t]).join(', ')}) ·
           종합 표본 <strong>${totalSelectedSamples.toLocaleString()}보드</strong>
-          ${state.metaLive ? '' : ' · <code>메타새로고침.bat</code> 실행 시 한국 서버 실제 매치 통계로 자동 전환됩니다.'}
         </div>
         <span style="font-size:12px;color:var(--text-muted)">갱신: ${esc(state.metaUpdatedAt)}</span>
       </div>
@@ -1905,6 +1946,7 @@
           <p class="page-desc">세트 19 전체 ${activeItems.length}개 아이템을 S~D 티어표로 한눈에 확인하세요. 아이콘에 커서를 올리면 조합식·대표 챔피언·설명이 표시됩니다.</p>
         </div>
         <div class="hero-actions">
+          <button class="btn btn-cyan" id="refreshItemsBtn" type="button">${ICONS.ui('refresh')} 새로고침</button>
           <button class="btn ${state.itemViewMode === 'tierlist' ? 'btn-primary' : ''}" data-item-view="tierlist" type="button">티어표 보기</button>
           <button class="btn ${state.itemViewMode === 'cards' ? 'btn-primary' : ''}" data-item-view="cards" type="button">상세 카드 보기</button>
         </div>
@@ -3186,8 +3228,8 @@
     const addFriendBtn = document.getElementById('addFriendBtn');
     if (addFriendBtn) addFriendBtn.onclick = () => openFriendForm();
 
-    const openRiotRefreshBtn = document.getElementById('openRiotRefreshBtn');
-    if (openRiotRefreshBtn) openRiotRefreshBtn.onclick = openRiotRefreshModal;
+    const refreshFriendsBtn = document.getElementById('refreshFriendsBtn');
+    if (refreshFriendsBtn) refreshFriendsBtn.onclick = () => handleQuickRefresh(refreshFriendsBtn, 'ranking', '친구들 전적');
 
     document.querySelectorAll('[data-rank-sort]').forEach((el) => {
       el.onclick = () => {
@@ -3291,8 +3333,8 @@
     });
 
     /* 2. 메타 조합 (10개 티어 다중 선택 & 종합 집계) */
-    const openMetaRefresh = document.getElementById('openMetaRefreshBtn');
-    if (openMetaRefresh) openMetaRefresh.onclick = openMetaRefreshModal;
+    const refreshMetaBtn = document.getElementById('refreshMetaBtn');
+    if (refreshMetaBtn) refreshMetaBtn.onclick = () => handleQuickRefresh(refreshMetaBtn, 'meta', '메타 조합');
 
     document.querySelectorAll('[data-tier-preset]').forEach((el) => {
       el.onclick = () => {
@@ -3336,6 +3378,8 @@
     });
 
     /* 3. 아이템 */
+    const refreshItemsBtn = document.getElementById('refreshItemsBtn');
+    if (refreshItemsBtn) refreshItemsBtn.onclick = () => handleQuickRefresh(refreshItemsBtn, 'items', '아이템 도감');
     document.querySelectorAll('[data-item-view]').forEach((el) => {
       el.onclick = () => { state.itemViewMode = el.dataset.itemView; itemHoverTip.hidden = true; render(); };
     });
