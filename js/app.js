@@ -2581,8 +2581,45 @@
     return (d > 0 ? '+' : '') + d.toFixed(2);
   }
 
+  function findLiveItemStat(it) {
+    const map = state.metaItemStats;
+    if (!map) return null;
+    /* 직접 키 매칭 + DA_* 등 영문 API 코드가 남아있는 통계까지 공식 한글 아이템명으로 자동 합산 */
+    let games = 0;
+    let sumPlace = 0;
+    let top4Count = 0;
+    let deltaWeighted = 0;
+    let deltaGames = 0;
+    let topChamps = [];
+    Object.entries(map).forEach(([k, st]) => {
+      if (!st || !st.games) return;
+      if (k === it.name || k === it.id || NORM.itemName(k) === it.name) {
+        const g = Number(st.games) || 0;
+        games += g;
+        sumPlace += typeof st.sumPlace === 'number' ? st.sumPlace : (Number(st.avgPlace) || 4.5) * g;
+        top4Count += Number(st.top4Count) || 0;
+        if (typeof st.delta === 'number') {
+          deltaWeighted += st.delta * g;
+          deltaGames += g;
+        }
+        if (Array.isArray(st.topChamps) && st.topChamps.length > topChamps.length) {
+          topChamps = st.topChamps.map((cn) => NORM.championName(cn) || cn);
+        }
+      }
+    });
+    if (!games) return null;
+    return {
+      games,
+      sumPlace,
+      avgPlace: sumPlace / games,
+      top4Count,
+      delta: deltaGames > 0 ? deltaWeighted / deltaGames : ((sumPlace / games - 4.5) * games) / (games + 15),
+      topChamps,
+    };
+  }
+
   function resolveItemWithLiveStats(it) {
-    const live = state.metaItemStats && state.metaItemStats[it.name];
+    const live = findLiveItemStat(it);
     if (live && live.games >= 5) {
       const avg = typeof live.avgPlace === 'number' ? live.avgPlace : live.sumPlace / live.games;
       const top4 = (live.top4Count / live.games) * 100;
@@ -2745,10 +2782,9 @@
       <div class="info-banner">
         <div>
           <strong>${liveItemCount > 0 ? `Riot API 실시간 아이템 티어 반영 (${liveItemCount}종 집계)` : '세트 19 아이템 티어표 로드됨'}</strong> ·
-          완성 ${countByCat('normal')} · 찬란한 ${countByCat('radiant')} · 유물 ${countByCat('artifact')} · 재료 ${countByCat('component')}개
-          ${liveItemCount > 0 ? '' : ' · <code>메타새로고침.bat</code> 실행 시 한국 서버 실제 통계로 티어와 대표 챔피언이 자동 갱신됩니다.'}
+          완성 ${countByCat('normal')} · 찬란한 ${countByCat('radiant')} · 유물 ${countByCat('artifact')} · 상징 ${countByCat('emblem')} · 재료 ${countByCat('component')}개
         </div>
-        <span style="font-size:12px;color:var(--text-muted)">갱신: ${esc(state.itemsUpdatedAt)}</span>
+        <span style="font-size:12px;color:var(--text-muted)">갱신: ${esc(liveItemCount > 0 ? state.metaUpdatedAt : state.itemsUpdatedAt)}</span>
       </div>
 
       <div class="subtabs">
