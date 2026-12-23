@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>쫀토체스 | 세트 19 (패치 19.2b)</title>
+  <link rel="icon" type="image/png" href="img/logo-jjontochess.png" />
+  <meta name="description" content="친구들과 함께 보는 TFT 랭킹보드, MetaTFT·TFT Labs·롤체지지 메타 비교, 아이템/찬란한/유물 도감, 날먹 조합 레이더, 유튜버 팁 & 개발자 팁" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/deck-finder.css" />
+</head>
+<body>
+  <!-- 배경 앰비언트 글로우 -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- 상단 네비게이션 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="brand" id="brandBtn" type="button" aria-label="쫀토체스 홈으로 이동">
+        <div class="brand-logo">
+          <img src="img/logo-jjontochess.png" alt="쫀토체스 로고" />
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">쫀토체스</span>
+          <span class="brand-sub" id="headerPatchBadge">SET 19 · Patch 19.2b</span>
+        </div>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
+        <button class="nav-btn active" data-tab="ranking" type="button">
+          <span class="nav-icon" data-icon="trophy"></span>
+          <span>랭킹보드</span>
+        </button>
+        <button class="nav-btn" data-tab="meta" type="button">
+          <span class="nav-icon" data-icon="layers"></span>
+          <span>메타 조합</span>
+        </button>
+        <button class="nav-btn" data-tab="finder" type="button">
+          <span class="nav-icon" data-icon="compare"></span>
+          <span>덱 찾기</span>
+        </button>
+        <button class="nav-btn" data-tab="champions" type="button">
+          <span class="nav-icon" data-icon="users"></span>
+          <span>챔피언·시너지</span>
+        </button>
+        <button class="nav-btn" data-tab="items" type="button">
+          <span class="nav-icon" data-icon="sword"></span>
+          <span>아이템 도감</span>
+        </button>
+        <button class="nav-btn" data-tab="hub" type="button">
+          <span class="nav-icon" data-icon="book"></span>
+          <span>꿀팁 &amp; 공략</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="data-mode-pill" id="dataModePill" title="현재 데이터 상태">패치 19.2b</span>
+        <button class="btn btn-sm dev-mode-btn" id="devModeBtn" type="button" title="개발자 모드 잠금/해제">
+          🔒 개발자
+        </button>
+        <button class="icon-btn" id="openSettingsBtn" type="button" title="데이터 백업 / 복원 / 안내">
+          <span data-icon="settings"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 콘텐츠 -->
+  <main class="main-container" id="appMain">
+    <!-- JS에서 현재 탭 화면을 렌더링합니다 -->
+  </main>
+
+  <!-- 하단 푸터 -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>쫀토체스</strong> · 세트 19: 프리즘 투어 (패치 19.2b)
+      </div>
+      <div class="footer-note">
+        이 사이트는 Riot Games의 공식 서비스가 아니며, Riot Games의 공식 견해를 반영하지 않습니다.
+      </div>
+    </div>
+  </footer>
+
+  <!-- 공용 모달 -->
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">상세 정보</h2>
+        <button class="modal-close" id="modalCloseBtn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- 스크립트 (file:// 더블클릭 실행 호환을 위해 일반 script 사용) -->
+  <script src="js/data.js"></script>
+  <script src="js/items-official.js"></script>
+  <script src="js/friends-live.js"></script>
+  <script src="js/meta-live.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/set19-data.js"></script>
+  <script src="js/set19-info.js"></script>
+  <script src="js/trait-icons.js"></script>
+  <script src="js/dev-overrides.js"></script>
+  <script src="js/dev-mode.js"></script>
+  <script src="js/champion-portraits.js"></script>
+  <script src="js/champions.js"></script>
+  <script src="js/set19-meta-decks.js"></script>
+  <script src="js/normalize.js"></script>
+  <script src="js/deck-finder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
