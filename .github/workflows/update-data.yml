@@ -1,0 +1,51 @@
+name: Update TFT Data Automatically
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Update friends ranking (Riot API)
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+        run: node scripts/update-friends.mjs
+
+      - name: Update KR all-tier meta comps (Riot API)
+        continue-on-error: true
+        env:
+          RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
+        run: node scripts/update-meta.mjs
+
+      - name: Update YouTube tips (Free RSS)
+        continue-on-error: true
+        run: node scripts/update-videos.mjs
+
+      - name: Update cheese/OP comps (Community RSS/JSON)
+        continue-on-error: true
+        run: node scripts/update-cheese.mjs
+
+      - name: Commit updated data files
+        run: |
+          git config user.name "tft-hub-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add data/ js/friends-live.js js/meta-live.js
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto-update TFT data"
+            git pull --rebase origin main || true
+            git push
+          fi
