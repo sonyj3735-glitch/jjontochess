@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 24. 오전 7:29:47 KST",
+  "updatedAt": "2026. 12. 24. 오전 8:16:58 KST",
   "source": "riot_api",
   "friends": [
     {
@@ -223,73 +223,75 @@
       "tag": "자살안함",
       "tier": "PLATINUM",
       "division": "IV",
-      "lp": 50,
-      "games": 82,
+      "lp": 17,
+      "games": 83,
       "wins": 45,
-      "losses": 37,
+      "losses": 38,
       "top4Rate": 30,
       "winRate": 10,
-      "avgPlace": 5.1,
+      "avgPlace": 5.2,
       "favoriteComp": "Juggernaut",
       "mainItems": [
         "DA_GargoyleStoneplate",
-        "DA_HandOfJustice",
+        "DA_SpiritVisage",
         "DA_SunfireCape"
       ],
       "lastUnits": [
         {
-          "name": "DA_Olaf19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Illaoi19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Braum19",
-          "stars": 2,
-          "items": [
-            "DA_SunfireCape"
-          ]
-        },
-        {
-          "name": "DA_Kaisa19",
-          "stars": 3,
-          "items": [
-            "DA_KrakensFury",
-            "DA_GiantSlayer",
-            "DA_Quicksilver"
-          ]
-        },
-        {
-          "name": "DA_Draven19",
-          "stars": 3,
-          "items": [
-            "DA_SpearOfShojin",
-            "DA_InfinityEdge",
-            "DA_StrikersFlail"
-          ]
-        },
-        {
-          "name": "DA_Swain19",
-          "stars": 3,
-          "items": [
-            "DA_DragonsClaw",
-            "DA_Evenshroud",
-            "DA_SunfireCape"
-          ]
-        },
-        {
-          "name": "DA_Vayne19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_TwistedFate19",
+          "name": "DA_KSante19",
           "stars": 1,
           "items": []
+        },
+        {
+          "name": "DA_Xayah19",
+          "stars": 1,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_KrakensFury"
+          ]
+        },
+        {
+          "name": "DA_Alistar19",
+          "stars": 2,
+          "items": [
+            "DA_Evenshroud"
+          ]
+        },
+        {
+          "name": "DA_Wukong19",
+          "stars": 2,
+          "items": [
+            "DA_Item_Artifact_TalismanOfAscension",
+            "DA_SunfireCape",
+            "DA_SpiritVisage"
+          ]
+        },
+        {
+          "name": "DA_Leona19",
+          "stars": 1,
+          "items": []
+        },
+        {
+          "name": "DA_MissFortune19",
+          "stars": 1,
+          "items": []
+        },
+        {
+          "name": "DA_Janna19",
+          "stars": 2,
+          "items": [
+            "DA_HextechGunblade"
+          ]
+        },
+        {
+          "name": "DA_LeeSin19",
+          "stars": 1,
+          "items": [
+            "DA_Heavenscale19_DangerousItem",
+            "DA_SteraksGage",
+            "DA_TitansResolve"
+          ]
         },
         {
           "name": "DA_Rell19",
@@ -298,6 +300,17 @@
         }
       ],
       "recentBoards": [
+        [
+          "DA_Xayah19",
+          "DA_Alistar19",
+          "DA_Wukong19",
+          "DA_MissFortune19",
+          "DA_Janna19",
+          "DA_KSante19",
+          "DA_LeeSin19",
+          "DA_Leona19",
+          "DA_Rell19"
+        ],
         [
           "DA_Illaoi19",
           "DA_Braum19",
@@ -390,19 +403,10 @@
           "DA_Shyvana19",
           "DA_Galio19",
           "DA_Nunu19"
-        ],
-        [
-          "DA_Garen19",
-          "DA_KSante19",
-          "DA_Yone19",
-          "DA_Leona19",
-          "DA_Alune19",
-          "DA_TwistedFate19",
-          "DA_Aphelios19",
-          "DA_Nidalee19"
         ]
       ],
       "recent": [
+        7,
         1,
         5,
         8,
@@ -411,8 +415,7 @@
         7,
         4,
         2,
-        5,
-        6
+        5
       ],
       "noSet19Ranked": false,
       "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
