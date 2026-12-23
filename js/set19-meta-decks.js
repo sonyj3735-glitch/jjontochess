@@ -51,13 +51,16 @@ window.TFT_CURATED_COMPS = [
       { name: '카이사', row: 3, col: 4, stars: 3, items: ['구인수의 격노검', '크라켄의 분노', '최후의 속삭임'] },
       { name: '드레이븐', row: 3, col: 5, stars: 3, items: ['타격대의 철퇴', '쇼진의 창', '무한의 대검'] },
       { name: '트위스티드 페이트', row: 3, col: 6, stars: 2 }
+    ],
+    specialHexes: [
+      { type: 'rock_idol', label: '지옥의 우상', row: 3, col: 1 }
     ]
   },
   {
     id: 's3-vayne-graves',
     name: '베인 그브',
     tier: 'S',
-    style: 'Fast 9',
+    style: '운영',
     targetLevel: 9,
     difficulty: '보통',
     levelTiming: '연패/구인수 빌드업 → 8렙 4코 안정화 → 9렙 트페·파이크 2성·라칸',
@@ -78,6 +81,10 @@ window.TFT_CURATED_COMPS = [
       { name: '나르', row: 3, col: 0, stars: 2 },
       { name: '타릭', row: 3, col: 2, stars: 2 },
       { name: '트위스티드 페이트', row: 3, col: 5, stars: 2 }
+    ],
+    specialHexes: [
+      { type: 'beach_inst', label: '비치팝 악기', row: 1, col: 4 },
+      { type: 'rock_idol', label: '지옥의 우상', row: 3, col: 1 }
     ]
   },
   {
@@ -110,7 +117,7 @@ window.TFT_CURATED_COMPS = [
     id: 'a1-jazz-kayle',
     name: '재즈 케일',
     tier: 'A',
-    style: 'Fast 9',
+    style: '운영',
     targetLevel: 9,
     difficulty: '높음',
     levelTiming: '구인수 연승 빌드업 → 자연스러운 9렙(스미치 필수)',
@@ -131,13 +138,16 @@ window.TFT_CURATED_COMPS = [
       { name: '멜', row: 3, col: 1, stars: 2, items: ['공허의 지팡이', '적응형 투구', '모렐로노미콘'] },
       { name: '바드', row: 3, col: 2, stars: 2 },
       { name: '올라프', row: 3, col: 6, stars: 2 }
+    ],
+    specialHexes: [
+      { type: 'rock_idol', label: '지옥의 우상', row: 3, col: 4 }
     ]
   },
   {
     id: 'a2-classical-jhin',
     name: '클래식 진',
     tier: 'A',
-    style: 'Fast 9',
+    style: '운영',
     targetLevel: 9,
     difficulty: '높음',
     levelTiming: '클래식 2성(카타·레나타·나서스) 피관리 → 9렙 재즈 클래식 진',
@@ -164,7 +174,7 @@ window.TFT_CURATED_COMPS = [
     id: 'a3-xayah',
     name: '고풍 자야',
     tier: 'A',
-    style: 'Fast 8',
+    style: '운영',
     targetLevel: 8,
     difficulty: '보통',
     levelTiming: '3-2 전 자야 확보 → 8렙 자야·오공 2성 안정화 → 9렙 확장',
@@ -189,7 +199,7 @@ window.TFT_CURATED_COMPS = [
     id: 'a4-choreo-morde',
     name: '안무가 모데 밸류',
     tier: 'A',
-    style: 'Fast 9',
+    style: '운영',
     targetLevel: 9,
     difficulty: '높음',
     levelTiming: '펜타킬·나르 연승 빌드업 → 9렙 필수 (모데·렐·멜)',
@@ -216,7 +226,7 @@ window.TFT_CURATED_COMPS = [
     id: 'a5-locke-aurora',
     name: '로크 오로라',
     tier: 'A',
-    style: 'Fast 8',
+    style: '운영',
     targetLevel: 8,
     difficulty: '보통',
     levelTiming: '아이템 증강 피관리 → 4스테이지 초반 파이크 해금 → 8렙 완성',
@@ -236,6 +246,9 @@ window.TFT_CURATED_COMPS = [
       { name: '멜', row: 3, col: 4, stars: 2, items: ['공허의 지팡이', '모렐로노미콘', '쇼진의 창'] },
       { name: '오로라', row: 3, col: 5, stars: 2, items: ['쇼진의 창', '내셔의 이빨', '보석 건틀릿'] },
       { name: '파이크', row: 3, col: 6, stars: 2 }
+    ],
+    specialHexes: [
+      { type: 'rock_idol', label: '지옥의 우상', row: 3, col: 2 }
     ]
   },
   {
@@ -260,13 +273,16 @@ window.TFT_CURATED_COMPS = [
       { name: '애쉬', row: 3, col: 0, stars: 3, items: ['무한의 대검', '최후의 속삭임', '구인수의 격노검'] },
       { name: '룰루', row: 3, col: 1, stars: 3, items: ['쇼진의 창', '대천사의 지팡이', '푸른 파수꾼'] },
       { name: '직스', row: 3, col: 6, stars: 2 }
+    ],
+    specialHexes: [
+      { type: 'beach_inst', label: '비치팝 악기', row: 2, col: 1 }
     ]
   },
   {
     id: 'a7-4jug-vayne',
     name: '4전쟁 베인',
     tier: 'A',
-    style: 'Fast 8',
+    style: '운영',
     targetLevel: 9,
     difficulty: '보통',
     levelTiming: '돈·전투 증강 빌드업 → 8렙 4전쟁 4재주꾼 완성 → 9렙 파이크 추가',
@@ -287,6 +303,9 @@ window.TFT_CURATED_COMPS = [
       { name: '드레이븐', row: 3, col: 4, stars: 2, items: ['최후의 속삭임'] },
       { name: '베인', row: 3, col: 5, stars: 2, items: ['구인수의 격노검', '크라켄의 분노', '거인 학살자'] },
       { name: '트위스티드 페이트', row: 3, col: 6, stars: 2 }
+    ],
+    specialHexes: [
+      { type: 'rock_idol', label: '지옥의 우상', row: 3, col: 1 }
     ]
   },
 
@@ -321,7 +340,7 @@ window.TFT_CURATED_COMPS = [
     id: 'b2-ionic-jinx',
     name: 'Ionic 징크스',
     tier: 'B',
-    style: 'Fast 9',
+    style: '운영',
     targetLevel: 9,
     difficulty: '높음',
     levelTiming: '7~8렙 7 Ionic 보상 3~4회 수령 → 9렙 5코 2성(미포·그웬)',
@@ -348,7 +367,7 @@ window.TFT_CURATED_COMPS = [
     id: 'b3-jazz-jinx',
     name: '재즈 징크스',
     tier: 'B',
-    style: 'Fast 9',
+    style: '운영',
     targetLevel: 9,
     difficulty: '보통',
     levelTiming: '4스테이지 강한 템포 → 피빨로 2~4등 순방 지향',
@@ -427,7 +446,7 @@ window.TFT_CURATED_COMPS = [
     id: 'b6-yuumi-ahri',
     name: '유미 아리',
     tier: 'B',
-    style: 'Fast 9',
+    style: '운영',
     targetLevel: 9,
     difficulty: '보통',
     levelTiming: 'AP 마나템 빌드업 → 8렙 안정화 → 9렙 스미치·가렌 완성',
@@ -454,7 +473,7 @@ window.TFT_CURATED_COMPS = [
     id: 'b7-6jug-yuumi',
     name: '6전쟁 유미',
     tier: 'B',
-    style: 'Fast 8',
+    style: '운영',
     targetLevel: 8,
     difficulty: '보통',
     levelTiming: '전쟁기계 + 비치 팝 빌드업 → 8렙 6전쟁기계 유미·탈리야 완성',
@@ -474,6 +493,9 @@ window.TFT_CURATED_COMPS = [
       { name: '탈리야', row: 2, col: 4, stars: 2, items: ['쇼진의 창', '보석 건틀릿', '대천사의 지팡이'] },
       { name: '에코', row: 3, col: 0, stars: 2 },
       { name: '유미', row: 3, col: 6, stars: 2, items: ['푸른 파수꾼', '대천사의 지팡이', '공허의 지팡이'] }
+    ],
+    specialHexes: [
+      { type: 'beach_inst', label: '비치팝 악기', row: 1, col: 3 }
     ]
   },
   {

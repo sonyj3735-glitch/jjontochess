@@ -81,7 +81,7 @@
       B:  { avgPlace: 4.46, top4: 48 },
     };
     const base = comp.bySource?.metatft || tierDefaults[comp.tier] || { avgPlace: 4.2, top4: 53 };
-    const isHighSkill = comp.style === 'Fast 9' || comp.difficulty === '높음';
+    const isHighSkill = comp.style === '운영' || comp.difficulty === '높음';
     const isReroll = comp.style === '리롤';
     const byTier = {};
     ALL_RANK_TIERS.forEach((t, idx) => {
@@ -118,6 +118,9 @@
         out.levelBoards = { ...out.levelBoards, ...src.customLevelBoards };
         out.customLevelBoards = { ...src.customLevelBoards };
       }
+      if (src && src.customSpecialHexes) {
+        out.customSpecialHexes = { ...src.customSpecialHexes };
+      }
       return out;
     });
   }
@@ -139,7 +142,9 @@
         cost: u.cost || (window.TFT_SET19 && window.TFT_SET19.costs[u.name]) || 3,
       })),
       units: c.units || [],
+      specialHexes: c.specialHexes || null,
       customLevelBoards: c.customLevelBoards || null,
+      customSpecialHexes: c.customSpecialHexes || null,
     }));
     DEV.setSectionData('comps', clean);
   }
@@ -513,12 +518,9 @@
               </div>
             </div>
             <div id="devPwError" style="display:none;color:var(--rose);font-size:12.5px;font-weight:700;line-height:1.45"></div>
-            <div class="form-actions" style="justify-content:space-between;align-items:center">
-              <button class="btn btn-sm" type="button" id="resetDevPwLink" style="font-size:11.5px;color:var(--text-muted)">비밀번호 초기화</button>
-              <div style="display:flex;gap:8px">
-                <button class="btn" type="button" id="cancelDevLogin">취소</button>
-                <button class="btn btn-primary" type="submit">잠금 해제</button>
-              </div>
+            <div class="form-actions">
+              <button class="btn" type="button" id="cancelDevLogin">취소</button>
+              <button class="btn btn-primary" type="submit">잠금 해제</button>
             </div>
           </form>
         `
@@ -532,15 +534,6 @@
           inp.type = isPw ? 'text' : 'password';
           togBtn.textContent = isPw ? '숨기기' : '👁 보기';
           inp.focus();
-        };
-      }
-      const rstPwBtn = document.getElementById('resetDevPwLink');
-      if (rstPwBtn) {
-        rstPwBtn.onclick = () => {
-          if (!confirm('개발자 비밀번호를 초기값으로 되돌릴까요?')) return;
-          DEV.resetPasswordToDefault();
-          toast('비밀번호를 초기값(jjonto19)으로 초기화했습니다.');
-          if (inp) { inp.value = ''; inp.focus(); }
         };
       }
       document.getElementById('cancelDevLogin').onclick = closeModal;
@@ -557,7 +550,7 @@
           const hasHangul = /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(pw);
           err.textContent = hasHangul
             ? '한글이 입력되었습니다! 한/영 키를 눌러 영문으로 전환한 뒤 다시 입력해 주세요.'
-            : '비밀번호가 일치하지 않습니다. (👁 보기 버튼으로 입력값을 확인하거나 비밀번호 초기화를 눌러주세요.)';
+            : '비밀번호가 일치하지 않습니다. (👁 보기 버튼으로 입력값을 확인해 주세요.)';
           err.style.display = 'block';
           inp.select();
         }
@@ -1127,7 +1120,7 @@
     const selectedTiers = state.metaSelectedTiers.length ? state.metaSelectedTiers : [...ALL_RANK_TIERS];
     const totalGamesMap = getTierTotalGamesMap();
     const totalSelectedSamples = selectedTiers.reduce((s, t) => s + (totalGamesMap[t] || 0), 0);
-    const styles = ['ALL', '리롤', 'Fast 8', 'Fast 9'];
+    const styles = ['ALL', '리롤', '운영'];
     const grades = ['ALL', 'S', 'A', 'B'];
     const sortOptions = [
       { id: 'tier', label: '티어 순 (S→B)' },
@@ -1289,7 +1282,7 @@
                     <div class="carry-info">
                       <div class="carry-name-row">
                         <span class="carry-name">${esc(u.name)}</span>
-                        <span class="carry-role">${esc(u.role || '핵심 기물')}</span>
+                        <span class="carry-role">${esc((window.TFT_SET19_INFO && window.TFT_SET19_INFO[u.name]?.main) || u.role || '')}</span>
                       </div>
                       <div class="bis-items">
                         ${(u.items || []).map((it) => `<span class="bis-chip">${ICONS.miniItemDot(it)}${esc(it)}</span>`).join('')}
@@ -1372,7 +1365,7 @@
       id: uid('comp'),
       name: '',
       tier: 'A',
-      style: 'Fast 8',
+      style: '운영',
       targetLevel: 8,
       difficulty: '보통',
       levelTiming: '',
@@ -1381,6 +1374,12 @@
       carries: [],
       units: [],
     };
+    const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
+    const INFO = window.TFT_SET19_INFO || {};
+    const deckChampNames = [...new Set([...(c.units || []).map((u) => u.name), ...(c.carries || []).map((u) => u.name)])].filter(Boolean);
+    const otherChampNames = Object.keys(COSTS).filter((n) => !deckChampNames.includes(n)).sort((a, b) => a.localeCompare(b, 'ko'));
+    const orderedChamps = [...deckChampNames, ...otherChampNames];
+
     openModal(
       isEdit ? `덱 정보 수정 · ${c.name}` : '새 메타 덱 추가',
       `
@@ -1399,7 +1398,7 @@
             <div class="field">
               <label>운영 스타일</label>
               <select class="select" name="style">
-                ${['리롤', 'Fast 8', 'Fast 9'].map((s) => `<option value="${s}" ${c.style === s ? 'selected' : ''}>${s}</option>`).join('')}
+                ${['리롤', '운영'].map((s) => `<option value="${s}" ${(c.style === 'Fast 8' || c.style === 'Fast 9' ? '운영' : c.style) === s ? 'selected' : ''}>${s}</option>`).join('')}
               </select>
             </div>
             <div class="field">
@@ -1407,6 +1406,21 @@
               <select class="select" name="targetLevel">
                 ${[4, 5, 6, 7, 8, 9, 10].map((n) => `<option value="${n}" ${Number(c.targetLevel) === n ? 'selected' : ''}>Lv. ${n}</option>`).join('')}
               </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>⭐ 핵심 기물 설정 (메타 카드 표시 및 리롤덱 3성 기준 기물)</label>
+            <div class="dev-unit-grid">
+              ${[0, 1, 2].map((idx) => {
+                const curCarry = (c.carries || [])[idx];
+                const curName = curCarry ? curCarry.name : '';
+                return `
+                  <select class="select" name="carry${idx}" style="font-size:12.5px">
+                    <option value="">핵심 기물 ${idx + 1} (선택 안 함)</option>
+                    ${orderedChamps.map((cn) => `<option value="${esc(cn)}" ${curName === cn ? 'selected' : ''}>${esc(cn)} (${COSTS[cn] || 3}코${INFO[cn]?.main ? ` · ${esc(INFO[cn].main)}` : ''})</option>`).join('')}
+                  </select>
+                `;
+              }).join('')}
             </div>
           </div>
           <div class="field">
@@ -1435,14 +1449,32 @@
     document.getElementById('compEditForm').onsubmit = (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const prevCarryMap = {};
+      (c.carries || []).forEach((u) => { prevCarryMap[u.name] = u; });
+      const unitItemLookup = {};
+      (c.units || []).forEach((u) => { if (u.items && u.items.length) unitItemLookup[u.name] = u.items; });
+      const newCarries = [0, 1, 2]
+        .map((idx) => {
+          const cn = String(fd.get(`carry${idx}`) || '').trim();
+          if (!cn) return null;
+          const prev = prevCarryMap[cn];
+          return {
+            name: cn,
+            cost: COSTS[cn] || 3,
+            role: (INFO[cn] && INFO[cn].main) || '',
+            items: (prev && prev.items && prev.items.length) ? prev.items : (unitItemLookup[cn] || []),
+          };
+        })
+        .filter(Boolean);
       const patch = {
         name: String(fd.get('name') || '').trim(),
         tier: String(fd.get('tier') || 'A'),
-        style: String(fd.get('style') || 'Fast 8'),
+        style: String(fd.get('style') || '운영'),
         targetLevel: Number(fd.get('targetLevel')) || 8,
         levelTiming: String(fd.get('levelTiming') || '').trim(),
         tags: String(fd.get('tags') || '').split(',').map((s) => s.trim()).filter(Boolean),
         buildUpTip: String(fd.get('buildUpTip') || '').trim(),
+        ...(newCarries.length ? { carries: newCarries } : {}),
       };
       if (!patch.name) return;
       if (isEdit) {
@@ -1450,7 +1482,7 @@
         persistCompsForDev();
         render();
         openCompDetail(existingComp.id);
-        toast('덱 정보를 수정했습니다.');
+        toast('덱 정보와 핵심 기물을 수정했습니다.');
       } else {
         const created = ensureCompByTier(NORM.normalizeComp({ ...c, ...patch }));
         state.comps.unshift(created);
@@ -1475,14 +1507,41 @@
     const totalComps = NORM.calcTotalComponents(itemHolders.length ? itemHolders : comp.carries);
     const INFO = window.TFT_SET19_INFO || {};
     const PICS = window.TFT_PORTRAITS || {};
+    const TRAIT_ICONS = window.TFT_TRAIT_ICONS || {};
     const devOn = isDev();
+    const specialHexes = NORM.computeSpecialHexes ? NORM.computeSpecialHexes(placed, comp, lv >= defaultLv, lv) : [];
 
-    /* 4x7 실제 TFT 육각형 그리드 렌더링 (짝수/홀수 행 지그재그 오프셋) */
+    /* 4x7 실제 TFT 육각형 그리드 렌더링 (짝수/홀수 행 지그재그 오프셋 + 특수 소환물/악기/분신 표시) */
     const rowsHtml = [0, 1, 2, 3].map((r) => {
       const cells = [0, 1, 2, 3, 4, 5, 6].map((c) => {
         const u = placed.find((x) => x.row === r && x.col === c);
         const isSelected = devOn && devSel && devSel.row === r && devSel.col === c;
         if (!u) {
+          const sp = specialHexes.find((x) => x.row === r && x.col === c);
+          if (sp) {
+            const spImg = sp.type === 'rakan_clone'
+              ? (PICS['라칸'] || '')
+              : sp.type === 'beach_inst'
+                ? (TRAIT_ICONS['비치 팝'] || '')
+                : 'img/rock-idol.png';
+            const spBadge = sp.type === 'rakan_clone' ? '분신' : sp.type === 'beach_inst' ? '악기' : '락 시너지';
+            const spImgCls = sp.type === 'rakan_clone'
+              ? 'hex-portrait clone-portrait'
+              : sp.type === 'rock_idol'
+                ? 'hex-portrait'
+                : 'hex-special-icon';
+            return `
+              <div class="hex-slot special special-${esc(sp.type)} ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" ${devOn ? 'draggable="true"' : ''} data-hex-r="${r}" data-hex-c="${c}" title="${esc(sp.tip || sp.label)}">
+                <div class="hex-special-tag">${spBadge}</div>
+                <div class="hex-shape">
+                  <div class="hex-shape-inner">
+                    ${spImg ? `<img class="${spImgCls}" src="${esc(spImg)}" alt="${esc(sp.label)}" loading="lazy" />` : ''}
+                    <div class="hex-champ-name">${esc(sp.label)}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
           return `<div class="hex-slot ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" data-hex-r="${r}" data-hex-c="${c}"><div class="hex-shape"><div class="hex-shape-inner">${devOn ? '<span style="font-size:15px;color:rgba(148,163,184,0.28)">+</span>' : ''}</div></div></div>`;
         }
         const imgUrl = PICS[u.name] || '';
@@ -1495,7 +1554,7 @@
             : '';
         }).join('');
         return `
-          <div class="hex-slot occupied cost-${u.cost} ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" data-hex-r="${r}" data-hex-c="${c}" data-champ="${esc(u.name)}" tabindex="0">
+          <div class="hex-slot occupied cost-${u.cost} ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" ${devOn ? 'draggable="true"' : ''} data-hex-r="${r}" data-hex-c="${c}" data-champ="${esc(u.name)}" tabindex="0">
             <div class="hex-stars star-${u.stars || 2}">${stars}</div>
             ${isLocked ? '<div class="hex-lock" title="해금 기물">🔒</div>' : ''}
             <div class="hex-shape">
@@ -1511,45 +1570,52 @@
       return `<div class="hex-row ${r % 2 === 1 ? 'offset' : ''}">${cells}</div>`;
     }).join('');
 
-    /* 개발자 모드: 선택된 칸의 기물/성급/아이템 인라인 편집 패널 */
+    /* 개발자 모드: 선택된 칸의 비주얼 이미지 기물·아이템 피커 (특수 소환물 선택 시 이동 안내) */
     let devEditorHtml = '';
     if (devOn && devSel) {
       const selUnit = placed.find((x) => x.row === devSel.row && x.col === devSel.col);
-      const allChamps = Object.keys((window.TFT_SET19 && window.TFT_SET19.costs) || {}).sort((a, b) => a.localeCompare(b, 'ko'));
-      const equipItems = state.items.filter((it) => it.category !== 'component').sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-      const curItems = (selUnit && selUnit.items) || [];
-      const itemSelect = (slotIdx) => `
-        <select class="select" name="item${slotIdx}" style="font-size:12px;padding:6px 8px">
-          <option value="">아이템 ${slotIdx + 1} (없음)</option>
-          ${equipItems.map((it) => `<option value="${esc(it.name)}" ${curItems[slotIdx] === it.name ? 'selected' : ''}>${esc(it.name)}</option>`).join('')}
-        </select>
-      `;
-      devEditorHtml = `
-        <form id="devHexUnitForm" class="dev-unit-editor">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            <strong style="font-size:13px;color:#6ee7b7">
-              ${selUnit ? `🛠 ${esc(selUnit.name)} 편집 (${devSel.row + 1}열 ${devSel.col + 1}번 칸 · 다른 칸 클릭 시 즉시 이동/교체)` : `➕ 새 기물 배치 (${devSel.row + 1}열 ${devSel.col + 1}번 칸)`}
+      const selSpecial = !selUnit ? specialHexes.find((x) => x.row === devSel.row && x.col === devSel.col) : null;
+      if (selSpecial) {
+        devEditorHtml = `
+          <div class="dev-unit-editor" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap">
+            <strong style="font-size:13px;color:#fdba74">
+              🛠 ${esc(selSpecial.label)} 선택됨 (${devSel.row + 1}열 ${devSel.col + 1}번 칸) — 이동할 다른 칸을 클릭하면 즉시 위치가 바뀝니다!
             </strong>
-            <button class="btn btn-sm" type="button" id="closeDevUnitEditor">닫기</button>
+            <button class="btn btn-sm" type="button" id="closeDevUnitEditor">선택 해제</button>
           </div>
-          <div class="dev-unit-grid">
-            <select class="select" name="champName" style="font-size:12.5px;padding:6px 8px" required>
-              <option value="">챔피언 선택...</option>
-              ${allChamps.map((cn) => `<option value="${esc(cn)}" ${selUnit && selUnit.name === cn ? 'selected' : ''}>${esc(cn)} (${window.TFT_SET19.costs[cn]}코)</option>`).join('')}
-            </select>
-            <select class="select" name="stars" style="font-size:12.5px;padding:6px 8px">
-              ${[1, 2, 3].map((st) => `<option value="${st}" ${(selUnit ? selUnit.stars : 2) === st ? 'selected' : ''}>${'★'.repeat(st)} (${st}성)</option>`).join('')}
-            </select>
-            ${itemSelect(0)}
-            ${itemSelect(1)}
-            ${itemSelect(2)}
+        `;
+      } else {
+        devEditorHtml = `
+          <div id="devVisualPicker" class="dev-unit-editor">
+            <div class="dev-picker-summary">
+              <div class="dev-picker-left">
+                <div id="devPickedPreview" style="display:flex;align-items:center;gap:8px"></div>
+                <div class="chip-row" id="devStarBtns">
+                  ${[1, 2, 3].map((st) => `<button class="chip" data-dev-star="${st}" type="button">${'★'.repeat(st)}</button>`).join('')}
+                </div>
+                <div class="dev-slot-items" id="devItemSlots" title="클릭하면 해당 슬롯의 아이템을 뺍니다"></div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <button class="btn btn-sm" type="button" id="toggleDevCarryBtn" title="이 기물을 덱의 핵심 기물(메인 캐리)로 지정하거나 해제합니다">⭐ 핵심 기물</button>
+                ${selUnit ? `<button class="btn btn-sm btn-danger" type="button" id="removeHexUnitBtn">기물 제거</button>` : ''}
+                <button class="btn btn-sm btn-primary" type="button" id="applyDevUnitBtn">적용 저장</button>
+                <button class="btn btn-sm" type="button" id="closeDevUnitEditor">닫기</button>
+              </div>
+            </div>
+
+            <div class="dev-picker-controls">
+              <div class="chip-row">
+                <button class="chip active" data-picker-tab="champ" type="button">챔피언 선택</button>
+                <button class="chip" data-picker-tab="item" type="button">아이템 선택 (최대 3개)</button>
+              </div>
+              <div class="chip-row" id="devPickerSubFilters"></div>
+              <input class="input" id="devPickerSearch" type="search" placeholder="기물·아이템 이름/줄임말 검색..." style="min-width:190px;max-width:240px;padding:6px 10px;font-size:12px" />
+            </div>
+
+            <div class="dev-visual-grid" id="devPickerGrid"></div>
           </div>
-          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
-            ${selUnit ? `<button class="btn btn-sm btn-danger" type="button" id="removeHexUnitBtn">이 기물 제거</button>` : '<span></span>'}
-            <button class="btn btn-sm btn-primary" type="submit">적용 저장</button>
-          </div>
-        </form>
-      `;
+        `;
+      }
     }
 
     /* 이 조합에 포함된 해금 기물 자동 추출 */
@@ -1589,8 +1655,14 @@
         <section class="hex-center-col">
           ${devOn ? `
             <div class="dev-edit-bar">
-              <span>🛠 <strong>개발자 편집</strong>: 칸 클릭 → 기물 추가·아이템 수정 / 선택 후 다른 칸 클릭 → 이동·교체</span>
-              <div style="display:flex;gap:6px">
+              <span>🛠 <strong>개발자 편집</strong>: 드래그로 이동·교체 / 칸 클릭 → 기물·아이템 편집</span>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                ${lv === defaultLv
+                  ? `<span class="tag tag-gold" style="align-self:center">⭐ 대표 레벨 (Lv.${lv})</span>`
+                  : `<button class="btn btn-sm" id="devSetTargetLvBtn" type="button" style="border-color:rgba(240,192,90,0.55);color:var(--gold)">⭐ Lv.${lv} 대표 레벨 지정</button>`}
+                <button class="btn btn-sm" id="devCopyLevelBtn" type="button" title="현재 레벨의 기물·아이템·배치를 복사합니다">📋 이 레벨 복사</button>
+                <button class="btn btn-sm" id="devPasteLevelBtn" type="button" ${state.devBoardClipboard ? '' : 'disabled style="opacity:0.45;cursor:not-allowed"'} title="${state.devBoardClipboard ? esc(`${state.devBoardClipboard.compName} Lv.${state.devBoardClipboard.fromLv} 보드 붙여넣기`) : '먼저 다른 레벨에서 복사를 눌러주세요'}">📥 ${state.devBoardClipboard ? `Lv.${state.devBoardClipboard.fromLv} 붙여넣기` : '붙여넣기'}</button>
+                <button class="btn btn-sm" id="devSyncAllLevelsBtn" type="button" title="대표 레벨의 기물·삼신기·배치를 기준으로 나머지 Lv.4~10 조합을 자동 재구성합니다">🔄 대표덱 기준 전 레벨 재설정</button>
                 <button class="btn btn-sm btn-cyan" id="devEditCompInfoBtn" type="button">✎ 덱 정보·팁 수정</button>
                 <button class="btn btn-sm btn-danger" id="devDeleteCompBtn" type="button">삭제</button>
               </div>
@@ -1600,7 +1672,9 @@
           ${devEditorHtml}
           <div class="level-tabs-bar" role="tablist" aria-label="레벨별 배치 선택">
             ${[4, 5, 6, 7, 8, 9, 10].map((n) => `
-              <button class="level-tab-btn ${lv === n ? 'active' : ''}" data-comp-lv="${n}" type="button">Lv. ${n}</button>
+              <button class="level-tab-btn ${lv === n ? 'active' : ''} ${n === defaultLv ? 'is-target-lv' : ''}" data-comp-lv="${n}" type="button">
+                Lv. ${n}${n === defaultLv ? '<span class="lv-main-badge">대표</span>' : ''}
+              </button>
             `).join('')}
           </div>
           ${comp.buildUpTip ? `
@@ -1652,7 +1726,7 @@
       </div>
     `;
 
-    openModal(`${comp.name} · Lv.${lv} 배치`, body, { xl: true });
+    openModal(`${comp.name} · Lv.${lv} 배치 (대표 Lv.${defaultLv})`, body, { xl: true });
 
     document.querySelectorAll('[data-comp-lv]').forEach((btn) => {
       btn.onclick = () => openCompDetail(compId, Number(btn.dataset.compLv), null);
@@ -1671,14 +1745,27 @@
             items: u.items || [],
           }));
           comp.board = newBoard;
-          const holders = newBoard.filter((u) => u.items && u.items.length);
-          if (holders.length) {
-            comp.carries = holders.slice(0, 3).map((u, idx) => ({
-              name: u.name,
-              cost: u.cost || (window.TFT_SET19 && window.TFT_SET19.costs[u.name]) || 3,
-              role: idx === 0 ? '메인 캐리' : idx === 1 ? '서브 캐리' : '탱커/유틸',
-              items: u.items,
-            }));
+          const unitByName = {};
+          newBoard.forEach((u) => { unitByName[u.name] = u; });
+          if (Array.isArray(comp.carries) && comp.carries.length) {
+            comp.carries = comp.carries.map((c) => {
+              const found = unitByName[c.name];
+              return {
+                ...c,
+                cost: c.cost || (found && found.cost) || (window.TFT_SET19 && window.TFT_SET19.costs[c.name]) || 3,
+                items: found ? [...(found.items || [])] : (c.items || []),
+              };
+            });
+          } else {
+            const holders = newBoard.filter((u) => u.items && u.items.length);
+            if (holders.length) {
+              comp.carries = holders.slice(0, 3).map((u, idx) => ({
+                name: u.name,
+                cost: u.cost || (window.TFT_SET19 && window.TFT_SET19.costs[u.name]) || 3,
+                role: idx === 0 ? '메인 캐리' : idx === 1 ? '서브 캐리' : '탱커/유틸',
+                items: u.items,
+              }));
+            }
           }
           const activeTr = NORM.calcBoardTraits(newBoard).filter((t) => t.active).map((t) => t.name);
           if (activeTr.length) comp.traits = activeTr.slice(0, 6);
@@ -1686,6 +1773,86 @@
         persistCompsForDev();
         render();
       };
+
+      const setTargetLvBtn = document.getElementById('devSetTargetLvBtn');
+      if (setTargetLvBtn) {
+        setTargetLvBtn.onclick = () => {
+          comp.targetLevel = lv;
+          saveBoardMut(placed.map((u) => ({ ...u })));
+          openCompDetail(compId, lv, devSel);
+          toast(`'${comp.name}'의 대표 레벨을 Lv.${lv}로 변경했습니다!`);
+        };
+      }
+
+      const copyLvBtn = document.getElementById('devCopyLevelBtn');
+      if (copyLvBtn) {
+        copyLvBtn.onclick = () => {
+          state.devBoardClipboard = {
+            compName: comp.name,
+            fromLv: lv,
+            units: placed.map((u) => ({ ...u, items: [...(u.items || [])] })),
+            specialHexes: specialHexes.map((s) => ({ type: s.type, label: s.label, row: s.row, col: s.col })),
+          };
+          openCompDetail(compId, lv, null);
+          toast(`${comp.name} Lv.${lv} 보드(${placed.length}명)를 복사했습니다! 다른 레벨에서 '붙여넣기'를 누르세요.`);
+        };
+      }
+
+      const pasteLvBtn = document.getElementById('devPasteLevelBtn');
+      if (pasteLvBtn && state.devBoardClipboard) {
+        pasteLvBtn.onclick = () => {
+          const clip = state.devBoardClipboard;
+          const pastedUnits = clip.units.map((u) => ({ ...u, items: [...(u.items || [])] }));
+          if (clip.specialHexes && clip.specialHexes.length) {
+            const pastedSp = clip.specialHexes.map((s) => ({ ...s }));
+            comp.customSpecialHexes = { ...(comp.customSpecialHexes || {}), [lv]: pastedSp };
+            if (lv === defaultLv) comp.specialHexes = pastedSp;
+          }
+          saveBoardMut(pastedUnits);
+          openCompDetail(compId, lv, null);
+          toast(`Lv.${clip.fromLv} 보드를 Lv.${lv}에 붙여넣었습니다!`);
+        };
+      }
+
+      const syncAllLvBtn = document.getElementById('devSyncAllLevelsBtn');
+      if (syncAllLvBtn) {
+        syncAllLvBtn.onclick = () => {
+          if (!confirm(`대표 레벨(Lv.${defaultLv})의 기물·아이템·배치를 기준으로\n나머지 Lv.4~10 조합을 모두 새로 자동 구성할까요?`)) return;
+          const repBoard = (levels[defaultLv] || placed).map((u) => ({ ...u, items: [...(u.items || [])] }));
+          comp.units = repBoard.map((u) => ({
+            name: u.name,
+            row: u.row,
+            col: u.col,
+            stars: u.stars || 2,
+            items: u.items || [],
+          }));
+          const holders = repBoard.filter((u) => u.items && u.items.length);
+          if (holders.length) {
+            comp.carries = holders.slice(0, 3).map((u, idx) => ({
+              name: u.name,
+              cost: u.cost || (window.TFT_SET19 && window.TFT_SET19.costs[u.name]) || 3,
+              role: idx === 0 ? '메인 캐리' : idx === 1 ? '서브 캐리' : '탱커/유틸',
+              items: [...u.items],
+            }));
+          }
+          const rebuilt = NORM.buildLevelBoards(comp);
+          rebuilt.levels[defaultLv] = repBoard;
+          comp.levelBoards = rebuilt.levels;
+          comp.customLevelBoards = { [defaultLv]: repBoard };
+          if (comp.specialHexes) {
+            comp.customSpecialHexes = { [defaultLv]: [...comp.specialHexes] };
+          } else {
+            comp.customSpecialHexes = null;
+          }
+          comp.board = repBoard;
+          const activeTr = NORM.calcBoardTraits(repBoard).filter((t) => t.active).map((t) => t.name);
+          if (activeTr.length) comp.traits = activeTr.slice(0, 6);
+          persistCompsForDev();
+          render();
+          openCompDetail(compId, lv, null);
+          toast(`대표 레벨(Lv.${defaultLv}) 기준으로 Lv.4~10 전체 조합을 재설정했습니다!`);
+        };
+      }
 
       const editInfoBtn = document.getElementById('devEditCompInfoBtn');
       if (editInfoBtn) editInfoBtn.onclick = () => openCompForm(comp);
@@ -1702,28 +1869,107 @@
         };
       }
 
-      /* 육각형 칸 클릭: 기물 선택 / 빈칸 추가 / 선택 상태에서 다른 칸 클릭 시 이동·교체 */
+      /* 공통 이동/교체 헬퍼 (드래그 앤 드롭 시 편집창 안 띄움, 클릭 이동 시 선택 유지) */
+      const moveHexContent = (fromR, fromC, toR, toC, keepEditorOpen = false) => {
+        if (fromR === toR && fromC === toC) return false;
+        const nextSel = keepEditorOpen ? { row: toR, col: toC } : null;
+        const src = placed.find((x) => x.row === fromR && x.col === fromC);
+        const srcSp = !src ? specialHexes.find((x) => x.row === fromR && x.col === fromC) : null;
+        if (srcSp) {
+          const nextSp = specialHexes.map((s) => ({ type: s.type, label: s.label, row: s.row, col: s.col }));
+          const movingSp = nextSp.find((s) => s.row === fromR && s.col === fromC);
+          const targetSp = nextSp.find((s) => s.row === toR && s.col === toC);
+          const targetUnit = placed.find((u) => u.row === toR && u.col === toC);
+          if (targetSp) {
+            targetSp.row = fromR;
+            targetSp.col = fromC;
+          }
+          if (targetUnit) {
+            const nextBoard = placed.map((u) =>
+              u.row === toR && u.col === toC ? { ...u, row: fromR, col: fromC } : { ...u }
+            );
+            saveBoardMut(nextBoard);
+          }
+          if (movingSp) {
+            movingSp.row = toR;
+            movingSp.col = toC;
+          }
+          comp.customSpecialHexes = { ...(comp.customSpecialHexes || {}), [lv]: nextSp };
+          if (lv === defaultLv) comp.specialHexes = nextSp;
+          persistCompsForDev();
+          openCompDetail(compId, lv, nextSel);
+          toast(`${srcSp.label} 위치를 이동했습니다.`);
+          return true;
+        }
+        if (src) {
+          const nextBoard = placed.map((u) => ({ ...u }));
+          const sObj = nextBoard.find((x) => x.row === fromR && x.col === fromC);
+          const tObj = nextBoard.find((x) => x.row === toR && x.col === toC);
+          const tSp = specialHexes.find((s) => s.row === toR && s.col === toC);
+          if (tObj) {
+            tObj.row = fromR;
+            tObj.col = fromC;
+          }
+          if (tSp) {
+            const nextSp = specialHexes.map((s) =>
+              s.row === toR && s.col === toC
+                ? { type: s.type, label: s.label, row: fromR, col: fromC }
+                : { type: s.type, label: s.label, row: s.row, col: s.col }
+            );
+            comp.customSpecialHexes = { ...(comp.customSpecialHexes || {}), [lv]: nextSp };
+            if (lv === defaultLv) comp.specialHexes = nextSp;
+          }
+          sObj.row = toR;
+          sObj.col = toC;
+          saveBoardMut(nextBoard);
+          openCompDetail(compId, lv, nextSel);
+          toast('배치 위치를 변경했습니다.');
+          return true;
+        }
+        return false;
+      };
+
+      /* 육각형 칸 드래그 앤 드롭 + 클릭 선택/이동 */
+      let dragSrc = null;
       document.querySelectorAll('[data-hex-r]').forEach((el) => {
+        const r = Number(el.dataset.hexR);
+        const c = Number(el.dataset.hexC);
+
+        el.ondragstart = (e) => {
+          dragSrc = { row: r, col: c };
+          el.classList.add('hex-dragging');
+          if (e.dataTransfer) {
+            e.dataTransfer.effectAllowed = 'move';
+            e.dataTransfer.setData('text/plain', `${r},${c}`);
+          }
+        };
+        el.ondragend = () => {
+          dragSrc = null;
+          el.classList.remove('hex-dragging');
+          document.querySelectorAll('.hex-drop-over').forEach((x) => x.classList.remove('hex-drop-over'));
+        };
+        el.ondragover = (e) => {
+          e.preventDefault();
+          if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+          el.classList.add('hex-drop-over');
+        };
+        el.ondragleave = () => {
+          el.classList.remove('hex-drop-over');
+        };
+        el.ondrop = (e) => {
+          e.preventDefault();
+          el.classList.remove('hex-drop-over');
+          let from = dragSrc;
+          if (!from && e.dataTransfer) {
+            const raw = e.dataTransfer.getData('text/plain');
+            const m = raw && raw.match(/^(\d+),(\d+)$/);
+            if (m) from = { row: Number(m[1]), col: Number(m[2]) };
+          }
+          if (from) moveHexContent(from.row, from.col, r, c, false);
+        };
         el.onclick = () => {
-          const r = Number(el.dataset.hexR);
-          const c = Number(el.dataset.hexC);
           if (devSel && (devSel.row !== r || devSel.col !== c)) {
-            const src = placed.find((x) => x.row === devSel.row && x.col === devSel.col);
-            if (src) {
-              const nextBoard = placed.map((u) => ({ ...u }));
-              const sObj = nextBoard.find((x) => x.row === devSel.row && x.col === devSel.col);
-              const tObj = nextBoard.find((x) => x.row === r && x.col === c);
-              if (tObj) {
-                tObj.row = devSel.row;
-                tObj.col = devSel.col;
-              }
-              sObj.row = r;
-              sObj.col = c;
-              saveBoardMut(nextBoard);
-              openCompDetail(compId, lv, { row: r, col: c });
-              toast('배치 위치를 변경했습니다.');
-              return;
-            }
+            if (moveHexContent(devSel.row, devSel.col, r, c, false)) return;
           }
           openCompDetail(compId, lv, { row: r, col: c });
         };
@@ -1742,32 +1988,222 @@
         };
       }
 
-      const unitForm = document.getElementById('devHexUnitForm');
-      if (unitForm && devSel) {
-        unitForm.onsubmit = (e) => {
-          e.preventDefault();
-          const fd = new FormData(unitForm);
-          const cn = String(fd.get('champName') || '').trim();
-          if (!cn) return;
-          const stars = Number(fd.get('stars')) || 2;
-          const items = [fd.get('item0'), fd.get('item1'), fd.get('item2')]
-            .map((s) => String(s || '').trim())
-            .filter(Boolean);
-          const cost = (window.TFT_SET19 && window.TFT_SET19.costs[cn]) || 3;
-          const nextBoard = placed.filter((x) => !(x.row === devSel.row && x.col === devSel.col));
-          nextBoard.push({
-            name: cn,
-            cost,
-            row: devSel.row,
-            col: devSel.col,
-            stars,
-            items,
-            isCarry: items.length > 0,
-          });
-          saveBoardMut(nextBoard);
-          openCompDetail(compId, lv, { row: devSel.row, col: devSel.col });
-          toast(`${cn} 기물/아이템을 저장했습니다.`);
+      /* 비주얼 기물·아이템 이미지 피커 동작 바인딩 */
+      const pickerRoot = document.getElementById('devVisualPicker');
+      if (pickerRoot && devSel) {
+        const initUnit = placed.find((x) => x.row === devSel.row && x.col === devSel.col);
+        const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
+        const allChamps = Object.keys(COSTS).sort((a, b) => (COSTS[a] - COSTS[b]) || a.localeCompare(b, 'ko'));
+        const equipItems = state.items
+          .filter((it) => it.category !== 'component')
+          .sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+
+        const draft = {
+          champName: initUnit ? initUnit.name : '',
+          stars: initUnit ? (initUnit.stars || 2) : 2,
+          items: initUnit ? [...(initUnit.items || [])].slice(0, 3) : [],
+          isMainCarry: initUnit ? (comp.carries || []).some((x) => x.name === initUnit.name) : false,
+          tab: initUnit ? 'item' : 'champ',
+          costFilter: 0,
+          itemCat: 'normal',
+          search: '',
         };
+
+        const renderSummary = () => {
+          const prevEl = document.getElementById('devPickedPreview');
+          if (prevEl) {
+            if (draft.champName) {
+              const cost = COSTS[draft.champName] || 3;
+              const img = PICS[draft.champName] || '';
+              prevEl.innerHTML = `
+                <div class="dev-pick-thumb cost-${cost}" style="width:42px;height:42px">
+                  ${img ? `<img src="${esc(img)}" alt="${esc(draft.champName)}" />` : `<span>${esc(draft.champName.slice(0, 2))}</span>`}
+                </div>
+                <div>
+                  <div style="font-size:13px;font-weight:800;color:#6ee7b7">${esc(draft.champName)}</div>
+                  <div style="font-size:11px;color:var(--text-muted)">${devSel.row + 1}열 ${devSel.col + 1}번 칸 · ${cost}코스트</div>
+                </div>
+              `;
+            } else {
+              prevEl.innerHTML = `<strong style="font-size:13px;color:#6ee7b7">➕ ${devSel.row + 1}열 ${devSel.col + 1}번 칸 · 아래에서 챔피언을 클릭하세요</strong>`;
+            }
+          }
+          document.querySelectorAll('[data-dev-star]').forEach((b) => {
+            b.classList.toggle('active', Number(b.dataset.devStar) === draft.stars);
+          });
+          const cToggle = document.getElementById('toggleDevCarryBtn');
+          if (cToggle) {
+            cToggle.style.borderColor = draft.isMainCarry ? 'rgba(240,192,90,0.75)' : '';
+            cToggle.style.color = draft.isMainCarry ? 'var(--gold)' : '';
+            cToggle.style.background = draft.isMainCarry ? 'rgba(240,192,90,0.16)' : '';
+            cToggle.textContent = draft.isMainCarry ? '⭐ 핵심 기물 ON' : '☆ 핵심 기물 지정';
+          }
+          const slotsEl = document.getElementById('devItemSlots');
+          if (slotsEl) {
+            slotsEl.innerHTML = [0, 1, 2].map((idx) => {
+              const itName = draft.items[idx] || '';
+              const obj = itName ? NORM.itemObj(itName) : null;
+              return `
+                <button class="dev-slot-item-btn ${itName ? 'filled' : ''}" data-rm-slot="${idx}" type="button" title="${itName ? esc(itName) + ' (클릭해서 제거)' : '빈 아이템 슬롯'}">
+                  ${obj?.icon ? `<img src="${esc(obj.icon)}" alt="${esc(itName)}" />` : `<span>+${idx + 1}</span>`}
+                </button>
+              `;
+            }).join('');
+            slotsEl.querySelectorAll('[data-rm-slot]').forEach((b) => {
+              b.onclick = () => {
+                const i = Number(b.dataset.rmSlot);
+                if (draft.items[i]) {
+                  draft.items.splice(i, 1);
+                  renderSummary();
+                } else {
+                  draft.tab = 'item';
+                  renderControlsAndGrid();
+                }
+              };
+            });
+          }
+        };
+
+        const renderGridOnly = () => {
+          const grid = document.getElementById('devPickerGrid');
+          if (!grid) return;
+          if (draft.tab === 'champ') {
+            const list = allChamps.filter((cn) => {
+              if (draft.costFilter && COSTS[cn] !== draft.costFilter) return false;
+              if (!draft.search.trim()) return true;
+              const traitsOf = (window.TFT_SET19.traits || []).filter((t) => t.champions.includes(cn)).map((t) => t.name);
+              return NORM.matchesQuery([cn, ...traitsOf], draft.search);
+            });
+            grid.innerHTML = list.length ? list.map((cn) => {
+              const cost = COSTS[cn] || 3;
+              const img = PICS[cn] || '';
+              return `
+                <button class="dev-pick-tile ${draft.champName === cn ? 'selected' : ''}" data-pick-champ="${esc(cn)}" type="button" title="${esc(cn)} (${cost}코)">
+                  <div class="dev-pick-thumb cost-${cost}">
+                    ${img ? `<img src="${esc(img)}" alt="${esc(cn)}" loading="lazy" />` : `<span>${esc(cn.slice(0, 2))}</span>`}
+                  </div>
+                  <span class="dev-pick-label">${esc(cn.replace(/\s*\(.*?\)/g, ''))}</span>
+                </button>
+              `;
+            }).join('') : '<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:12px;color:var(--text-muted)">일치하는 챔피언이 없어요.</div>';
+            grid.querySelectorAll('[data-pick-champ]').forEach((b) => {
+              b.onclick = () => {
+                draft.champName = b.dataset.pickChamp;
+                renderSummary();
+                renderGridOnly();
+              };
+            });
+          } else {
+            const list = equipItems.filter((it) => {
+              if (draft.itemCat !== 'all' && it.category !== draft.itemCat) return false;
+              if (!draft.search.trim()) return true;
+              return NORM.matchesQuery([it.name, it.effect, it.role, ...(it.recipe || [])], draft.search);
+            });
+            grid.innerHTML = list.length ? list.map((it) => `
+              <button class="dev-pick-tile ${draft.items.includes(it.name) ? 'selected' : ''}" data-pick-item="${esc(it.name)}" type="button" title="${esc(it.name)}">
+                <div class="dev-pick-thumb item-thumb">
+                  ${it.icon ? `<img src="${esc(it.icon)}" alt="${esc(it.name)}" loading="lazy" />` : `<span>${esc(it.name.slice(0, 2))}</span>`}
+                </div>
+                <span class="dev-pick-label">${esc(it.name)}</span>
+              </button>
+            `).join('') : '<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:12px;color:var(--text-muted)">일치하는 아이템이 없어요.</div>';
+            grid.querySelectorAll('[data-pick-item]').forEach((b) => {
+              b.onclick = () => {
+                const itName = b.dataset.pickItem;
+                if (draft.items.length >= 3) {
+                  toast('아이템은 최대 3개까지 장착할 수 있어요. 위 슬롯을 클릭해 먼저 빼주세요.');
+                  return;
+                }
+                draft.items.push(itName);
+                renderSummary();
+                renderGridOnly();
+              };
+            });
+          }
+        };
+
+        const renderControlsAndGrid = () => {
+          document.querySelectorAll('[data-picker-tab]').forEach((b) => {
+            b.classList.toggle('active', b.dataset.pickerTab === draft.tab);
+          });
+          const subEl = document.getElementById('devPickerSubFilters');
+          if (subEl) {
+            if (draft.tab === 'champ') {
+              subEl.innerHTML = [0, 1, 2, 3, 4, 5, 7].map((c) => `
+                <button class="chip ${draft.costFilter === c ? 'active' : ''}" data-pick-cost="${c}" type="button" style="padding:4px 8px;font-size:11px">${c === 0 ? '전체' : c + '코'}</button>
+              `).join('');
+              subEl.querySelectorAll('[data-pick-cost]').forEach((b) => {
+                b.onclick = () => { draft.costFilter = Number(b.dataset.pickCost); renderControlsAndGrid(); };
+              });
+            } else {
+              const cats = [['normal', '완성'], ['radiant', '찬란'], ['artifact', '유물'], ['emblem', '상징'], ['all', '전체']];
+              subEl.innerHTML = cats.map(([k, lbl]) => `
+                <button class="chip ${draft.itemCat === k ? 'active' : ''}" data-pick-icat="${k}" type="button" style="padding:4px 8px;font-size:11px">${lbl}</button>
+              `).join('');
+              subEl.querySelectorAll('[data-pick-icat]').forEach((b) => {
+                b.onclick = () => { draft.itemCat = b.dataset.pickIcat; renderControlsAndGrid(); };
+              });
+            }
+          }
+          renderGridOnly();
+        };
+
+        document.querySelectorAll('[data-dev-star]').forEach((b) => {
+          b.onclick = () => { draft.stars = Number(b.dataset.devStar); renderSummary(); };
+        });
+        document.querySelectorAll('[data-picker-tab]').forEach((b) => {
+          b.onclick = () => { draft.tab = b.dataset.pickerTab; renderControlsAndGrid(); };
+        });
+        const pSearch = document.getElementById('devPickerSearch');
+        if (pSearch) {
+          pSearch.addEventListener('input', () => { draft.search = pSearch.value; renderGridOnly(); });
+        }
+        const cToggleBtn = document.getElementById('toggleDevCarryBtn');
+        if (cToggleBtn) {
+          cToggleBtn.onclick = () => {
+            draft.isMainCarry = !draft.isMainCarry;
+            renderSummary();
+          };
+        }
+        const applyBtn = document.getElementById('applyDevUnitBtn');
+        if (applyBtn) {
+          applyBtn.onclick = () => {
+            if (!draft.champName) {
+              toast('먼저 챔피언을 선택해 주세요.');
+              return;
+            }
+            const cost = COSTS[draft.champName] || 3;
+            const nextBoard = placed.filter((x) => !(x.row === devSel.row && x.col === devSel.col));
+            nextBoard.push({
+              name: draft.champName,
+              cost,
+              row: devSel.row,
+              col: devSel.col,
+              stars: draft.stars,
+              items: [...draft.items],
+              isCarry: draft.isMainCarry || draft.items.length > 0,
+            });
+            /* 핵심 기물(comp.carries) 지정/해제 동기화 */
+            const curCarries = [...(comp.carries || [])].filter((x) => x.name !== draft.champName);
+            if (draft.isMainCarry) {
+              curCarries.unshift({
+                name: draft.champName,
+                cost,
+                role: (INFO[draft.champName] && INFO[draft.champName].main) || '',
+                items: [...draft.items],
+              });
+              comp.carries = curCarries.slice(0, 3);
+            } else {
+              comp.carries = curCarries;
+            }
+            saveBoardMut(nextBoard);
+            openCompDetail(compId, lv, null);
+            toast(`${draft.champName} 기물/아이템을 저장했습니다.`);
+          };
+        }
+
+        renderSummary();
+        renderControlsAndGrid();
       }
     }
   }
@@ -1919,16 +2355,17 @@
       { id: 'normal', label: `완성 아이템 (${countByCat('normal')})` },
       { id: 'radiant', label: `찬란한 아이템 (${countByCat('radiant')})` },
       { id: 'artifact', label: `유물 아이템 (${countByCat('artifact')})` },
+      { id: 'emblem', label: `상징 (${countByCat('emblem')})` },
       { id: 'component', label: `조합 재료 (${countByCat('component')})` },
       { id: 'all', label: `전체 보기 (${countByCat('all')})` },
     ];
-    const roles = ['ALL', 'AD 딜러', 'AP 딜러', '탱커', '유틸(파쇄파열)/치감'];
+    const roles = ['ALL', 'AD 딜러', 'AP 딜러', '브루저', '탱커', '유틸'];
     const tiers = ['ALL', ...ITEM_TIERS_ORDER];
 
     let list = [...activeItems];
     if (state.itemCategory !== 'all') list = list.filter((it) => it.category === state.itemCategory);
     if (state.itemTier !== 'ALL') list = list.filter((it) => it.effectiveTier === state.itemTier);
-    if (state.itemRole !== 'ALL') list = list.filter((it) => it.role === state.itemRole);
+    if (state.itemCategory !== 'emblem' && state.itemRole !== 'ALL') list = list.filter((it) => it.role === state.itemRole);
     const q = state.itemSearch.trim();
     if (q) {
       list = list.filter((it) =>
@@ -1936,8 +2373,8 @@
       );
     }
 
-    const catLabel = { normal: '완성', radiant: '찬란한', artifact: '유물', component: '재료' };
-    const catTag = { normal: 'tag-cyan', radiant: 'tag-gold', artifact: 'tag-violet', component: '' };
+    const catLabel = { normal: '완성', emblem: '상징', radiant: '찬란한', artifact: '유물', component: '재료' };
+    const catTag = { normal: 'tag-cyan', emblem: 'tag-emerald', radiant: 'tag-gold', artifact: 'tag-violet', component: '' };
 
     return `
       <div class="page-hero">
@@ -1967,9 +2404,11 @@
 
       <div class="toolbar">
         <div class="toolbar-group">
-          <div class="chip-row">
-            ${roles.map((r) => `<button class="chip cyan ${state.itemRole === r ? 'active' : ''}" data-item-role="${esc(r)}" type="button">${r === 'ALL' ? '전체 역할' : r}</button>`).join('')}
-          </div>
+          ${state.itemCategory !== 'emblem' ? `
+            <div class="chip-row">
+              ${roles.map((r) => `<button class="chip cyan ${state.itemRole === r ? 'active' : ''}" data-item-role="${esc(r)}" type="button">${r === 'ALL' ? '전체' : r}</button>`).join('')}
+            </div>
+          ` : '<span style="font-size:12.5px;color:var(--text-muted);font-weight:700">세트 19 상징 20종 (조합 가능 16 · 조합 불가 4)</span>'}
           ${state.itemViewMode === 'cards' ? `
             <div class="chip-row">
               ${tiers.map((t) => `<button class="chip ${state.itemTier === t ? 'active' : ''}" data-item-tier="${t}" type="button">${t === 'ALL' ? '전체 티어' : t}</button>`).join('')}
@@ -2046,6 +2485,7 @@
     const it = resolveItemWithLiveStats(raw);
     const catLabel = {
       normal: '일반 완성 아이템',
+      emblem: it.recipe ? '조합 가능 상징' : '조합 불가 상징',
       radiant: '찬란한 아이템',
       artifact: '유물 아이템',
       component: '조합 재료 아이템',
@@ -2086,7 +2526,7 @@
 
   function openItemEditForm(rawItem) {
     if (!isDev() || !rawItem) return;
-    const roles = ['AD 딜러', 'AP 딜러', '탱커', '유틸(파쇄파열)/치감', '조합 재료'];
+    const roles = ['AD 딜러', 'AP 딜러', '브루저', '탱커', '유틸', '조합 재료'];
     openModal(
       `✎ 아이템 수정 · ${rawItem.name}`,
       `

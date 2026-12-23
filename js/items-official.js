@@ -1,4 +1,4 @@
-/* CommunityDragon 공식 한국어 TFT 세트 19 랭크 기준 아이템 데이터 (2026-12-23 15:18 KST) */
+/* Riot 공식 TFT 아이템 + 세트 19 상징(20종) 데이터 */
 window.TFT_OFFICIAL_ITEMS = {
     "updatedAt":  "2026-12-23 15:18 KST",
     "source":  "CommunityDragon (세트 19 전수 점검 완료)",
@@ -10,7 +10,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "공허의 지팡이",
                       "category":  "normal",
                       "tier":  "S",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_voidstaff.png",
                       "recipe":  [
                                      "곡궁",
@@ -52,7 +52,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "모렐로노미콘",
                       "category":  "normal",
                       "tier":  "S",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_morellonomicon.png",
                       "recipe":  [
                                      "쓸데없이 큰 지팡이",
@@ -94,7 +94,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "전략가의 망토",
                       "category":  "normal",
                       "tier":  "S",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tacticiansring.png",
                       "recipe":  [
                                      "뒤집개",
@@ -108,14 +108,14 @@ window.TFT_OFFICIAL_ITEMS = {
                                   "소나"
                               ],
                       "tip":  "팀 규모 +1 + 골드 보너스",
-                      "hidden":  true
+                      "hidden":  false
                   },
                   {
                       "id":  "TFT_Item_TacticiansScepter",
                       "name":  "전략가의 방패",
                       "category":  "normal",
                       "tier":  "S",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_tacticiansscepter.png",
                       "recipe":  [
                                      "프라이팬",
@@ -129,14 +129,14 @@ window.TFT_OFFICIAL_ITEMS = {
                                   "소나"
                               ],
                       "tip":  "팀 규모 +1 + 방어 보너스",
-                      "hidden":  true
+                      "hidden":  false
                   },
                   {
                       "id":  "TFT_Item_ForceOfNature",
                       "name":  "전략가의 왕관",
                       "category":  "normal",
                       "tier":  "S",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_forceofnature.png",
                       "recipe":  [
                                      "뒤집개",
@@ -150,7 +150,7 @@ window.TFT_OFFICIAL_ITEMS = {
                                   "소나"
                               ],
                       "tip":  "팀 규모 +1",
-                      "hidden":  true
+                      "hidden":  false
                   },
                   {
                       "id":  "TFT_Item_Crownguard",
@@ -220,7 +220,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "밤의 끝자락",
                       "category":  "normal",
                       "tier":  "A+",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_guardianangel.png",
                       "recipe":  [
                                      "B.F. 대검",
@@ -304,7 +304,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "최후의 속삭임",
                       "category":  "normal",
                       "tier":  "A+",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_lastwhisper.png",
                       "recipe":  [
                                      "곡궁",
@@ -325,7 +325,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "거인의 결의",
                       "category":  "normal",
                       "tier":  "A",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_titansresolve.png",
                       "recipe":  [
                                      "쇠사슬 조끼",
@@ -409,7 +409,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "붉은 덩굴정령",
                       "category":  "normal",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_rapidfirecannon.png",
                       "recipe":  [
                                      "곡궁",
@@ -430,7 +430,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "이온 충격기",
                       "category":  "normal",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_ionicspark.png",
                       "recipe":  [
                                      "쓸데없이 큰 지팡이",
@@ -451,7 +451,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "저녁갑주",
                       "category":  "normal",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spectralgauntlet.png",
                       "recipe":  [
                                      "음전자 망토",
@@ -472,7 +472,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "정의의 손길",
                       "category":  "normal",
                       "tier":  "A",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_unstableconcoction.png",
                       "recipe":  [
                                      "여신의 눈물",
@@ -514,7 +514,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "타격대의 철퇴",
                       "category":  "normal",
                       "tier":  "A",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_powergauntlet.png",
                       "recipe":  [
                                      "거인의 허리띠",
@@ -535,7 +535,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "태양불꽃 망토",
                       "category":  "normal",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_redbuff.png",
                       "recipe":  [
                                      "쇠사슬 조끼",
@@ -577,7 +577,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "피바라기",
                       "category":  "normal",
                       "tier":  "A",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png",
                       "recipe":  [
                                      "B.F. 대검",
@@ -699,7 +699,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "도적의 장갑",
                       "category":  "normal",
                       "tier":  "B",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_thiefsgloves.png",
                       "recipe":  [
                                      "연습용 장갑",
@@ -720,7 +720,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "마법공학 총검",
                       "category":  "normal",
                       "tier":  "B",
-                      "role":  "AP 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_hextechgunblade.png",
                       "recipe":  [
                                      "B.F. 대검",
@@ -741,7 +741,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "스테락의 도전",
                       "category":  "normal",
                       "tier":  "B",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_steraksgage.png",
                       "recipe":  [
                                      "B.F. 대검",
@@ -846,7 +846,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "수은",
                       "category":  "normal",
                       "tier":  "C",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_quicksilver.png",
                       "recipe":  [
                                      "연습용 장갑",
@@ -867,7 +867,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 공허의 지팡이",
                       "category":  "radiant",
                       "tier":  "S",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_voidstaffradiant.png",
                       "recipe":  null,
                       "stats":  "주문력 +75, 공속 +30%, 마나 재생 +2",
@@ -903,7 +903,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 모렐로노미콘",
                       "category":  "radiant",
                       "tier":  "S",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_morellonomiconradiant.png",
                       "recipe":  null,
                       "stats":  "주문력 +35, 체력 +300, 마나 재생 +2",
@@ -993,7 +993,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 밤의 끝자락",
                       "category":  "radiant",
                       "tier":  "A+",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_guardianangelradiant.png",
                       "recipe":  null,
                       "stats":  "공격력 +30%, 주문력 +30, 공속 +30%, 방어력 +40",
@@ -1065,7 +1065,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 최후의 속삭임",
                       "category":  "radiant",
                       "tier":  "A+",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_lastwhisperradiant.png",
                       "recipe":  null,
                       "stats":  "공격력 +45%, 공속 +40%, 치명타 확률 +40%",
@@ -1083,7 +1083,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 거인의 결의",
                       "category":  "radiant",
                       "tier":  "A",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_titansresolveradiant.png",
                       "recipe":  null,
                       "stats":  "공속 +20%, 방어력 +40",
@@ -1155,7 +1155,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 붉은 덩굴정령",
                       "category":  "radiant",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_rapidfirecannonradiant.png",
                       "recipe":  null,
                       "stats":  "공속 +80%, 피해 증폭 +6%",
@@ -1173,7 +1173,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 이온 충격기",
                       "category":  "radiant",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_ionicsparkradiant.png",
                       "recipe":  null,
                       "stats":  "주문력 +30, 체력 +500, 마법 저항력 +70",
@@ -1191,7 +1191,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 저녁갑주",
                       "category":  "radiant",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_spectralgauntletradiant.png",
                       "recipe":  null,
                       "stats":  "체력 +500, 마법 저항력 +40",
@@ -1209,7 +1209,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 정의의 손길",
                       "category":  "radiant",
                       "tier":  "A",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_handofjusticeradiant.png",
                       "recipe":  null,
                       "stats":  "치명타 확률 +40%, 마나 재생 +2",
@@ -1245,7 +1245,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 타격대의 철퇴",
                       "category":  "radiant",
                       "tier":  "A",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_trapclawradiant.png",
                       "recipe":  null,
                       "stats":  "공속 +20%, 치명타 확률 +40%, 체력 +300",
@@ -1263,7 +1263,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 태양불꽃 망토",
                       "category":  "radiant",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_sunfirecaperadiant.png",
                       "recipe":  null,
                       "stats":  "방어력 +40, 체력 +300",
@@ -1299,7 +1299,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 피바라기",
                       "category":  "radiant",
                       "tier":  "A",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_bloodthirsterradiant.png",
                       "recipe":  null,
                       "stats":  "공격력 +30%, 주문력 +30, 마법 저항력 +40",
@@ -1371,7 +1371,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 도적의 장갑",
                       "category":  "radiant",
                       "tier":  "B",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_thiefsglovesradiant.png",
                       "recipe":  null,
                       "stats":  "치명타 확률 +20%, 체력 +150",
@@ -1389,7 +1389,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 마법공학 총검",
                       "category":  "radiant",
                       "tier":  "B",
-                      "role":  "AP 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_hextechgunbladeradiant.png",
                       "recipe":  null,
                       "stats":  "공격력 +40%, 주문력 +40, 마나 재생 +2, 모든 피해 흡혈 +35%",
@@ -1407,7 +1407,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 스테락의 도전",
                       "category":  "radiant",
                       "tier":  "B",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_steraksgageradiant.png",
                       "recipe":  null,
                       "stats":  "공격력 +90%, 체력 +600",
@@ -1497,7 +1497,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "찬란한 수은",
                       "category":  "radiant",
                       "tier":  "C",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft5_item_quicksilverradiant.png",
                       "recipe":  null,
                       "stats":  "공속 +40%, 치명타 확률 +40%, 마법 저항력 +40",
@@ -1569,7 +1569,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "역병의 보석",
                       "category":  "artifact",
                       "tier":  "S",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_blightingjewel.png",
                       "recipe":  null,
                       "stats":  "",
@@ -1605,7 +1605,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "거대한 히드라",
                       "category":  "artifact",
                       "tier":  "A+",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_titanichydra.png",
                       "recipe":  null,
                       "stats":  "",
@@ -1641,7 +1641,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "은빛 여명",
                       "category":  "artifact",
                       "tier":  "A+",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_silvermeredawn.png",
                       "recipe":  null,
                       "stats":  "",
@@ -1857,7 +1857,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "스태틱의 단검",
                       "category":  "artifact",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_artifact_stattikshiv.png",
                       "recipe":  null,
                       "stats":  "",
@@ -1961,7 +1961,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "대장장이의 장갑",
                       "category":  "artifact",
                       "tier":  "B",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft9_item_ornnprototypeforge.png",
                       "recipe":  null,
                       "stats":  "치명타 확률 +30%, 체력 +200",
@@ -2029,7 +2029,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "무한한 삼위일체",
                       "category":  "artifact",
                       "tier":  "B",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornninfinityforce.png",
                       "recipe":  null,
                       "stats":  "",
@@ -2097,7 +2097,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "속임수 거울",
                       "category":  "artifact",
                       "tier":  "B",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft9_item_ornntrickstersglass.png",
                       "recipe":  null,
                       "stats":  "공속 +10%, 방어력 +10, 치명타 확률 +15%, 마법 저항력 +10",
@@ -2183,7 +2183,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "죽음의 저항",
                       "category":  "artifact",
                       "tier":  "B",
-                      "role":  "AD 딜러",
+                      "role":  "브루저",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft4_item_ornndeathsdefiance.png",
                       "recipe":  null,
                       "stats":  "공격력 +25%, 공속 +15%, 방어력 +40",
@@ -2509,7 +2509,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "뒤집개",
                       "category":  "component",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_spatula.png",
                       "recipe":  null,
                       "stats":  "",
@@ -2605,7 +2605,7 @@ window.TFT_OFFICIAL_ITEMS = {
                       "name":  "프라이팬",
                       "category":  "component",
                       "tier":  "A",
-                      "role":  "유틸(파쇄파열)/치감",
+                      "role":  "유틸",
                       "icon":  "https://raw.communitydragon.org/latest/game/assets/maps/tft/icons/items/hexcore/tft_item_fryingpan.png",
                       "recipe":  null,
                       "stats":  "",
@@ -2935,6 +2935,434 @@ window.TFT_OFFICIAL_ITEMS = {
                               },
                       "tip":  "",
                       "hidden":  true
+                  },
+                  {
+                      "id":  "DA_Pentakill19_Emblem",
+                      "name":  "펜타킬 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "S",
+                      "role":  "AD 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [펜타킬] 시너지를 획득합니다. (조합 가능: 뒤집개 + B.F. 대검)",
+                      "recipe":  [
+                                     "뒤집개",
+                                     "B.F. 대검"
+                                 ],
+                      "fit":  [
+                                  "가렌",
+                                  "아칼리 (K/DA)",
+                                  "스미치"
+                              ],
+                      "tip":  "펜타킬 5·7시너지 핵심 상징 (뒤집개 + 대검)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Pentakill19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Virtuosos19_Emblem",
+                      "name":  "클래식 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A",
+                      "role":  "AD 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [클래식] 시너지를 획득합니다. (조합 가능: 뒤집개 + 곡궁)",
+                      "recipe":  [
+                                     "뒤집개",
+                                     "곡궁"
+                                 ],
+                      "fit":  [
+                                  "루시안",
+                                  "멜",
+                                  "오공"
+                              ],
+                      "tip":  "클래식 6시너지 완성용 상징 (뒤집개 + 곡궁)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Virtuosos19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_KDA19_Emblem",
+                      "name":  "K/DA 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A+",
+                      "role":  "AP 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [K/DA] 시너지를 획득합니다. (조합 가능: 뒤집개 + 쓸데없이 큰 지팡이)",
+                      "recipe":  [
+                                     "뒤집개",
+                                     "쓸데없이 큰 지팡이"
+                                 ],
+                      "fit":  [
+                                  "키아나",
+                                  "오로라",
+                                  "유미"
+                              ],
+                      "tip":  "K/DA 별 레벨 총합을 크게 끌어올리는 상징 (뒤집개 + 지팡이)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_KDA19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Oceansong19_Emblem",
+                      "name":  "비치 팝 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A",
+                      "role":  "AP 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [비치 팝] 시너지를 획득합니다. (조합 가능: 뒤집개 + 여신의 눈물)",
+                      "recipe":  [
+                                     "뒤집개",
+                                     "여신의 눈물"
+                                 ],
+                      "fit":  [
+                                  "유미",
+                                  "룰루",
+                                  "트위스티드 페이트"
+                              ],
+                      "tip":  "비치 팝 5·7시너지 악기 버프용 상징 (뒤집개 + 여눈)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Oceansong19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Heartsteel19_Emblem",
+                      "name":  "HEARTSTEEL 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A+",
+                      "role":  "탱커",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [HEARTSTEEL] 시너지를 획득합니다. (조합 가능: 뒤집개 + 쇠사슬 조끼)",
+                      "recipe":  [
+                                     "뒤집개",
+                                     "쇠사슬 조끼"
+                                 ],
+                      "fit":  [
+                                  "브라움",
+                                  "갈리오",
+                                  "쉬바나"
+                              ],
+                      "tip":  "HEARTSTEEL 최애 및 7시너지용 상징 (뒤집개 + 조끼)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Heartsteel19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_IonicSpark19_Emblem",
+                      "name":  "Ionic Spark 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A",
+                      "role":  "탱커",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [Ionic Spark] 시너지를 획득합니다. (조합 가능: 뒤집개 + 음전자 망토)",
+                      "recipe":  [
+                                     "뒤집개",
+                                     "음전자 망토"
+                                 ],
+                      "fit":  [
+                                  "미스 포츈",
+                                  "레오나",
+                                  "갈리오"
+                              ],
+                      "tip":  "7 Ionic Spark 보상 구간을 빠르게 열어주는 상징 (뒤집개 + 망토)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IonicSpark19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_IllBeats19_Emblem",
+                      "name":  "일류 비트 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A+",
+                      "role":  "탱커",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [일류 비트] 시너지를 획득합니다. (조합 가능: 뒤집개 + 거인의 허리띠)",
+                      "recipe":  [
+                                     "뒤집개",
+                                     "거인의 허리띠"
+                                 ],
+                      "fit":  [
+                                  "스웨인",
+                                  "요릭",
+                                  "베인"
+                              ],
+                      "tip":  "4 일류 비트 믹서 50% 강화용 상징 (뒤집개 + 허리띠)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_IllBeats19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_DemonVision19_Emblem",
+                      "name":  "락 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "S",
+                      "role":  "AD 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [락] 시너지를 획득합니다. (조합 가능: 뒤집개 + 연습용 장갑)",
+                      "recipe":  [
+                                     "뒤집개",
+                                     "연습용 장갑"
+                                 ],
+                      "fit":  [
+                                  "그레이브즈",
+                                  "트위스티드 페이트",
+                                  "요릭"
+                              ],
+                      "tip":  "5·7 락 지옥의 우상 강화용 상징 (뒤집개 + 장갑)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_DemonVision19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Hitmaker19_Emblem",
+                      "name":  "스타 제조기 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A",
+                      "role":  "AD 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [스타 제조기] 시너지를 획득합니다. (조합 가능: 프라이팬 + B.F. 대검)",
+                      "recipe":  [
+                                     "프라이팬",
+                                     "B.F. 대검"
+                                 ],
+                      "fit":  [
+                                  "베인",
+                                  "드레이븐",
+                                  "카이사"
+                              ],
+                      "tip":  "4 스타 제조기 거물 2명 활성화 상징 (프라이팬 + 대검)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Hitmaker19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Swiftstriker19_Emblem",
+                      "name":  "신속타격대 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A+",
+                      "role":  "AD 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [신속타격대] 시너지를 획득합니다. (조합 가능: 프라이팬 + 곡궁)",
+                      "recipe":  [
+                                     "프라이팬",
+                                     "곡궁"
+                                 ],
+                      "fit":  [
+                                  "베인",
+                                  "징크스",
+                                  "카이사"
+                              ],
+                      "tip":  "4·5 신속타격대 공속 중첩용 상징 (프라이팬 + 곡궁)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Swiftstriker19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Arcanist19_Emblem",
+                      "name":  "비전 마법사 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A",
+                      "role":  "AP 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [비전 마법사] 시너지를 획득합니다. (조합 가능: 프라이팬 + 쓸데없이 큰 지팡이)",
+                      "recipe":  [
+                                     "프라이팬",
+                                     "쓸데없이 큰 지팡이"
+                                 ],
+                      "fit":  [
+                                  "유미",
+                                  "아리",
+                                  "오로라"
+                              ],
+                      "tip":  "4·6 비전 마법사 주문력 증폭용 상징 (프라이팬 + 지팡이)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Arcanist19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "TFT_Emblem_CHANGEME",
+                      "name":  "신동 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "S",
+                      "role":  "AP 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [신동] 시너지를 획득합니다. (조합 가능: 프라이팬 + 여신의 눈물)",
+                      "recipe":  [
+                                     "프라이팬",
+                                     "여신의 눈물"
+                                 ],
+                      "fit":  [
+                                  "아무무",
+                                  "문도 박사",
+                                  "브라움"
+                              ],
+                      "tip":  "5 신동 말자하 덱 핵심 필수 상징 (프라이팬 + 여눈)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/TFT_Emblem_CHANGEME.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Bodyguard19_Emblem",
+                      "name":  "경호대 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A+",
+                      "role":  "탱커",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [경호대] 시너지를 획득합니다. (조합 가능: 프라이팬 + 쇠사슬 조끼)",
+                      "recipe":  [
+                                     "프라이팬",
+                                     "쇠사슬 조끼"
+                                 ],
+                      "fit":  [
+                                  "세라핀",
+                                  "바드",
+                                  "요릭"
+                              ],
+                      "tip":  "6 경호대 세라핀 잭스·밸류 탱커용 상징 (프라이팬 + 조끼)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Bodyguard19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Mosher19_Emblem",
+                      "name":  "학살자 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A",
+                      "role":  "AD 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [학살자] 시너지를 획득합니다. (조합 가능: 프라이팬 + 음전자 망토)",
+                      "recipe":  [
+                                     "프라이팬",
+                                     "음전자 망토"
+                                 ],
+                      "fit":  [
+                                  "그레이브즈",
+                                  "가렌",
+                                  "모데카이저"
+                              ],
+                      "tip":  "6 학살자 비에고 리롤 고점 상징 (프라이팬 + 망토)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Mosher19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Frontman19_Emblem",
+                      "name":  "프론트맨 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "A",
+                      "role":  "탱커",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [프론트맨] 시너지를 획득합니다. (조합 가능: 프라이팬 + 거인의 허리띠)",
+                      "recipe":  [
+                                     "프라이팬",
+                                     "거인의 허리띠"
+                                 ],
+                      "fit":  [
+                                  "요릭",
+                                  "자크",
+                                  "아무무"
+                              ],
+                      "tip":  "6 프론트맨 최대 체력 탱킹용 상징 (프라이팬 + 허리띠)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Frontman19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Renegade19_Emblem",
+                      "name":  "무법자 상징",
+                      "category":  "emblem",
+                      "craftable":  true,
+                      "tier":  "S",
+                      "role":  "AD 딜러",
+                      "stats":  "조합 가능 상징",
+                      "effect":  "장착 시 [무법자] 시너지를 획득합니다. (조합 가능: 프라이팬 + 연습용 장갑)",
+                      "recipe":  [
+                                     "프라이팬",
+                                     "연습용 장갑"
+                                 ],
+                      "fit":  [
+                                  "베인",
+                                  "진",
+                                  "아칼리 (True Damage)"
+                              ],
+                      "tip":  "5 무법자 키아나 리롤·치명타 고점 상징 (프라이팬 + 장갑)",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Renegade19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_TrueDamage19_Emblem",
+                      "name":  "True Damage 상징",
+                      "category":  "emblem",
+                      "craftable":  false,
+                      "tier":  "S",
+                      "role":  "유틸",
+                      "stats":  "조합 불가 상징",
+                      "effect":  "장착 시 [True Damage] 시너지를 획득합니다. (조합 불가 · 증강/보상/공동 선택 전용)",
+                      "recipe":  null,
+                      "fit":  [
+                                  "그레이브즈",
+                                  "자야",
+                                  "비에고"
+                              ],
+                      "tip":  "조합 불가 (증강·보상 전용) · 7 True Damage 프리즘 핵심",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_TrueDamage19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Jazz19_Emblem",
+                      "name":  "재즈 상징",
+                      "category":  "emblem",
+                      "craftable":  false,
+                      "tier":  "S",
+                      "role":  "유틸",
+                      "stats":  "조합 불가 상징",
+                      "effect":  "장착 시 [재즈] 시너지를 획득합니다. (조합 불가 · 증강/보상/공동 선택 전용)",
+                      "recipe":  null,
+                      "fit":  [
+                                  "케일",
+                                  "징크스",
+                                  "진"
+                              ],
+                      "tip":  "조합 불가 (증강·보상 전용) · 4 재즈 밸류 덱 최상급 상징",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Jazz19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Choreographer19_Emblem",
+                      "name":  "안무가 상징",
+                      "category":  "emblem",
+                      "craftable":  false,
+                      "tier":  "A+",
+                      "role":  "유틸",
+                      "stats":  "조합 불가 상징",
+                      "effect":  "장착 시 [안무가] 시너지를 획득합니다. (조합 불가 · 증강/보상/공동 선택 전용)",
+                      "recipe":  null,
+                      "fit":  [
+                                  "모데카이저",
+                                  "렐",
+                                  "멜"
+                              ],
+                      "tip":  "조합 불가 (증강·보상 전용) · 5 안무가 보호막/피증 극대화",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Choreographer19_Emblem.png",
+                      "hidden":  false
+                  },
+                  {
+                      "id":  "DA_Juggernaut19_Emblem",
+                      "name":  "전쟁기계 상징",
+                      "category":  "emblem",
+                      "craftable":  false,
+                      "tier":  "A+",
+                      "role":  "탱커",
+                      "stats":  "조합 불가 상징",
+                      "effect":  "장착 시 [전쟁기계] 시너지를 획득합니다. (조합 불가 · 증강/보상/공동 선택 전용)",
+                      "recipe":  null,
+                      "fit":  [
+                                  "갈리오",
+                                  "쉬바나",
+                                  "스웨인"
+                              ],
+                      "tip":  "조합 불가 (증강·보상 전용) · 6 전쟁기계 앞라인 강화",
+                      "icon":  "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-item/DA_Juggernaut19_Emblem.png",
+                      "hidden":  false
                   }
               ]
 };

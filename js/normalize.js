@@ -408,42 +408,26 @@ window.TFTNormalize = (function () {
   }
 
   /* 성급 규칙 자동 적용:
-   * - 기본: 모든 기물 2성(은색) 고정
-   * - 리롤덱: 1~3코스트 메인/서브 캐리 기물 3성(금색)
-   * - 세라핀 포함 덱: 1~3코스트 기물 최소 4개~최대 5개 3성(금색) */
-  function applyStarRules(placed, comp) {
+   * [공통 기본 규칙 (밸류덱 기준, 해당 외 1성)]
+   * - 4렙: 1코 2성 | 5~6렙: 1~2코 2성 | 7렙: 1~3코 2성 | 8렙: 1~4코 2성 | 9~10렙: 전체 2성
+   * [리롤덱 추가 규칙 (덮어쓰기)]
+   * - 메인 기물 중 cost <= (현재 레벨 - 4) 이하(9~10렙은 모든 메인 기물)는 3성 */
+  function applyStarRules(placed, comp, lv) {
+    const level = Number(lv) || Number(comp.targetLevel) || 8;
     const isReroll = comp.style === '리롤' || /리롤/.test(comp.name || '');
-    const hasSeraphine = placed.some((u) => u.name === '세라핀');
     const carryNames = new Set((comp.carries || []).map((c) => championName(c.name) || c.name));
 
-    /* 1단계: 모든 기물 2성(은색) 기본 고정 */
-    const out = placed.map((u) => ({ ...u, stars: 2 }));
+    const maxTwoStarCost = level >= 9 ? 99 : level === 4 ? 1 : level <= 6 ? 2 : level === 7 ? 3 : 4;
+    const maxThreeStarCost = level >= 9 ? 99 : Math.max(0, level - 4);
 
-    if (hasSeraphine) {
-      /* 세라핀 포함 덱: 1~3코스트 기물 중 4~5개 3성 (세라핀·캐리·저코스트 우선) */
-      const lowUnits = out
-        .filter((u) => (SET19.costs[u.name] || u.cost || 3) <= 3)
-        .sort((a, b) => {
-          const aS = a.name === '세라핀' ? 0 : carryNames.has(a.name) ? 1 : 2;
-          const bS = b.name === '세라핀' ? 0 : carryNames.has(b.name) ? 1 : 2;
-          if (aS !== bS) return aS - bS;
-          return (SET19.costs[a.name] || 3) - (SET19.costs[b.name] || 3);
-        });
-      const targetThreeCount = Math.min(5, Math.max(4, Math.min(lowUnits.length, 5)));
-      lowUnits.slice(0, targetThreeCount).forEach((u) => { u.stars = 3; });
-      return out;
-    }
-
-    if (isReroll) {
-      /* 리롤덱: 1~3코스트 메인/서브 캐리만 3성 */
-      out.forEach((u) => {
-        const c = SET19.costs[u.name] || u.cost || 3;
-        if (c <= 3 && carryNames.has(u.name)) {
-          u.stars = 3;
-        }
-      });
-    }
-    return out;
+    return placed.map((u) => {
+      const cost = SET19.costs[u.name] || u.cost || 3;
+      let stars = cost <= maxTwoStarCost ? 2 : 1;
+      if (isReroll && carryNames.has(u.name) && maxThreeStarCost > 0 && cost <= maxThreeStarCost) {
+        stars = 3;
+      }
+      return { ...u, stars };
+    });
   }
 
   /* 그레이브즈·베인 고정 삼신기 및 캐리/탱커 3신기 누락 시 자동 보강 */
@@ -603,7 +587,7 @@ window.TFTNormalize = (function () {
           if (!next) break;
           names.push(next);
         }
-        levels[lv] = applyStarRules(ensureCarryTankItems(placeWithCurated(names.slice(0, lv)), comp), comp);
+        levels[lv] = applyStarRules(ensureCarryTankItems(placeWithCurated(names.slice(0, lv)), comp), comp, lv);
         continue;
       }
 
@@ -649,7 +633,7 @@ window.TFTNormalize = (function () {
       const rawBoard = lv >= targetLv
         ? placeWithCurated(chosen.slice(0, lv))
         : placeUnitsOnHex(chosen.slice(0, lv), carries, unitItemMap);
-      levels[lv] = applyStarRules(ensureCarryTankItems(rawBoard, comp), comp);
+      levels[lv] = applyStarRules(ensureCarryTankItems(rawBoard, comp), comp, lv);
     }
     return { carries, levels };
   }
@@ -667,11 +651,17 @@ window.TFTNormalize = (function () {
     const list = [];
     (SET19.traits || []).forEach((t) => {
       const matchedNames = names.filter((n) => t.champions.includes(n));
-      if (!matchedNames.length) return;
-      /* K/DA 시너지는 덱 안의 K/DA 기물 별 레벨 합계로 계산 */
+      /* 장착된 상징(예: '신동 상징', 'K/DA 상징')도 해당 시너지 카운트에 자동 합산 */
+      const emblemName = `${t.name} 상징`;
+      const emblemHolders = [...uniqueByName.values()].filter(
+        (u) => !t.champions.includes(u.name) && (u.items || []).some((it) => itemName(it) === emblemName)
+      );
+      if (!matchedNames.length && !emblemHolders.length) return;
+      /* K/DA 시너지는 덱 안의 K/DA 기물(+K/DA 상징 보유 기물) 별 레벨 합계로 계산 */
       const count = t.name === 'K/DA'
-        ? matchedNames.reduce((sum, n) => sum + (Number(uniqueByName.get(n)?.stars) || 2), 0)
-        : matchedNames.length;
+        ? matchedNames.reduce((sum, n) => sum + (Number(uniqueByName.get(n)?.stars) || 2), 0) +
+          emblemHolders.reduce((sum, u) => sum + (Number(u.stars) || 2), 0)
+        : matchedNames.length + emblemHolders.length;
       const bps = t.breakpoints || [1];
       let activeIdx = -1;
       for (let i = 0; i < bps.length; i++) {
@@ -748,9 +738,12 @@ window.TFTNormalize = (function () {
       cleanName = `${topTrait} ${topCarry}`;
     }
 
+    const cleanStyle = (comp.style === 'Fast 8' || comp.style === 'Fast 9') ? '운영' : (comp.style || '운영');
+
     return {
       ...comp,
       name: cleanName,
+      style: cleanStyle,
       targetLevel: targetLv,
       carries,
       traits: activeTraits.length ? activeTraits.slice(0, 6) : (comp.traits || []).map(traitName).filter(Boolean),
@@ -919,6 +912,120 @@ window.TFTNormalize = (function () {
     });
   }
 
+  /* 6. 특수 말판 기물/소환물 자동 계산 (비치팝 악기 · 지옥의 우상 · 라칸 분신) */
+  function computeSpecialHexes(placedUnits, comp, useCuratedPos = true, lv = null) {
+    const used = new Set((placedUnits || []).map((u) => `${u.row}_${u.col}`));
+    const result = [];
+    const traits = calcBoardTraits(placedUnits || []);
+    const activeCount = (tName) => {
+      const found = traits.find((t) => t.name === tName && t.active);
+      return found ? found.count : 0;
+    };
+
+    const pickFree = (prefs) => {
+      for (const [r, c] of prefs) {
+        if (r >= 0 && r < 4 && c >= 0 && c < 7 && !used.has(`${r}_${c}`)) {
+          used.add(`${r}_${c}`);
+          return [r, c];
+        }
+      }
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 7; c++) {
+          if (!used.has(`${r}_${c}`)) { used.add(`${r}_${c}`); return [r, c]; }
+        }
+      }
+      return null;
+    };
+
+    /* 인접 아군이 가장 많은 빈칸 찾기 (비치팝 악기 최적 위치) */
+    const pickBestAdjacent = () => {
+      let best = null;
+      let bestScore = -1;
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 7; c++) {
+          if (used.has(`${r}_${c}`)) continue;
+          let adj = 0;
+          (placedUnits || []).forEach((u) => {
+            if (Math.abs(u.row - r) <= 1 && Math.abs(u.col - c) <= 1) adj += 1;
+          });
+          if (adj > bestScore) { bestScore = adj; best = [r, c]; }
+        }
+      }
+      if (best) used.add(`${best[0]}_${best[1]}`);
+      return best;
+    };
+
+    const levelCustom = lv != null && comp?.customSpecialHexes && Array.isArray(comp.customSpecialHexes[lv])
+      ? comp.customSpecialHexes[lv]
+      : null;
+    const curated = levelCustom || (useCuratedPos && Array.isArray(comp?.specialHexes) ? comp.specialHexes : []);
+    const takenCuratedIdx = new Set();
+    const takeCurated = (type) => {
+      const idx = curated.findIndex((s, i) => !takenCuratedIdx.has(i) && s.type === type && !used.has(`${s.row}_${s.col}`));
+      if (idx >= 0) {
+        takenCuratedIdx.add(idx);
+        const s = curated[idx];
+        used.add(`${s.row}_${s.col}`);
+        return [s.row, s.col];
+      }
+      return null;
+    };
+
+    /* 1) 비치 팝 악기 (3비치팝: 1개, 5+비치팝: 2개) */
+    const beachCnt = activeCount('비치 팝');
+    const instTotal = beachCnt >= 5 ? 2 : beachCnt >= 3 ? 1 : 0;
+    for (let i = 0; i < instTotal; i++) {
+      const pos = takeCurated('beach_inst') || pickBestAdjacent();
+      if (pos) {
+        result.push({
+          type: 'beach_inst',
+          label: '비치팝 악기',
+          row: pos[0],
+          col: pos[1],
+          tip: '비치 팝 악기 · 인접 아군 체력 재생 및 공속·마나 회복 강화',
+        });
+      }
+    }
+
+    /* 2) 지옥의 우상 (3+ 락 활성 시 1개 소환) */
+    if (activeCount('락') >= 3) {
+      const pos = takeCurated('rock_idol') || pickFree([[3, 1], [3, 2], [3, 4], [2, 1], [2, 5], [1, 3], [0, 3]]);
+      if (pos) {
+        result.push({
+          type: 'rock_idol',
+          label: '지옥의 우상',
+          row: pos[0],
+          col: pos[1],
+          tip: '지옥의 우상 (락) · 아군 락 챔피언 별 레벨에 따라 강해지는 소환물',
+        });
+      }
+    }
+
+    /* 3) 라칸 분신 (보이 밴드: 라칸이 보드에 있으면 분신 2개 자동 배치) */
+    const rakan = (placedUnits || []).find((u) => u.name === '라칸');
+    if (rakan) {
+      const near = [
+        [rakan.row, rakan.col - 1], [rakan.row, rakan.col + 1],
+        [Math.max(0, rakan.row - 1), rakan.col], [Math.min(3, rakan.row + 1), rakan.col],
+        [0, 2], [0, 4], [1, 2], [1, 4], [0, 1], [0, 5],
+      ];
+      for (let i = 0; i < 2; i++) {
+        const pos = takeCurated('rakan_clone') || pickFree(near);
+        if (pos) {
+          result.push({
+            type: 'rakan_clone',
+            label: '라칸',
+            row: pos[0],
+            col: pos[1],
+            tip: '보이 밴드 분신 · 라칸의 완성·찬란한 아이템과 상징을 복제',
+          });
+        }
+      }
+    }
+
+    return result;
+  }
+
   return {
     championName,
     traitName,
@@ -930,5 +1037,6 @@ window.TFTNormalize = (function () {
     calcBoardTraits,
     calcTotalComponents,
     matchesQuery,
+    computeSpecialHexes,
   };
 })();

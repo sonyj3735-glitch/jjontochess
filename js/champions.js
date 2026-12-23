@@ -158,7 +158,6 @@ window.TFTChampions = (function () {
                 <h3>
                   ${tIcon ? `<span class="trait-card-icon ${isUnique ? 'is-unique' : ''}"><img src="${esc(tIcon)}" alt="${esc(t.name)}" loading="lazy" /></span>` : ''}
                   <span>${esc(t.name)}</span>
-                  ${isUnique ? '<span class="tag tag-unique">고유</span>' : ''}
                 </h3>
                 ${devOn ? `<button class="btn btn-sm" type="button" data-dev-edit-trait="${esc(t.name)}" style="padding:3px 8px;font-size:11px;flex-shrink:0">✎ 설명 수정</button>` : ''}
               </div>

@@ -153,11 +153,6 @@ window.TFTDev = (function () {
     }
   }
 
-  function resetPasswordToDefault() {
-    overrides.pwHash = hashPw(DEFAULT_PW);
-    saveLocal();
-  }
-
   function exportDeployFile(liveSnapshot) {
     const payload = {
       ...overrides,
@@ -191,7 +186,6 @@ window.TFTDev = (function () {
     setItemOverride,
     setSectionData,
     resetAllOverrides,
-    resetPasswordToDefault,
     exportDeployFile,
     applyGlobalOverrides,
   };
