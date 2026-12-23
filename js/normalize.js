@@ -57,6 +57,7 @@ window.TFTNormalize = (function () {
     const s = String(raw).trim();
     if (SET19.costs[s] !== undefined) return s;
     if (/seraphine/i.test(s)) return '세라핀';
+    if (/sona/i.test(s)) return '소나';
     const low = s.toLowerCase();
     if (champByNorm[low]) return champByNorm[low];
     const norm = s
@@ -679,6 +680,31 @@ window.TFTNormalize = (function () {
     return { ...base, threeStarCount };
   }
 
+  /* 보드 위 아군 밴드 구성에 따른 소나 프로듀서 밴드(5종 중 1개) 자동 감지 */
+  const SONA_BANDS = ['HEARTSTEEL', 'Ionic Spark', 'K/DA', '펜타킬', 'True Damage'];
+  function getSonaBandForm(placedUnits) {
+    const FORMS = window.TFT_SONA_FORMS || {};
+    const others = (placedUnits || []).filter((u) => u.name && u.name !== '소나');
+    let bestBand = '';
+    let bestCount = 0;
+    SONA_BANDS.forEach((bName) => {
+      const tr = (SET19.traits || []).find((t) => t.name === bName);
+      if (!tr) return;
+      const cnt = others.filter((u) => tr.champions.includes(u.name)).length;
+      if (cnt > bestCount) {
+        bestCount = cnt;
+        bestBand = bName;
+      }
+    });
+    if (bestBand && FORMS[bestBand]) return { ...FORMS[bestBand], matchedCount: bestCount };
+    return {
+      band: '',
+      label: '기본 (DJ 소나)',
+      img: (FORMS.base && FORMS.base.img) || PORTRAITS['소나'] || '',
+      matchedCount: 0,
+    };
+  }
+
   function calcBoardTraits(placedUnits) {
     const uniqueByName = new Map();
     placedUnits.forEach((u) => {
@@ -690,13 +716,17 @@ window.TFTNormalize = (function () {
     const names = [...uniqueByName.keys()];
     const ICONS_MAP = window.TFT_TRAIT_ICONS || {};
     const seraForm = names.includes('세라핀') ? getSeraphineForm(placedUnits) : null;
+    const sonaForm = names.includes('소나') ? getSonaBandForm(placedUnits) : null;
     const list = [];
     (SET19.traits || []).forEach((t) => {
       const matchedNames = names.filter((n) => t.champions.includes(n));
+      /* 소나 프로듀서로 선택된 밴드(5종 중 1개) 자동 합산 */
+      const sonaJoins = Boolean(sonaForm && sonaForm.band === t.name && !matchedNames.includes('소나'));
+      if (sonaJoins) matchedNames.push('소나');
       /* 장착된 상징(예: '신동 상징', 'K/DA 상징')도 해당 시너지 카운트에 자동 합산 */
       const emblemName = `${t.name} 상징`;
       const emblemHolders = [...uniqueByName.values()].filter(
-        (u) => !t.champions.includes(u.name) && (u.items || []).some((it) => itemName(it) === emblemName)
+        (u) => !matchedNames.includes(u.name) && (u.items || []).some((it) => itemName(it) === emblemName)
       );
       if (!matchedNames.length && !emblemHolders.length) return;
       /* K/DA 시너지는 덱 안의 K/DA 기물(+K/DA 상징 보유 기물) 별 레벨 합계로 계산 */
@@ -1085,6 +1115,7 @@ window.TFTNormalize = (function () {
     buildLevelBoards,
     calcBoardTraits,
     getSeraphineForm,
+    getSonaBandForm,
     calcTotalComponents,
     matchesQuery,
     computeSpecialHexes,

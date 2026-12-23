@@ -22,13 +22,16 @@ window.TFTChampions = (function () {
     return champions.find((c) => c.name === resolved) || champions.find((c) => strip(c.name) === strip(resolved));
   };
 
-  function portrait(name, cls) {
+  function portrait(name, cls, customImg = '', extraAttrs = '') {
     const c = find(name);
     const info = c ? (INFO[c.name] || {}) : {};
     const text = `<span>${esc(strip(name).slice(0, 2))}</span>`;
-    const img = c && c.img ? `<img src="${esc(c.img)}" alt="${esc(c.name)}" loading="lazy" onerror="this.remove()">` : '';
-    const lock = info.unlock ? `<span class="champ-face-lock" title="해금 기물">🔒</span>` : '';
-    return `<div class="champ-face ${cls || ''} cost-${c ? c.cost : 1}"${c ? ` data-champ="${esc(c.name)}"` : ''}>${text}${img}${lock}</div>`;
+    const imgSrc = customImg || (c && c.img) || '';
+    const fallbackSrc = customImg && c && c.img ? ` onerror="this.onerror=null;this.src='${esc(c.img)}'"` : ` onerror="this.remove()"`;
+    const img = imgSrc ? `<img src="${esc(imgSrc)}" alt="${esc(c ? c.name : name)}" loading="lazy"${fallbackSrc}>` : '';
+    const hideLock = String(cls || '').includes('no-lock');
+    const lock = !hideLock && info.unlock ? `<span class="champ-face-lock" title="해금 기물">🔒</span>` : '';
+    return `<div class="champ-face ${cls || ''} cost-${c ? c.cost : 1}"${c ? ` data-champ="${esc(c.name)}"` : ''}${extraAttrs ? ' ' + extraAttrs : ''}>${text}${img}${lock}</div>`;
   }
 
   function card(c) {
@@ -61,7 +64,9 @@ window.TFTChampions = (function () {
   function tipHtml(c, el) {
     const i = INFO[c.name] || {};
     const pick = (kind) => traits.filter((t) => t.kind === kind && c.traits.includes(t.name)).map((t) => t.name).join(', ');
-    const bandText = pick('band') || '없음';
+    const bandText = c.name === '소나'
+      ? 'HEARTSTEEL · Ionic Spark · K/DA · 펜타킬 · True Damage (택1)'
+      : (pick('band') || '없음');
     const classText = pick('class') || '없음';
     const row = (k, htmlVal) => `<dt>${k}</dt><dd>${htmlVal}</dd>`;
     const unlockHtml = i.unlock
@@ -79,6 +84,7 @@ window.TFTChampions = (function () {
       : '';
 
     let seraEvoHtml = '';
+    let evoLabel = '진화 단계';
     if (c.name === '세라핀' && window.TFT_SERAPHINE_FORMS) {
       const activeStage = el?.dataset?.seraphineStage || '';
       const forms = [window.TFT_SERAPHINE_FORMS.indie, window.TFT_SERAPHINE_FORMS.rising, window.TFT_SERAPHINE_FORMS.superstar].filter(Boolean);
@@ -92,6 +98,21 @@ window.TFTChampions = (function () {
           </div>
         </div>
       `).join('')}</div>`;
+    } else if (c.name === '소나' && window.TFT_SONA_FORMS) {
+      evoLabel = '밴드 선택';
+      const activeBand = el?.dataset?.sonaBand || '';
+      const bandKeys = ['HEARTSTEEL', 'Ionic Spark', 'K/DA', '펜타킬', 'True Damage'];
+      const baseFallback = (window.TFT_SONA_FORMS.base && window.TFT_SONA_FORMS.base.img) || '';
+      seraEvoHtml = `<div class="seraphine-forms-row">${bandKeys.map((bk) => {
+        const f = window.TFT_SONA_FORMS[bk];
+        if (!f) return '';
+        return `
+          <div class="seraphine-form-chip ${activeBand === bk ? 'is-active' : ''}" title="프로듀서: ${esc(bk)} 밴드 선택 시">
+            <img src="${esc(f.img)}" alt="${esc(bk)}" onerror="this.src='${esc(baseFallback)}'" />
+            <div><strong>${esc(bk)}</strong></div>
+          </div>
+        `;
+      }).join('')}</div>`;
     }
 
     return `<div class="champ-tip-head">
@@ -105,7 +126,7 @@ window.TFTChampions = (function () {
         ${row('해금 방법', unlockHtml)}
         ${row('유형', esc(typeText))}
         ${row('핵심사항', effHtml)}
-        ${seraEvoHtml ? row('진화 단계', seraEvoHtml) : ''}
+        ${seraEvoHtml ? row(evoLabel, seraEvoHtml) : ''}
         ${bestItemsHtml ? row('추천 템', bestItemsHtml) : ''}
       </dl>`;
   }
@@ -128,7 +149,10 @@ window.TFTChampions = (function () {
     const below = r.bottom + 8;
     tip.style.top = Math.max(8, below + h > innerHeight - 8 ? r.top - h - 8 : below) + 'px';
   }
-  const hit = (e) => (e.target.closest ? e.target.closest('[data-champ]') : null);
+  const hit = (e) => {
+    if (e.target.closest && e.target.closest('[data-item-tip]')) return null;
+    return e.target.closest ? e.target.closest('[data-champ]') : null;
+  };
   ['mouseover', 'focusin', 'click'].forEach((type) => document.addEventListener(type, (e) => show(hit(e))));
   document.addEventListener('scroll', () => (tip.hidden = true), true);
 
@@ -164,7 +188,8 @@ window.TFTChampions = (function () {
       const shown = traits.filter((t) => {
         if (t.kind !== kind) return false;
         if (!q) return true;
-        return matchQ([t.name, t.desc || '', ...(t.steps || []), ...t.champions]);
+        const extraChamps = window.TFT_SONA_FORMS && window.TFT_SONA_FORMS[t.name] ? ['소나'] : [];
+        return matchQ([t.name, t.desc || '', ...(t.steps || []), ...t.champions, ...extraChamps]);
       });
       if (!shown.length) return '';
       return `
@@ -191,7 +216,7 @@ window.TFTChampions = (function () {
                 ${t.desc ? `<p class="trait-desc">${esc(t.desc)}</p>` : ''}
                 ${stepsHtml}
               </div>
-              <div class="trait-members">${t.champions.map((n) => `<div title="${esc(n)}">${portrait(n, 'small')}<small>${esc(strip(n))}</small></div>`).join('')}</div>
+              <div class="trait-members">${t.champions.map((n) => `<div title="${esc(n)}">${portrait(n, 'small')}<small>${esc(strip(n))}</small></div>`).join('')}${window.TFT_SONA_FORMS && window.TFT_SONA_FORMS[t.name] && !t.champions.includes('소나') ? `<div title="소나 (${esc(t.name)} 프로듀서)">${portrait('소나', 'small', window.TFT_SONA_FORMS[t.name].img, `data-sona-band="${esc(t.name)}"`)}<small>소나</small></div>` : ''}</div>
             </article>`;
         }).join('')}</div>`;
     }).join('');
@@ -217,7 +242,7 @@ window.TFTChampions = (function () {
             ${ui.view === 'champions' ? `<button class="chip cyan ${ui.onlyUnlock ? 'active' : ''}" id="cdUnlockToggle" type="button">🔒 해금 기물만 (${locked})</button>` : ''}
           </div>
         </div>
-        <input class="input search-input" id="cdSearch" type="search" placeholder="챔피언, 밴드/직업, 기절·파열·파쇄 검색..." value="${esc(ui.search)}">
+        <input class="input search-input" id="cdSearch" type="search" placeholder="줄임말·효과·시너지 검색 가능! (ex: 파쇄, 기절)" value="${esc(ui.search)}">
       </div>
       <div id="cdBody">${body()}</div>`;
   }

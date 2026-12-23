@@ -129,3 +129,37 @@ window.TFT_SERAPHINE_FORMS = {
     desc: "3성 챔피언 4명 이상 달성 시 최종 진화! 대형 구독자 보상과 함께 스킬 사용 시 모든 적에게 고음 광역 마법 피해를 날립니다."
   }
 };
+
+/* 소나 프로듀서 5개 밴드 전용 초상화 (HEARTSTEEL · Ionic Spark · K/DA · 펜타킬 · True Damage) */
+window.TFT_SONA_FORMS = {
+  base: {
+    band: "",
+    label: "기본 (DJ 소나)",
+    img: "https://ddragon.leagueoflegends.com/cdn/16.24.1/img/tft-champion/DA_Sona19.png"
+  },
+  "HEARTSTEEL": {
+    band: "HEARTSTEEL",
+    label: "HEARTSTEEL",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_heartsteel.png"
+  },
+  "Ionic Spark": {
+    band: "Ionic Spark",
+    label: "Ionic Spark",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_ionicspark.png"
+  },
+  "K/DA": {
+    band: "K/DA",
+    label: "K/DA",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_kda.png"
+  },
+  "펜타킬": {
+    band: "펜타킬",
+    label: "펜타킬",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_pentakill.png"
+  },
+  "True Damage": {
+    band: "True Damage",
+    label: "True Damage",
+    img: "https://cdn.metatft.com/file/metatft/champions/da_sona19_truedamage.png"
+  }
+};

@@ -44,6 +44,7 @@ window.TFTDev = (function () {
       traitDesc: { ...(sec.traitDesc || {}), ...(pri.traitDesc || {}) },
       items: { ...(sec.items || {}), ...(pri.items || {}) },
       comps: pri.comps || sec.comps || null,
+      buildups: pri.buildups || sec.buildups || null,
       videos: pri.videos || sec.videos || null,
       tips: pri.tips || sec.tips || null,
       cheese: pri.cheese || sec.cheese || null,

@@ -100,6 +100,49 @@
     return { ...comp, byTier };
   }
 
+  /* 핵심 기물 3명 자동 고정 산출 (기준: 대표 레벨 보드 기준 3성 우선 -> 장착 아이템 개수 많은 순 -> 코스트 높은 순 -> 이름순) */
+  function computeFixedCarries(comp) {
+    const targetLv = Number(comp.targetLevel) || 8;
+    const repBoard =
+      (comp.customLevelBoards && Array.isArray(comp.customLevelBoards[targetLv]) && comp.customLevelBoards[targetLv].length
+        ? comp.customLevelBoards[targetLv]
+        : null) ||
+      (comp.levelBoards && Array.isArray(comp.levelBoards[targetLv]) && comp.levelBoards[targetLv].length
+        ? comp.levelBoards[targetLv]
+        : null) ||
+      (Array.isArray(comp.units) && comp.units.length ? comp.units : comp.board) ||
+      [];
+    if (!repBoard.length) return comp.carries || [];
+    const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
+    const INFO = window.TFT_SET19_INFO || {};
+    const byName = new Map();
+    repBoard.forEach((u) => {
+      const cn = NORM.championName(u.name) || u.name;
+      if (!cn) return;
+      const itemList = (u.items || []).map(NORM.itemName).filter(Boolean).slice(0, 3);
+      const stars = Number(u.stars) || 2;
+      const prev = byName.get(cn);
+      if (!prev || stars > prev.stars || (stars === prev.stars && itemList.length > prev.items.length)) {
+        byName.set(cn, {
+          name: cn,
+          cost: COSTS[cn] || Number(u.cost) || 3,
+          stars,
+          items: itemList,
+          role: (INFO[cn] && INFO[cn].main) || '',
+        });
+      }
+    });
+    return [...byName.values()]
+      .sort((a, b) =>
+        (b.stars >= 3 ? 1 : 0) - (a.stars >= 3 ? 1 : 0) ||
+        b.items.length - a.items.length ||
+        b.stars - a.stars ||
+        b.cost - a.cost ||
+        a.name.localeCompare(b.name, 'ko')
+      )
+      .slice(0, 3);
+  }
+
   function buildAuthoritativeComps(liveComps) {
     const devComps = DEV && DEV.getOverrides && Array.isArray(DEV.getOverrides().comps) && DEV.getOverrides().comps.length
       ? DEV.getOverrides().comps
@@ -121,6 +164,7 @@
       if (src && src.customSpecialHexes) {
         out.customSpecialHexes = { ...src.customSpecialHexes };
       }
+      out.carries = computeFixedCarries(out);
       return out;
     });
   }
@@ -287,6 +331,9 @@
     metaView: 'comps', // 'comps' | 'buildups'
     metaItemFilter: 'ALL', // 'ALL' | 'guinsoo' | 'ie' | 'jg' | 'bruiser'
     activeBuildupId: 'guinsoo1',
+    buildupExpanded: false,
+    buildupDevSel: null,
+    buildups: null,
 
     metaSelectedTiers: [...ALL_RANK_TIERS],
     metaGradeFilter: 'ALL',
@@ -341,7 +388,62 @@
   }
 
   function hasStats(f) {
-    return (Number(f.games) || 0) > 0 || (f.recent && f.recent.length > 0) || (f.tier && f.tier !== 'UNRANKED');
+    if (!f || f.noSet19Ranked) return false;
+    return (Number(f.games) || 0) > 0 && ((f.recent && f.recent.length > 0) || (f.tier && f.tier !== 'UNRANKED'));
+  }
+
+  /* 친구의 최근 19시즌 랭크 보드가 메타 조합과 90% 이상 일치하면 메타 조합 이름을 반환 */
+  function resolveFriendMostComp(f) {
+    if (!f || !hasStats(f)) return '';
+    const boards = [];
+    if (Array.isArray(f.recentBoards) && f.recentBoards.length) {
+      f.recentBoards.forEach((arr) => {
+        if (Array.isArray(arr) && arr.length) {
+          const normSet = new Set(arr.map((n) => NORM.championName(n)).filter(Boolean));
+          if (normSet.size) boards.push(normSet);
+        }
+      });
+    }
+    if (!boards.length && Array.isArray(f.lastUnits) && f.lastUnits.length) {
+      const normSet = new Set(normalizeLastUnits(f.lastUnits).map((u) => u.name).filter(Boolean));
+      if (normSet.size) boards.push(normSet);
+    }
+    if (boards.length && Array.isArray(state.comps) && state.comps.length) {
+      const matchCounts = new Map();
+      const matchMaxSim = new Map();
+      boards.forEach((bSet) => {
+        let bestName = '';
+        let bestSim = 0;
+        state.comps.forEach((comp) => {
+          const targetLv = Number(comp.targetLevel) || 8;
+          const repBoard =
+            (comp.levelBoards && comp.levelBoards[targetLv]) ||
+            comp.units ||
+            comp.board ||
+            [];
+          const compNames = [...new Set(repBoard.map((u) => NORM.championName(u.name) || u.name).filter(Boolean))];
+          if (compNames.length < 4) return;
+          const hit = compNames.filter((cn) => bSet.has(cn)).length;
+          const denom = Math.max(1, Math.min(bSet.size, compNames.length));
+          const sim = hit / denom;
+          if (hit >= 5 && sim >= 0.9 && sim > bestSim) {
+            bestSim = sim;
+            bestName = comp.name;
+          }
+        });
+        if (bestName) {
+          matchCounts.set(bestName, (matchCounts.get(bestName) || 0) + 1);
+          matchMaxSim.set(bestName, Math.max(matchMaxSim.get(bestName) || 0, bestSim));
+        }
+      });
+      if (matchCounts.size) {
+        const winner = [...matchCounts.entries()].sort(
+          (a, b) => b[1] - a[1] || (matchMaxSim.get(b[0]) || 0) - (matchMaxSim.get(a[0]) || 0)
+        )[0];
+        if (winner && winner[0]) return winner[0];
+      }
+    }
+    return f.favoriteComp || '';
   }
 
   function gradeClass(tier) {
@@ -610,6 +712,7 @@
     document.getElementById('exportDevFileBtn').onclick = () => {
       persistCompsForDev();
       DEV.exportDeployFile({
+        buildups: getBuildups(),
         videos: state.videos,
         tips: state.tips,
         cheese: state.cheese,
@@ -823,7 +926,7 @@
           <select class="select" id="rankingTierSelect" aria-label="티어 필터">
             ${tierFilters.map((t) => `<option value="${t}" ${state.rankingTier === t ? 'selected' : ''}>${t === 'ALL' ? '전체 티어' : TIER_LABEL[t]}</option>`).join('')}
           </select>
-          <input class="input search-input" id="rankingSearchInput" type="search" placeholder="본명 또는 아이디 검색..." value="${esc(state.rankingSearch)}" />
+          <input class="input search-input" id="rankingSearchInput" type="search" placeholder="본명 또는 라이엇 아이디로 검색 가능!" value="${esc(state.rankingSearch)}" />
         </div>
       </div>
 
@@ -847,9 +950,26 @@
             <tbody>
               ${sorted.map((f, idx) => {
                 const ok = hasStats(f);
+                const mostCompLabel = ok ? resolveFriendMostComp(f) : '';
+                if (!ok) {
+                  return `
+                    <tr data-friend-id="${esc(f.id)}">
+                      <td class="rank-num">${idx + 1}</td>
+                      <td>
+                        <div class="player-cell">
+                          <span class="player-name">${esc(f.name)}</span>
+                          <span class="player-riot">${esc(resolveFriendRealName(f) || `${f.riotId}#${f.tag}`)}</span>
+                        </div>
+                      </td>
+                      <td colspan="7" style="text-align:center;color:var(--text-muted);font-size:12.5px">
+                        19시즌 랭크 게임 전적이 없습니다
+                      </td>
+                    </tr>
+                  `;
+                }
                 return `
                   <tr data-friend-id="${esc(f.id)}">
-                    <td class="rank-num ${ok && idx < 3 ? 'top' + (idx + 1) : ''}">${idx + 1}</td>
+                    <td class="rank-num ${idx < 3 ? 'top' + (idx + 1) : ''}">${idx + 1}</td>
                     <td>
                       <div class="player-cell">
                         <span class="player-name">${esc(f.name)}</span>
@@ -860,24 +980,24 @@
                       <span class="tier-pill tier-${esc(f.tier || 'UNRANKED')}">${esc(formatTier(f))}${f.tier && f.tier !== 'UNRANKED' ? ` · ${f.lp} LP` : ''}</span>
                     </td>
                     <td>
-                      ${ok && f.recent?.length ? `
+                      ${f.recent?.length ? `
                         <div class="pct-bar-wrap">
                           <strong style="min-width:44px">${Number(f.top4Rate).toFixed(1)}%</strong>
                           <div class="pct-bar"><div class="pct-bar-fill" style="width:${Math.min(100, Number(f.top4Rate))}%"></div></div>
                         </div>
                       ` : '<span style="color:var(--text-muted)">-</span>'}
                     </td>
-                    <td>${ok && f.avgPlace > 0 ? `<strong style="color:var(--gold)">${Number(f.avgPlace).toFixed(2)}</strong>` : '<span style="color:var(--text-muted)">-</span>'}</td>
-                    <td>${ok && f.recent?.length ? `${Number(f.winRate).toFixed(1)}%` : '<span style="color:var(--text-muted)">-</span>'}</td>
-                    <td>${ok ? `${f.games}판` : '<span style="color:var(--text-muted)">-</span>'}</td>
+                    <td>${f.avgPlace > 0 ? `<strong style="color:var(--gold)">${Number(f.avgPlace).toFixed(2)}</strong>` : '<span style="color:var(--text-muted)">-</span>'}</td>
+                    <td>${f.recent?.length ? `${Number(f.winRate).toFixed(1)}%` : '<span style="color:var(--text-muted)">-</span>'}</td>
+                    <td>${f.games}판</td>
                     <td>
                       ${f.recent?.length ? `
                         <div class="recent-strip">
                           ${f.recent.slice(0, 5).map((p) => `<span class="recent-dot pos-${p}">${p}</span>`).join('')}
                         </div>
-                      ` : '<span style="font-size:12px;color:var(--text-muted)">갱신 전</span>'}
+                      ` : '<span style="font-size:12px;color:var(--text-muted)">전적 없음</span>'}
                     </td>
-                    <td>${f.favoriteComp ? `<span class="tag tag-gold">${esc(f.favoriteComp)}</span>` : '<span style="color:var(--text-muted)">-</span>'}</td>
+                    <td>${mostCompLabel ? `<span class="tag tag-gold">${esc(mostCompLabel)}</span>` : '<span style="color:var(--text-muted)">-</span>'}</td>
                   </tr>
                 `;
               }).join('')}
@@ -898,55 +1018,93 @@
     const PICS = window.TFT_PORTRAITS || {};
     const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
 
+    const ok = hasStats(f);
+    const mostCompLabel = ok ? resolveFriendMostComp(f) : '';
+
     /* 선호 아이템 3개 원형 배지 */
     const prefItems = (f.mainItems || []).slice(0, 3);
     const prefItemsHtml = prefItems.length
       ? prefItems.map((itName) => {
           const obj = NORM.itemObj(itName);
           return `
-            <div class="friend-circle-item" title="${esc(itName)}">
+            <div class="friend-circle-item" data-item-tip="${esc(itName)}">
               ${obj?.icon ? `<img src="${esc(obj.icon)}" alt="${esc(itName)}" />` : `<span>${esc(itName.slice(0, 2))}</span>`}
             </div>
           `;
         }).join('')
-      : [0, 1, 2].map(() => `<div class="friend-circle-item empty" title="전적새로고침.bat 실행 시 자동 표시"><span>-</span></div>`).join('');
+      : [0, 1, 2].map(() => `<div class="friend-circle-item empty"><span>-</span></div>`).join('');
 
-    /* 마지막 조합 기물 원형 배지 (별 레벨 + 초상화 + 장착 아이템) */
-    const lastUnits = normalizeLastUnits(f.lastUnits);
+    /* 마지막 조합: 코스트 순 정렬 + 가로 10칸 동그라미 + 작은 가로 시너지 아이콘 */
+    const lastUnits = normalizeLastUnits(f.lastUnits)
+      .sort((a, b) => (COSTS[a.name] || 3) - (COSTS[b.name] || 3) || (b.stars || 0) - (a.stars || 0) || (b.items?.length || 0) - (a.items?.length || 0))
+      .slice(0, 10);
+    const lastActiveTraits = lastUnits.length ? NORM.calcBoardTraits(lastUnits).filter((t) => t.active) : [];
+    const lastSeraForm = lastUnits.some((u) => u.name === '세라핀') && NORM.getSeraphineForm ? NORM.getSeraphineForm(lastUnits) : null;
+    const lastSonaForm = lastUnits.some((u) => u.name === '소나') && NORM.getSonaBandForm ? NORM.getSonaBandForm(lastUnits) : null;
+
+    const lastSynergiesHtml = lastActiveTraits.length
+      ? `<div class="friend-last-synergies">${lastActiveTraits.map((t) => `
+          <div class="friend-syn-mini tier-${esc(t.tierStyle || 'bronze')}" data-synergy-tip="${esc(t.name)}" title="${esc(t.name)} (${t.count})">
+            <span class="friend-syn-mini-hex">
+              ${t.icon ? `<img src="${esc(t.icon)}" alt="${esc(t.name)}" loading="lazy" />` : ''}
+            </span>
+            <span class="friend-syn-mini-cnt">${t.count}</span>
+          </div>
+        `).join('')}</div>`
+      : '';
+
     const lastUnitsHtml = lastUnits.length
-      ? lastUnits.map((u) => {
+      ? `<div class="friend-last-grid-10">${Array.from({ length: 10 }, (_, slotIdx) => {
+          const u = lastUnits[slotIdx];
+          if (!u) {
+            return `
+              <div class="friend-last-unit empty-slot">
+                <div class="friend-last-stars"></div>
+                <div class="friend-circle-champ empty"></div>
+                <div class="friend-last-items"></div>
+              </div>
+            `;
+          }
           const cn = u.name;
           const cost = COSTS[cn] || 3;
-          const img = PICS[cn] || '';
+          const isSera = cn === '세라핀' && lastSeraForm;
+          const isSona = cn === '소나' && lastSonaForm;
+          const img = isSera ? (lastSeraForm.img || PICS[cn] || '') : isSona ? (lastSonaForm.img || PICS[cn] || '') : (PICS[cn] || '');
           const stars = u.stars > 0 ? '★'.repeat(Math.min(3, u.stars)) : '';
           const itemsHtml = (u.items || []).slice(0, 3).map((itName) => {
             const itObj = NORM.itemObj(itName);
             return itObj?.icon
-              ? `<img class="friend-last-item-img" src="${esc(itObj.icon)}" alt="${esc(itName)}" title="${esc(itName)}" />`
+              ? `<img class="friend-last-item-img" src="${esc(itObj.icon)}" alt="${esc(itName)}" data-item-tip="${esc(itName)}" />`
               : '';
           }).join('');
           return `
             <div class="friend-last-unit">
               ${stars ? `<div class="friend-last-stars star-${Math.min(3, u.stars)}">${stars}</div>` : '<div class="friend-last-stars"></div>'}
-              <div class="friend-circle-champ cost-${cost}" data-champ="${esc(cn)}" title="${esc(cn)}">
+              <div class="friend-circle-champ cost-${cost}" data-champ="${esc(cn)}" ${isSera ? `data-seraphine-stage="${esc(lastSeraForm.key)}"` : ''} ${isSona && lastSonaForm.band ? `data-sona-band="${esc(lastSonaForm.band)}"` : ''} title="${esc(cn)} (${cost}코)">
                 ${img ? `<img src="${esc(img)}" alt="${esc(cn)}" loading="lazy" />` : `<span>${esc(cn.slice(0, 2))}</span>`}
               </div>
               <div class="friend-last-items">${itemsHtml}</div>
             </div>
           `;
-        }).join('')
-      : `<div style="font-size:12px;color:var(--text-muted);line-height:1.5"><code>전적새로고침.bat</code>을 한 번 실행하면 가장 최근 판 챔피언들이 여기에 표시됩니다.</div>`;
+        }).join('')}</div>`
+      : `<div style="font-size:12px;color:var(--text-muted);line-height:1.5">19시즌 랭크 게임 전적이 없습니다.</div>`;
 
     const body = `
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px">
         <div>
-          <span class="tier-pill tier-${esc(f.tier || 'UNRANKED')}" style="margin-bottom:6px">${esc(formatTier(f))}${f.tier && f.tier !== 'UNRANKED' ? ` · ${f.lp} LP` : ''}</span>
+          <span class="tier-pill tier-${esc(ok ? (f.tier || 'UNRANKED') : 'UNRANKED')}" style="margin-bottom:6px">${esc(ok ? formatTier(f) : '19시즌 랭크 미배치')}${ok && f.tier && f.tier !== 'UNRANKED' ? ` · ${f.lp} LP` : ''}</span>
           <div style="font-size:22px;font-weight:800">${esc(fullRiotId)}</div>
           <div style="font-size:13.5px;color:var(--gold);font-weight:700">${esc(realName || f.name)}</div>
         </div>
         <button class="btn btn-sm" id="copyRiotIdBtn" type="button">라이엇 ID 복사</button>
       </div>
 
+      ${!ok ? `
+        <div class="empty-state" style="padding:36px 20px;margin-bottom:14px">
+          <strong>19시즌 랭크 게임 전적이 없습니다</strong>
+          19시즌 솔로 랭크 게임을 플레이하면 등수·1등률·판수·마지막 조합이 자동으로 집계됩니다.
+        </div>
+      ` : `
       <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">
         <div class="kpi-card"><div class="kpi-label">TOP4 확률</div><div class="kpi-value" style="font-size:20px;color:var(--emerald)">${f.recent?.length ? Number(f.top4Rate).toFixed(1) + '%' : '-'}</div></div>
         <div class="kpi-card"><div class="kpi-label">평균 등수</div><div class="kpi-value" style="font-size:20px;color:var(--gold)">${f.avgPlace > 0 ? Number(f.avgPlace).toFixed(2) : '-'}</div></div>
@@ -955,7 +1113,7 @@
       </div>
 
       <div class="cheese-box" style="margin-bottom:14px">
-        <div class="cheese-box-label">최근 10게임 등수 흐름</div>
+        <div class="cheese-box-label">19시즌 랭크 최근 10게임 등수 흐름</div>
         <div class="recent-strip" style="gap:6px;flex-wrap:wrap;margin-top:6px">
           ${recent.length ? recent.map((p) => `<span class="recent-dot pos-${p}" style="width:32px;height:32px;font-size:13px">${p}위</span>`).join('') : '<span style="color:var(--text-muted)">최근 전적 없음</span>'}
         </div>
@@ -964,14 +1122,18 @@
       <div class="friend-detail-duo" style="margin-bottom:14px">
         <div class="cheese-box">
           <div class="cheese-box-label">모스트 조합 & 선호 아이템</div>
-          <div style="margin-bottom:10px"><span class="tag tag-gold">${esc(f.favoriteComp || '미등록')}</span></div>
+          <div style="margin-bottom:10px"><span class="tag tag-gold">${esc(mostCompLabel || '미등록')}</span></div>
           <div class="friend-circle-row">${prefItemsHtml}</div>
         </div>
         <div class="cheese-box">
-          <div class="cheese-box-label">마지막 조합</div>
-          <div class="friend-circle-row">${lastUnitsHtml}</div>
+          <div class="friend-last-head">
+            <div class="cheese-box-label" style="margin:0">마지막 조합</div>
+            ${lastSynergiesHtml}
+          </div>
+          ${lastUnitsHtml}
         </div>
       </div>
+      `}
 
       ${f.memo ? `<div class="cheese-box" style="margin-bottom:14px"><div class="cheese-box-label">한줄 메모</div><div>${esc(f.memo)}</div></div>` : ''}
 
@@ -1201,7 +1363,7 @@
       iconItem: '보석 건틀릿',
       title: '보건 1 · 조이 비치팝·비전 마법사 빌드업 (5렙)',
       levelNote: '4~6렙 연승 · 3 비치 팝(악기) + 2 비전 마법사 + 2 전쟁기계',
-      transitions: ['로크 오로라', '유미 아리', '6전쟁 유미', '재즈 케일'],
+      transitions: ['알리스타 오로라', '유미 아리', '6전쟁 유미', '재즈 케일'],
       tip: '• 4렙: 타릭·레넥톤·조이로 3 비치 팝 악기를 켜고 애니/직스로 2 비전 마법사 완성.\n• 5렙: 타릭·애니 2전쟁기계 + 악기 인접 배치로 조이가 마나를 빠르게 채워 스킬 난사!\n• 6렙에 룰루/신드라를 추가해 AP 연승을 굴린 뒤 8~9렙 오로라·아리·유미로 토스.',
       units: [
         { name: '타릭', row: 0, col: 2, stars: 2, items: ['가고일 돌갑옷', '이온 충격기'] },
@@ -1219,7 +1381,7 @@
       iconItem: '보석 건틀릿',
       title: '보건 2 · 럭스 신동·경호대 빌드업 (5렙)',
       levelNote: '4~6렙 연승 · 2 신동 + 2 경호대 + 3 K/DA★ (6렙 3 Ionic)',
-      transitions: ['말자하', '로크 오로라', '유미 아리', '바드 리롤'],
+      transitions: ['말자하', '알리스타 오로라', '유미 아리', '바드 리롤'],
       tip: '• 4렙: 릴리아·케넨 2경호대 앞라인 + 니코·럭스 2신동 마나 재생 스타트.\n• 5렙: 애니를 추가해 앞라인과 AP 화력을 보강하고 럭스에게 보건·블루/쇼진 장착.\n• 6렙에 엘리스(또는 유나라)를 넣으면 3 Ionic Spark까지 켜져 3스테이지 최강 안정감!',
       units: [
         { name: '릴리아', row: 0, col: 2, stars: 2 },
@@ -1265,12 +1427,14 @@
     },
   ];
 
+  const BRUISER_EMBLEM_SVG = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/><path d="M5 21l-2-2"/></svg>`;
+
   const META_ITEM_FILTERS = [
-    { id: 'ALL', label: '전체 덱', sub: '19개 전체', iconItem: null },
-    { id: 'guinsoo', label: '구인수', sub: '공속 캐리', iconItem: '구인수의 격노검', matchItems: ['구인수의 격노검'] },
-    { id: 'ie', label: '인피', sub: 'AD 폭딜', iconItem: '무한의 대검', matchItems: ['무한의 대검'] },
-    { id: 'jg', label: '보건', sub: 'AP 캐리', iconItem: '보석 건틀릿', matchItems: ['보석 건틀릿'] },
-    { id: 'bruiser', label: '브루저', sub: '피바·근접', iconItem: '피바라기', matchItems: ['피바라기', '스테락의 도전', '거인의 결의', '밤의 끝자락', '정의의 손길'] },
+    { id: 'ALL', label: '전체 덱', sub: null, iconItem: null, buildupPrefix: '' },
+    { id: 'guinsoo', label: '구인수', sub: '공속 캐리', iconItem: '구인수의 격노검', matchItems: ['구인수의 격노검'], buildupPrefix: 'guinsoo' },
+    { id: 'ie', label: '인피', sub: 'AD 폭딜', iconItem: '무한의 대검', matchItems: ['무한의 대검'], buildupPrefix: 'ie' },
+    { id: 'jg', label: '보건', sub: 'AP 캐리', iconItem: '보석 건틀릿', matchItems: ['보석 건틀릿'], buildupPrefix: 'jg' },
+    { id: 'bruiser', label: '브루저', sub: '근접 딜러', iconItem: null, customIcon: 'bruiser', matchItems: ['피바라기', '스테락의 도전', '거인의 결의', '밤의 끝자락', '정의의 손길'], buildupPrefix: 'bruiser' },
   ];
 
   function compMatchesItemFilter(comp, filterId) {
@@ -1285,166 +1449,550 @@
     return def.matchItems.some((target) => allItems.has(target));
   }
 
-  function renderWinStreakBuildups() {
-    const cur = WIN_STREAK_BUILDUPS.find((b) => b.id === state.activeBuildupId) || WIN_STREAK_BUILDUPS[0];
-    const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
-    const INFO = window.TFT_SET19_INFO || {};
-    const PICS = window.TFT_PORTRAITS || {};
-    const TRAIT_ICONS = window.TFT_TRAIT_ICONS || {};
+  function getBuildups() {
+    if (!state.buildups) {
+      const saved = DEV && DEV.getOverrides && Array.isArray(DEV.getOverrides().buildups) && DEV.getOverrides().buildups.length
+        ? DEV.getOverrides().buildups
+        : null;
+      const src = saved || WIN_STREAK_BUILDUPS;
+      state.buildups = src.map((b) => ({
+        ...b,
+        transitions: (b.transitions || []).map((t) => (t === '로크 오로라' ? '알리스타 오로라' : t)),
+        units: (b.units || []).map((u) => ({ ...u, items: [...(u.items || [])] })),
+        specialHexes: Array.isArray(b.specialHexes) ? b.specialHexes.map((s) => ({ ...s })) : undefined,
+      }));
+    }
+    return state.buildups;
+  }
 
-    const placed = cur.units.map((u) => ({
-      ...u,
-      cost: COSTS[u.name] || 1,
-      items: u.items || [],
-    }));
-    const boardTraits = NORM.calcBoardTraits(placed);
-    const seraForm = placed.some((u) => u.name === '세라핀') && NORM.getSeraphineForm ? NORM.getSeraphineForm(placed) : null;
-    const specialHexes = NORM.computeSpecialHexes ? NORM.computeSpecialHexes(placed, cur, true) : [];
-    const totalComps = NORM.calcTotalComponents(placed.filter((u) => u.items.length));
+  function persistBuildupsForDev() {
+    if (!DEV) return;
+    DEV.setSectionData('buildups', getBuildups());
+  }
 
-    const rowsHtml = [0, 1, 2, 3].map((r) => {
-      const cells = [0, 1, 2, 3, 4, 5, 6].map((c) => {
-        const u = placed.find((x) => x.row === r && x.col === c);
-        if (!u) {
-          const sp = specialHexes.find((x) => x.row === r && x.col === c);
-          if (sp) {
-            const spImg = sp.type === 'beach_inst' ? (TRAIT_ICONS['비치 팝'] || '') : 'img/rock-idol.png';
-            const spBadge = sp.type === 'beach_inst' ? '악기' : '락 시너지';
-            const spCls = sp.type === 'rock_idol' ? 'hex-portrait' : 'hex-special-icon';
-            return `
-              <div class="hex-slot special special-${esc(sp.type)}" title="${esc(sp.tip || sp.label)}">
-                <div class="hex-special-tag">${spBadge}</div>
-                <div class="hex-shape">
-                  <div class="hex-shape-inner">
-                    ${spImg ? `<img class="${spCls}" src="${esc(spImg)}" alt="${esc(sp.label)}" loading="lazy" />` : ''}
-                    <div class="hex-champ-name">${esc(sp.label)}</div>
-                  </div>
-                </div>
-              </div>
-            `;
-          }
-          return '<div class="hex-slot"><div class="hex-shape"><div class="hex-shape-inner"></div></div></div>';
-        }
-        const isSera = u.name === '세라핀' && seraForm;
-        const imgUrl = isSera ? (seraForm.img || PICS[u.name] || '') : (PICS[u.name] || '');
-        const fallbackAttr = isSera && seraForm.fallback ? ` onerror="this.onerror=null;this.src='${esc(seraForm.fallback)}'"` : '';
-        const isLocked = Boolean(INFO[u.name]?.unlock);
-        const stars = '★'.repeat(u.stars || 2);
-        const itemsHtml = (u.items || []).slice(0, 3).map((itName) => {
-          const itObj = NORM.itemObj(itName);
-          return itObj?.icon ? `<img class="hex-item-img" src="${esc(itObj.icon)}" alt="${esc(itName)}" title="${esc(itName)}" />` : '';
-        }).join('');
-        return `
-          <div class="hex-slot occupied cost-${u.cost}" data-champ="${esc(u.name)}" ${isSera ? `data-seraphine-stage="${esc(seraForm.key)}"` : ''} tabindex="0">
-            <div class="hex-stars star-${u.stars || 2}">${stars}</div>
-            ${isLocked ? '<div class="hex-lock" title="해금 기물">🔒</div>' : ''}
-            <div class="hex-shape">
-              <div class="hex-shape-inner">
-                ${imgUrl ? `<img class="hex-portrait" src="${esc(imgUrl)}" alt="${esc(u.name)}" loading="lazy"${fallbackAttr} />` : ''}
-                <div class="hex-champ-name">${esc(u.name.replace(/\s*\(.*?\)/g, ''))}</div>
-              </div>
-            </div>
-            ${itemsHtml ? `<div class="hex-items">${itemsHtml}</div>` : ''}
-          </div>
-        `;
-      }).join('');
-      return `<div class="hex-row ${r % 2 === 1 ? 'offset' : ''}">${cells}</div>`;
-    }).join('');
+  function getBuildupsForFilter(filterId) {
+    const all = getBuildups();
+    const def = META_ITEM_FILTERS.find((x) => x.id === filterId);
+    if (!def || !def.buildupPrefix) return all;
+    return all.filter((b) => b.id.startsWith(def.buildupPrefix));
+  }
 
+  /* 공용 개발자 비주얼 기물·아이템 통합 피커 HTML & 마운트 (검색 시 기물·아이템 동시 표시) */
+  function buildDevVisualPickerHtml(hasUnit, pickerId = 'devVisualPicker') {
     return `
-      <div class="buildup-panel-card">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
-          <div style="display:flex;align-items:center;gap:10px">
-            ${NORM.itemObj(cur.iconItem)?.icon ? `<img src="${esc(NORM.itemObj(cur.iconItem).icon)}" alt="${esc(cur.iconItem)}" style="width:36px;height:36px;border-radius:8px;border:1.5px solid rgba(240,192,90,0.65)" />` : ''}
-            <div>
-              <h2 style="margin:0;font-size:18px;font-weight:800">${esc(cur.title)}</h2>
-              <div style="font-size:12.5px;color:var(--cyan);font-weight:600">${esc(cur.levelNote)}</div>
+      <div id="${pickerId}" class="dev-unit-editor">
+        <div class="dev-picker-summary">
+          <div class="dev-picker-left">
+            <div data-role="preview" style="display:flex;align-items:center;gap:8px"></div>
+            <div class="chip-row" data-role="stars">
+              ${[1, 2, 3].map((st) => `<button class="chip" data-dev-star="${st}" type="button">${'★'.repeat(st)}</button>`).join('')}
             </div>
+            <div class="dev-slot-items" data-role="slots" title="클릭하면 해당 슬롯의 아이템을 뺍니다"></div>
           </div>
-          <div class="chip-row">
-            ${(cur.transitions || []).map((tr) => `<span class="tag tag-gold">→ ${esc(tr)}</span>`).join('')}
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            ${hasUnit ? `<button class="btn btn-sm btn-danger" type="button" data-role="remove">기물 제거</button>` : ''}
+            <button class="btn btn-sm btn-primary" type="button" data-role="apply">적용 저장</button>
+            <button class="btn btn-sm" type="button" data-role="close">닫기</button>
           </div>
         </div>
 
-        <div class="comp-builder-layout">
-          <aside class="synergy-col" aria-label="활성 시너지">
-            ${boardTraits.map((t) => {
-              const tierCls = t.tierStyle || (t.active ? 'bronze' : 'inactive');
-              const bpHtml = !t.active
-                ? `<span>${t.count}/${t.breakpoints[0]}</span>`
-                : t.breakpoints.map((bp, idx) => {
-                    const hit = t.count >= bp && (idx === t.breakpoints.length - 1 || t.count < t.breakpoints[idx + 1]);
-                    return `${idx > 0 ? '<span>▸</span>' : ''}<span class="${hit ? 'bp-on' : ''}">${bp}</span>`;
-                  }).join('');
+        <div class="dev-picker-controls">
+          <div class="chip-row">
+            <button class="chip active" data-picker-tab="champ" type="button">챔피언 선택</button>
+            <button class="chip" data-picker-tab="item" type="button">아이템 선택 (최대 3개)</button>
+          </div>
+          <div class="chip-row" data-role="subfilters"></div>
+          <input class="input" data-role="search" type="search" placeholder="기물·아이템 통합 검색! (탭 전환 없이 바로 검색)" style="min-width:250px;max-width:300px;padding:6px 10px;font-size:12px" />
+        </div>
+
+        <div class="dev-visual-grid" data-role="grid"></div>
+      </div>
+    `;
+  }
+
+  function mountDevVisualPicker({ containerId = 'devVisualPicker', sel, placed, onSave, onRemove, onClose }) {
+    const root = document.getElementById(containerId);
+    if (!root || !sel) return;
+    const PICS = window.TFT_PORTRAITS || {};
+    const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
+    const initUnit = placed.find((x) => x.row === sel.row && x.col === sel.col);
+    const allChamps = Object.keys(COSTS).sort((a, b) => (COSTS[a] - COSTS[b]) || a.localeCompare(b, 'ko'));
+    const equipItems = state.items
+      .filter((it) => it.category !== 'component')
+      .sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+
+    const draft = {
+      champName: initUnit ? initUnit.name : '',
+      stars: initUnit ? (initUnit.stars || 2) : 2,
+      items: initUnit ? [...(initUnit.items || [])].slice(0, 3) : [],
+      tab: initUnit ? 'item' : 'champ',
+      costFilter: 0,
+      itemCat: 'normal',
+      search: '',
+    };
+
+    const qRole = (r) => root.querySelector(`[data-role="${r}"]`);
+
+    const renderSummary = () => {
+      const prevEl = qRole('preview');
+      if (prevEl) {
+        if (draft.champName) {
+          const cost = COSTS[draft.champName] || 3;
+          const img = PICS[draft.champName] || '';
+          prevEl.innerHTML = `
+            <div class="dev-pick-thumb cost-${cost}" style="width:42px;height:42px">
+              ${img ? `<img src="${esc(img)}" alt="${esc(draft.champName)}" />` : `<span>${esc(draft.champName.slice(0, 2))}</span>`}
+            </div>
+            <div>
+              <div style="font-size:13px;font-weight:800;color:#6ee7b7">${esc(draft.champName)}</div>
+              <div style="font-size:11px;color:var(--text-muted)">${sel.row + 1}열 ${sel.col + 1}번 칸 · ${cost}코스트</div>
+            </div>
+          `;
+        } else {
+          prevEl.innerHTML = `<strong style="font-size:13px;color:#6ee7b7">➕ ${sel.row + 1}열 ${sel.col + 1}번 칸 · 아래에서 챔피언을 클릭하세요</strong>`;
+        }
+      }
+      root.querySelectorAll('[data-dev-star]').forEach((b) => {
+        b.classList.toggle('active', Number(b.dataset.devStar) === draft.stars);
+      });
+      const slotsEl = qRole('slots');
+      if (slotsEl) {
+        slotsEl.innerHTML = [0, 1, 2].map((idx) => {
+          const itName = draft.items[idx] || '';
+          const obj = itName ? NORM.itemObj(itName) : null;
+          return `
+            <button class="dev-slot-item-btn ${itName ? 'filled' : ''}" data-rm-slot="${idx}" type="button" title="${itName ? esc(itName) + ' (클릭해서 제거)' : '빈 아이템 슬롯'}">
+              ${obj?.icon ? `<img src="${esc(obj.icon)}" alt="${esc(itName)}" />` : `<span>+${idx + 1}</span>`}
+            </button>
+          `;
+        }).join('');
+        slotsEl.querySelectorAll('[data-rm-slot]').forEach((b) => {
+          b.onclick = () => {
+            const i = Number(b.dataset.rmSlot);
+            if (draft.items[i]) {
+              draft.items.splice(i, 1);
+              renderSummary();
+              renderGridOnly();
+            } else {
+              draft.tab = 'item';
+              renderControlsAndGrid();
+            }
+          };
+        });
+      }
+    };
+
+    const renderChampTiles = (list) => list.map((cn) => {
+      const cost = COSTS[cn] || 3;
+      const img = PICS[cn] || '';
+      return `
+        <button class="dev-pick-tile ${draft.champName === cn ? 'selected' : ''}" data-pick-champ="${esc(cn)}" type="button" title="${esc(cn)} (${cost}코)">
+          <div class="dev-pick-thumb cost-${cost}">
+            ${img ? `<img src="${esc(img)}" alt="${esc(cn)}" loading="lazy" />` : `<span>${esc(cn.slice(0, 2))}</span>`}
+          </div>
+          <span class="dev-pick-label">${esc(cn.replace(/\s*\(.*?\)/g, ''))}</span>
+        </button>
+      `;
+    }).join('');
+
+    const renderItemTiles = (list) => list.map((it) => `
+      <button class="dev-pick-tile ${draft.items.includes(it.name) ? 'selected' : ''}" data-pick-item="${esc(it.name)}" type="button" title="${esc(it.name)}">
+        <div class="dev-pick-thumb item-thumb">
+          ${it.icon ? `<img src="${esc(it.icon)}" alt="${esc(it.name)}" loading="lazy" />` : `<span>${esc(it.name.slice(0, 2))}</span>`}
+        </div>
+        <span class="dev-pick-label">${esc(it.name)}</span>
+      </button>
+    `).join('');
+
+    const renderGridOnly = () => {
+      const grid = qRole('grid');
+      if (!grid) return;
+      const q = draft.search.trim();
+      if (q) {
+        /* 통합 검색 모드: 탭 전환 없이 챔피언 + 아이템 동시 표시 */
+        const matchedChamps = allChamps.filter((cn) => {
+          const traitsOf = (window.TFT_SET19.traits || []).filter((t) => t.champions.includes(cn)).map((t) => t.name);
+          return NORM.matchesQuery([cn, ...traitsOf], q);
+        });
+        const matchedItems = equipItems.filter((it) =>
+          NORM.matchesQuery([it.name, it.effect, it.role, ...(it.recipe || [])], q)
+        );
+        if (!matchedChamps.length && !matchedItems.length) {
+          grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:12px;color:var(--text-muted)">일치하는 챔피언이나 아이템이 없어요.</div>';
+          return;
+        }
+        let html = '';
+        if (matchedChamps.length) {
+          html += `<div style="grid-column:1/-1;font-size:11px;font-weight:800;color:var(--cyan);padding:2px 2px 0">챔피언 (${matchedChamps.length})</div>`;
+          html += renderChampTiles(matchedChamps);
+        }
+        if (matchedItems.length) {
+          html += `<div style="grid-column:1/-1;font-size:11px;font-weight:800;color:var(--gold);padding:4px 2px 0">아이템 (${matchedItems.length})</div>`;
+          html += renderItemTiles(matchedItems);
+        }
+        grid.innerHTML = html;
+      } else if (draft.tab === 'champ') {
+        const list = allChamps.filter((cn) => !draft.costFilter || COSTS[cn] === draft.costFilter);
+        grid.innerHTML = list.length ? renderChampTiles(list) : '<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:12px;color:var(--text-muted)">일치하는 챔피언이 없어요.</div>';
+      } else {
+        const list = equipItems.filter((it) => draft.itemCat === 'all' || it.category === draft.itemCat);
+        grid.innerHTML = list.length ? renderItemTiles(list) : '<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:12px;color:var(--text-muted)">일치하는 아이템이 없어요.</div>';
+      }
+
+      grid.querySelectorAll('[data-pick-champ]').forEach((b) => {
+        b.onclick = () => {
+          draft.champName = b.dataset.pickChamp;
+          renderSummary();
+          renderGridOnly();
+        };
+      });
+      grid.querySelectorAll('[data-pick-item]').forEach((b) => {
+        b.onclick = () => {
+          const itName = b.dataset.pickItem;
+          if (draft.items.length >= 3) {
+            toast('아이템은 최대 3개까지 장착할 수 있어요. 위 슬롯을 클릭해 먼저 빼주세요.');
+            return;
+          }
+          draft.items.push(itName);
+          renderSummary();
+          renderGridOnly();
+        };
+      });
+    };
+
+    const renderControlsAndGrid = () => {
+      root.querySelectorAll('[data-picker-tab]').forEach((b) => {
+        b.classList.toggle('active', b.dataset.pickerTab === draft.tab);
+      });
+      const subEl = qRole('subfilters');
+      if (subEl) {
+        if (draft.tab === 'champ') {
+          subEl.innerHTML = [0, 1, 2, 3, 4, 5, 7].map((c) => `
+            <button class="chip ${draft.costFilter === c ? 'active' : ''}" data-pick-cost="${c}" type="button" style="padding:4px 8px;font-size:11px">${c === 0 ? '전체' : c + '코'}</button>
+          `).join('');
+          subEl.querySelectorAll('[data-pick-cost]').forEach((b) => {
+            b.onclick = () => { draft.costFilter = Number(b.dataset.pickCost); renderControlsAndGrid(); };
+          });
+        } else {
+          const cats = [['normal', '완성'], ['radiant', '찬란'], ['artifact', '유물'], ['emblem', '상징'], ['all', '전체']];
+          subEl.innerHTML = cats.map(([k, lbl]) => `
+            <button class="chip ${draft.itemCat === k ? 'active' : ''}" data-pick-icat="${k}" type="button" style="padding:4px 8px;font-size:11px">${lbl}</button>
+          `).join('');
+          subEl.querySelectorAll('[data-pick-icat]').forEach((b) => {
+            b.onclick = () => { draft.itemCat = b.dataset.pickIcat; renderControlsAndGrid(); };
+          });
+        }
+      }
+      renderGridOnly();
+    };
+
+    root.querySelectorAll('[data-dev-star]').forEach((b) => {
+      b.onclick = () => { draft.stars = Number(b.dataset.devStar); renderSummary(); };
+    });
+    root.querySelectorAll('[data-picker-tab]').forEach((b) => {
+      b.onclick = () => { draft.tab = b.dataset.pickerTab; renderControlsAndGrid(); };
+    });
+    const pSearch = qRole('search');
+    if (pSearch) {
+      pSearch.addEventListener('input', () => { draft.search = pSearch.value; renderGridOnly(); });
+      pSearch.addEventListener('compositionend', () => { draft.search = pSearch.value; renderGridOnly(); });
+    }
+    const closeBtn = qRole('close');
+    if (closeBtn && onClose) closeBtn.onclick = onClose;
+    const remBtn = qRole('remove');
+    if (remBtn && onRemove) remBtn.onclick = onRemove;
+    const applyBtn = qRole('apply');
+    if (applyBtn) {
+      applyBtn.onclick = () => {
+        if (!draft.champName) {
+          toast('먼저 챔피언을 선택해 주세요.');
+          return;
+        }
+        onSave({
+          name: draft.champName,
+          cost: COSTS[draft.champName] || 3,
+          row: sel.row,
+          col: sel.col,
+          stars: draft.stars,
+          items: [...draft.items],
+          isCarry: draft.items.length > 0 || draft.stars >= 3,
+        });
+      };
+    }
+
+    renderSummary();
+    renderControlsAndGrid();
+  }
+
+  function openBuildupInfoForm(buildup) {
+    if (!isDev() || !buildup) return;
+    openModal(
+      `✎ 연승 빌드업 정보 수정 · ${buildup.tabLabel}`,
+      `
+        <form id="buildupInfoForm" style="display:flex;flex-direction:column;gap:12px">
+          <div class="dev-unit-grid">
+            <div class="field">
+              <label>탭 이름</label>
+              <input class="input" name="tabLabel" value="${esc(buildup.tabLabel || '')}" required />
+            </div>
+            <div class="field">
+              <label>대표 기물명 (서브 라벨)</label>
+              <input class="input" name="subLabel" value="${esc(buildup.subLabel || '')}" required />
+            </div>
+          </div>
+          <div class="field">
+            <label>빌드업 제목</label>
+            <input class="input" name="title" value="${esc(buildup.title || '')}" required />
+          </div>
+          <div class="field">
+            <label>시너지 요약 (서브 설명)</label>
+            <input class="input" name="levelNote" value="${esc(buildup.levelNote || '')}" />
+          </div>
+          <div class="field">
+            <label>후반 전환 추천 덱 (쉼표로 구분 · 메타 덱 이름과 같으면 자동 연결)</label>
+            <input class="input" name="transitions" value="${esc((buildup.transitions || []).join(', '))}" />
+          </div>
+          <div class="field">
+            <label>4~6레벨 연승 빌드업 포인트</label>
+            <textarea class="textarea" name="tip" rows="5">${esc(buildup.tip || '')}</textarea>
+          </div>
+          <div class="form-actions">
+            <button class="btn" type="button" id="cancelBuildupInfoBtn">취소</button>
+            <button class="btn btn-primary" type="submit">수정 저장</button>
+          </div>
+        </form>
+      `
+    );
+    document.getElementById('cancelBuildupInfoBtn').onclick = closeModal;
+    document.getElementById('buildupInfoForm').onsubmit = (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      buildup.tabLabel = String(fd.get('tabLabel') || '').trim() || buildup.tabLabel;
+      buildup.subLabel = String(fd.get('subLabel') || '').trim() || buildup.subLabel;
+      buildup.title = String(fd.get('title') || '').trim() || buildup.title;
+      buildup.levelNote = String(fd.get('levelNote') || '').trim();
+      buildup.transitions = String(fd.get('transitions') || '').split(',').map((s) => s.trim()).filter(Boolean);
+      buildup.tip = String(fd.get('tip') || '').trim();
+      persistBuildupsForDev();
+      closeModal();
+      render();
+      toast('연승 빌드업 정보를 수정했습니다.');
+    };
+  }
+
+  function renderInlineBuildupSection() {
+    const visibleList = getBuildupsForFilter(state.metaItemFilter);
+    const cur = visibleList.find((b) => b.id === state.activeBuildupId) || visibleList[0];
+    const isOpen = Boolean(state.buildupExpanded && cur);
+    const devOn = isDev();
+    const devSel = devOn ? state.buildupDevSel : null;
+
+    let expandedHtml = '';
+    if (isOpen) {
+      const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
+      const INFO = window.TFT_SET19_INFO || {};
+      const PICS = window.TFT_PORTRAITS || {};
+      const TRAIT_ICONS = window.TFT_TRAIT_ICONS || {};
+
+      const placed = cur.units.map((u) => ({
+        ...u,
+        cost: COSTS[u.name] || 1,
+        items: u.items || [],
+      }));
+      const boardTraits = NORM.calcBoardTraits(placed);
+      const seraForm = placed.some((u) => u.name === '세라핀') && NORM.getSeraphineForm ? NORM.getSeraphineForm(placed) : null;
+      const sonaForm = placed.some((u) => u.name === '소나') && NORM.getSonaBandForm ? NORM.getSonaBandForm(placed) : null;
+      const specialHexes = NORM.computeSpecialHexes ? NORM.computeSpecialHexes(placed, cur, true) : [];
+      const totalComps = NORM.calcTotalComponents(placed.filter((u) => u.items.length));
+
+      const rowsHtml = [0, 1, 2, 3].map((r) => {
+        const cells = [0, 1, 2, 3, 4, 5, 6].map((c) => {
+          const u = placed.find((x) => x.row === r && x.col === c);
+          const isSelected = devOn && devSel && devSel.row === r && devSel.col === c;
+          if (!u) {
+            const sp = specialHexes.find((x) => x.row === r && x.col === c);
+            if (sp) {
+              const spImg = sp.type === 'rakan_clone'
+                ? (PICS['라칸'] || '')
+                : sp.type === 'beach_inst'
+                  ? (TRAIT_ICONS['비치 팝'] || '')
+                  : 'img/rock-idol.png';
+              const spBadge = sp.type === 'rakan_clone' ? '분신' : sp.type === 'beach_inst' ? '악기' : '락 시너지';
+              const spCls = sp.type === 'rock_idol' || sp.type === 'rakan_clone' ? 'hex-portrait' : 'hex-special-icon';
               return `
-                <div class="synergy-pill ${t.active ? 'active' : 'inactive'} tier-${esc(tierCls)}" data-synergy-tip="${esc(t.name)}">
-                  <div class="synergy-hex-wrap">
-                    <div class="synergy-hex-inner">
-                      ${t.icon ? `<img class="synergy-hex-icon" src="${esc(t.icon)}" alt="${esc(t.name)}" loading="lazy" />` : `<span style="font-size:11px;font-weight:800">${t.count}</span>`}
+                <div class="hex-slot special special-${esc(sp.type)} ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" ${devOn ? 'draggable="true"' : ''} data-bhex-r="${r}" data-bhex-c="${c}" title="${esc(sp.tip || sp.label)}">
+                  <div class="hex-special-tag">${spBadge}</div>
+                  <div class="hex-shape">
+                    <div class="hex-shape-inner">
+                      ${spImg ? `<img class="${spCls}" src="${esc(spImg)}" alt="${esc(sp.label)}" loading="lazy" />` : ''}
+                      <div class="hex-champ-name">${esc(sp.label)}</div>
                     </div>
-                  </div>
-                  ${t.active ? `<div class="synergy-count-box">${t.count}</div>` : ''}
-                  <div class="synergy-info">
-                    <div class="synergy-name">${esc(t.name)}</div>
-                    <div class="synergy-bps">${bpHtml}</div>
                   </div>
                 </div>
               `;
-            }).join('')}
-          </aside>
+            }
+            return `<div class="hex-slot ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" data-bhex-r="${r}" data-bhex-c="${c}"><div class="hex-shape"><div class="hex-shape-inner">${devOn ? '<span style="font-size:15px;color:rgba(148,163,184,0.28)">+</span>' : ''}</div></div></div>`;
+          }
+          const isSera = u.name === '세라핀' && seraForm;
+          const isSona = u.name === '소나' && sonaForm;
+          const imgUrl = isSera ? (seraForm.img || PICS[u.name] || '') : isSona ? (sonaForm.img || PICS[u.name] || '') : (PICS[u.name] || '');
+          const fallbackSrc = isSera ? (seraForm.fallback || '') : (isSona ? (PICS['소나'] || '') : '');
+          const fallbackAttr = fallbackSrc ? ` onerror="this.onerror=null;this.src='${esc(fallbackSrc)}'"` : '';
+          const isLocked = Boolean(INFO[u.name]?.unlock);
+          const stars = '★'.repeat(u.stars || 2);
+          const itemsHtml = (u.items || []).slice(0, 3).map((itName) => {
+            const itObj = NORM.itemObj(itName);
+            return itObj?.icon ? `<img class="hex-item-img" src="${esc(itObj.icon)}" alt="${esc(itName)}" data-item-tip="${esc(itName)}" />` : '';
+          }).join('');
+          return `
+            <div class="hex-slot occupied cost-${u.cost} ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" ${devOn ? 'draggable="true"' : ''} data-bhex-r="${r}" data-bhex-c="${c}" data-champ="${esc(u.name)}" ${isSera ? `data-seraphine-stage="${esc(seraForm.key)}"` : ''} ${isSona && sonaForm.band ? `data-sona-band="${esc(sonaForm.band)}"` : ''} tabindex="0">
+              <div class="hex-stars star-${u.stars || 2}">${stars}</div>
+              ${isLocked ? '<div class="hex-lock" title="해금 기물">🔒</div>' : ''}
+              <div class="hex-shape">
+                <div class="hex-shape-inner">
+                  ${imgUrl ? `<img class="hex-portrait" src="${esc(imgUrl)}" alt="${esc(u.name)}" loading="lazy"${fallbackAttr} />` : ''}
+                  <div class="hex-champ-name">${esc(u.name.replace(/\s*\(.*?\)/g, ''))}</div>
+                </div>
+              </div>
+              ${itemsHtml ? `<div class="hex-items">${itemsHtml}</div>` : ''}
+            </div>
+          `;
+        }).join('');
+        return `<div class="hex-row ${r % 2 === 1 ? 'offset' : ''}">${cells}</div>`;
+      }).join('');
 
-          <section class="hex-center-col">
-            <div class="hex-board-stage">${rowsHtml}</div>
-            <!-- 레벨 칸 대신 구인수/인피/보건/브루저 각 2종 선택 바 -->
-            <div class="buildup-tabs-bar" role="tablist" aria-label="4~6렙 연승 빌드업 선택">
-              ${WIN_STREAK_BUILDUPS.map((b) => {
-                const ic = NORM.itemObj(b.iconItem)?.icon || '';
+      let buildupDevEditorHtml = '';
+      if (devOn && devSel) {
+        const selUnit = placed.find((x) => x.row === devSel.row && x.col === devSel.col);
+        const selSp = !selUnit ? specialHexes.find((x) => x.row === devSel.row && x.col === devSel.col) : null;
+        if (selSp) {
+          buildupDevEditorHtml = `
+            <div class="dev-unit-editor" style="flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap">
+              <strong style="font-size:13px;color:#fdba74">🛠 ${esc(selSp.label)} 선택됨 — 이동할 다른 칸을 클릭하거나 드래그하세요!</strong>
+              <button class="btn btn-sm" type="button" id="closeBuildupDevEditor">선택 해제</button>
+            </div>
+          `;
+        } else {
+          buildupDevEditorHtml = buildDevVisualPickerHtml(Boolean(selUnit), 'buildupVisualPicker');
+        }
+      }
+
+      expandedHtml = `
+        <div class="inline-buildup-body">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+            <div style="display:flex;align-items:center;gap:10px">
+              ${cur.id.startsWith('bruiser')
+                ? `<span class="archetype-bruiser-icon" style="width:34px;height:34px">${BRUISER_EMBLEM_SVG}</span>`
+                : (NORM.itemObj(cur.iconItem)?.icon ? `<img src="${esc(NORM.itemObj(cur.iconItem).icon)}" alt="${esc(cur.iconItem)}" data-item-tip="${esc(cur.iconItem)}" style="width:34px;height:34px;border-radius:8px;border:1.5px solid rgba(240,192,90,0.65);cursor:help" />` : '')}
+              <div>
+                <h3 style="margin:0;font-size:16px;font-weight:800">${esc(cur.title)}</h3>
+                <div style="font-size:12px;color:var(--cyan);font-weight:600">${esc(cur.levelNote)}</div>
+              </div>
+            </div>
+            <div class="chip-row">
+              ${devOn ? `<button class="btn btn-sm btn-cyan" id="devEditBuildupInfoBtn" type="button">✎ 빌드업 정보·팁 수정</button>` : ''}
+              ${(cur.transitions || []).map((tr) => `<span class="tag tag-gold">→ ${esc(tr)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="comp-builder-layout">
+            <aside class="synergy-col" aria-label="활성 시너지">
+              ${boardTraits.map((t) => {
+                const tierCls = t.tierStyle || (t.active ? 'bronze' : 'inactive');
+                const bpHtml = !t.active
+                  ? `<span>${t.count}/${t.breakpoints[0]}</span>`
+                  : t.breakpoints.map((bp, idx) => {
+                      const hit = t.count >= bp && (idx === t.breakpoints.length - 1 || t.count < t.breakpoints[idx + 1]);
+                      return `${idx > 0 ? '<span>▸</span>' : ''}<span class="${hit ? 'bp-on' : ''}">${bp}</span>`;
+                    }).join('');
                 return `
-                  <button class="buildup-tab-btn ${cur.id === b.id ? 'active' : ''}" data-buildup-id="${esc(b.id)}" type="button">
-                    ${ic ? `<img src="${esc(ic)}" alt="${esc(b.iconItem)}" />` : ''}
-                    <div>
-                      <div class="buildup-tab-main">${esc(b.tabLabel)}</div>
-                      <div class="buildup-tab-sub">${esc(b.subLabel)}</div>
+                  <div class="synergy-pill ${t.active ? 'active' : 'inactive'} tier-${esc(tierCls)}" data-synergy-tip="${esc(t.name)}">
+                    <div class="synergy-hex-wrap">
+                      <div class="synergy-hex-inner">
+                        ${t.icon ? `<img class="synergy-hex-icon" src="${esc(t.icon)}" alt="${esc(t.name)}" loading="lazy" />` : `<span style="font-size:11px;font-weight:800">${t.count}</span>`}
+                      </div>
                     </div>
-                  </button>
+                    ${t.active ? `<div class="synergy-count-box">${t.count}</div>` : ''}
+                    <div class="synergy-info">
+                      <div class="synergy-name">${esc(t.name)}</div>
+                      <div class="synergy-bps">${bpHtml}</div>
+                    </div>
+                  </div>
                 `;
               }).join('')}
-            </div>
-            <div class="side-panel-box" style="width:100%">
-              <div class="side-panel-title"><span>4~6레벨 연승 빌드업 포인트</span></div>
-              <div style="font-size:12.5px;color:var(--text-sub);line-height:1.65;white-space:pre-line">${esc(cur.tip)}</div>
-            </div>
-          </section>
+            </aside>
 
-          <aside class="comp-side-col">
-            <div class="side-panel-box">
-              <div class="side-panel-title">
-                <span>초반 핵심 조합 재료</span>
-                <span style="color:var(--text-muted);font-weight:600">총 ${totalComps.reduce((s, x) => s + x.count, 0)}개</span>
+            <section class="hex-center-col">
+              ${devOn ? `<div class="dev-edit-bar"><span>🛠 <strong>빌드업 개발자 편집</strong>: 드래그로 이동·교체 / 칸 클릭 → 기물·아이템 편집</span></div>` : ''}
+              <div class="hex-board-stage">${rowsHtml}</div>
+              ${buildupDevEditorHtml}
+              <div class="side-panel-box" style="width:100%">
+                <div class="side-panel-title"><span>4~6레벨 연승 빌드업 포인트</span></div>
+                <div style="font-size:12.5px;color:var(--text-sub);line-height:1.65;white-space:pre-line">${esc(cur.tip)}</div>
               </div>
-              <div class="comp-count-grid">
-                ${totalComps.map((c) => `
-                  <div class="comp-count-chip" title="${esc(c.name)} ${c.count}개">
-                    ${c.icon ? `<img src="${esc(c.icon)}" alt="${esc(c.name)}" />` : `<span style="font-size:10px">${esc(c.name.slice(0, 2))}</span>`}
-                    <span class="comp-count-num">${c.count}</span>
-                  </div>
-                `).join('')}
+            </section>
+
+            <aside class="comp-side-col">
+              <div class="side-panel-box">
+                <div class="side-panel-title">
+                  <span>초반 핵심 조합 재료</span>
+                  <span style="color:var(--text-muted);font-weight:600">총 ${totalComps.reduce((s, x) => s + x.count, 0)}개</span>
+                </div>
+                <div class="comp-count-grid">
+                  ${totalComps.map((c) => `
+                    <div class="comp-count-chip" data-item-tip="${esc(c.name)}">
+                      ${c.icon ? `<img src="${esc(c.icon)}" alt="${esc(c.name)}" />` : `<span style="font-size:10px">${esc(c.name.slice(0, 2))}</span>`}
+                      <span class="comp-count-num">${c.count}</span>
+                    </div>
+                  `).join('')}
+                </div>
               </div>
-            </div>
-            <div class="side-panel-box">
-              <div class="side-panel-title"><span>후반 전환 추천 덱</span></div>
-              <div style="display:flex;flex-direction:column;gap:6px">
-                ${(cur.transitions || []).map((tName) => {
-                  const found = state.comps.find((c) => c.name === tName);
-                  return found
-                    ? `<button class="btn btn-sm" data-comp-id="${esc(found.id)}" type="button" style="justify-content:space-between"><span>${esc(tName)}</span><span class="tag tag-gold">${esc(found.tier)}</span></button>`
-                    : `<div class="tag" style="padding:6px 10px">${esc(tName)}</div>`;
-                }).join('')}
+              <div class="side-panel-box">
+                <div class="side-panel-title"><span>후반 전환 추천 덱</span></div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  ${(cur.transitions || []).map((tName) => {
+                    const found = state.comps.find((c) => c.name === tName);
+                    return found
+                      ? `<button class="btn btn-sm" data-comp-id="${esc(found.id)}" type="button" style="justify-content:space-between"><span>${esc(tName)}</span><span class="tag tag-gold">${esc(found.tier)}</span></button>`
+                      : `<div class="tag" style="padding:6px 10px">${esc(tName)}</div>`;
+                  }).join('')}
+                </div>
               </div>
-            </div>
-          </aside>
+            </aside>
+          </div>
         </div>
-      </div>
+      `;
+    }
+
+    return `
+      <section class="inline-buildup-wrap" aria-label="무난한 연승 빌드업 (4~6렙)">
+        <div class="inline-buildup-head">
+          <div class="inline-buildup-title">
+            <span>🔥 무난한 연승 빌드업 (4~6렙)</span>
+            <span style="font-size:11.5px;font-weight:600;color:var(--text-muted)">클릭해서 배치·시너지 확인</span>
+          </div>
+          ${isOpen ? `<button class="btn btn-sm" id="closeInlineBuildupBtn" type="button">접기 ▲</button>` : ''}
+        </div>
+        <div class="inline-buildup-pills">
+          ${visibleList.map((b) => {
+            const isBruiser = b.id.startsWith('bruiser');
+            const ic = !isBruiser ? (NORM.itemObj(b.iconItem)?.icon || '') : '';
+            const activeCls = isOpen && cur && cur.id === b.id ? 'active' : '';
+            return `
+              <button class="buildup-tab-btn ${activeCls}" data-buildup-id="${esc(b.id)}" type="button">
+                ${isBruiser
+                  ? `<span class="archetype-bruiser-icon" style="width:26px;height:26px;border-radius:6px">${BRUISER_EMBLEM_SVG}</span>`
+                  : (ic ? `<img src="${esc(ic)}" alt="${esc(b.iconItem)}" />` : '')}
+                <div>
+                  <div class="buildup-tab-main">${esc(b.tabLabel)}</div>
+                  <div class="buildup-tab-sub">${esc(b.subLabel)}</div>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+        ${expandedHtml}
+      </section>
     `;
   }
 
@@ -1523,29 +2071,31 @@
         <span style="font-size:12px;color:var(--text-muted)">갱신: ${esc(state.metaUpdatedAt)}</span>
       </div>
 
-      <!-- 메타 티어덱 / 무난한 연승 빌드업 전환 탭 -->
-      <div class="subtabs">
-        <button class="subtab-btn ${state.metaView !== 'buildups' ? 'active' : ''}" data-meta-view="comps" type="button">메타 티어덱 (${state.comps.length})</button>
-        <button class="subtab-btn ${state.metaView === 'buildups' ? 'active' : ''}" data-meta-view="buildups" type="button">🔥 무난한 연승 빌드업 (4~6렙)</button>
-      </div>
-
-      ${state.metaView === 'buildups' ? renderWinStreakBuildups() : `
-      <!-- 시작 아이템별 티어덱 빠른 필터 (구인수 · 인피 · 보건 · 브루저) -->
+      <!-- 시작 아이템별 티어덱 빠른 필터 (전체 · 구인수 · 인피 · 보건 · 브루저) -->
       <div class="item-archetype-bar" role="group" aria-label="핵심 아이템별 티어덱 필터">
         ${META_ITEM_FILTERS.map((f) => {
           const ic = f.iconItem ? (NORM.itemObj(f.iconItem)?.icon || '') : '';
           const cnt = state.comps.filter((c) => compMatchesItemFilter(c, f.id)).length;
+          const subText = f.sub || `${cnt}개 전체`;
+          const iconHtml = f.customIcon === 'bruiser'
+            ? `<span class="archetype-bruiser-icon">${BRUISER_EMBLEM_SVG}</span>`
+            : ic
+              ? `<img src="${esc(ic)}" alt="${esc(f.label)}" data-item-tip="${esc(f.iconItem)}" />`
+              : `<span class="archetype-all-icon">★</span>`;
           return `
             <button class="item-archetype-btn ${state.metaItemFilter === f.id ? 'active' : ''}" data-meta-item="${esc(f.id)}" type="button">
-              ${ic ? `<img src="${esc(ic)}" alt="${esc(f.label)}" />` : `<span class="archetype-all-icon">★</span>`}
+              ${iconHtml}
               <div class="archetype-text">
-                <strong>${esc(f.label)} <span class="archetype-cnt">${cnt}</span></strong>
-                <small>${esc(f.sub)}</small>
+                <strong><span>${esc(f.label)}</span><span class="archetype-cnt">${cnt}</span></strong>
+                <small>${esc(subText)}</small>
               </div>
             </button>
           `;
         }).join('')}
       </div>
+
+      <!-- 무난한 연승 빌드업 (4~6렙) · 모든 탭(전체·구인수·인피·보건·브루저) 통합 -->
+      ${renderInlineBuildupSection()}
 
       <!-- 10개 티어(챌린저~아이언) 다중 선택 & 종합 패널 -->
       <section class="tier-selector-panel" aria-label="티어 다중 선택">
@@ -1587,7 +2137,7 @@
           <select class="select" id="metaStyleSelect" aria-label="운영 스타일">
             ${styles.map((st) => `<option value="${esc(st)}" ${state.metaStyle === st ? 'selected' : ''}>${st === 'ALL' ? '전체 운영' : st}</option>`).join('')}
           </select>
-          <input class="input search-input" id="metaSearchInput" type="search" placeholder="조합, 기물(멜, 모데), 아이템..." value="${esc(state.metaSearch)}" />
+          <input class="input search-input" id="metaSearchInput" type="search" placeholder="줄임말·기물·아이템 검색 가능! (ex: 모데, 구인수)" value="${esc(state.metaSearch)}" />
         </div>
       </div>
 
@@ -1642,7 +2192,7 @@
                         <span class="carry-role">${esc((window.TFT_SET19_INFO && window.TFT_SET19_INFO[u.name]?.main) || u.role || '')}</span>
                       </div>
                       <div class="bis-items">
-                        ${(u.items || []).map((it) => `<span class="bis-chip">${ICONS.miniItemDot(it)}${esc(it)}</span>`).join('')}
+                        ${(u.items || []).map((it) => `<span class="bis-chip" data-item-tip="${esc(it)}">${ICONS.miniItemDot(it)}<span class="bis-chip-label">${esc(it)}</span></span>`).join('')}
                       </div>
                     </div>
                   </div>
@@ -1653,7 +2203,6 @@
         </div>
       ` : `<div class="empty-state"><strong>선택한 조건에 맞는 메타 조합이 없어요.</strong>티어나 검색어 필터를 넓혀 보세요.</div>`}
       </div>
-      `}
     `;
   }
 
@@ -1768,18 +2317,9 @@
             </div>
           </div>
           <div class="field">
-            <label>⭐ 핵심 기물 설정 (메타 카드 표시 및 리롤덱 3성 기준 기물)</label>
-            <div class="dev-unit-grid">
-              ${[0, 1, 2].map((idx) => {
-                const curCarry = (c.carries || [])[idx];
-                const curName = curCarry ? curCarry.name : '';
-                return `
-                  <select class="select" name="carry${idx}" style="font-size:12.5px">
-                    <option value="">핵심 기물 ${idx + 1} (선택 안 함)</option>
-                    ${orderedChamps.map((cn) => `<option value="${esc(cn)}" ${curName === cn ? 'selected' : ''}>${esc(cn)} (${COSTS[cn] || 3}코${INFO[cn]?.main ? ` · ${esc(INFO[cn].main)}` : ''})</option>`).join('')}
-                  </select>
-                `;
-              }).join('')}
+            <label>⭐ 핵심 기물 (자동 고정)</label>
+            <div style="font-size:12px;color:var(--text-muted);padding:8px 10px;border-radius:8px;background:rgba(15,23,42,0.65);border:1px solid var(--border)">
+              덱 완성 레벨 보드 기준으로 <strong>3성 우선 → 장착 아이템 개수 많은 순</strong> 상위 3명이 자동으로 고정 표시됩니다.
             </div>
           </div>
           <div class="field">
@@ -1808,23 +2348,6 @@
     document.getElementById('compEditForm').onsubmit = (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const prevCarryMap = {};
-      (c.carries || []).forEach((u) => { prevCarryMap[u.name] = u; });
-      const unitItemLookup = {};
-      (c.units || []).forEach((u) => { if (u.items && u.items.length) unitItemLookup[u.name] = u.items; });
-      const newCarries = [0, 1, 2]
-        .map((idx) => {
-          const cn = String(fd.get(`carry${idx}`) || '').trim();
-          if (!cn) return null;
-          const prev = prevCarryMap[cn];
-          return {
-            name: cn,
-            cost: COSTS[cn] || 3,
-            role: (INFO[cn] && INFO[cn].main) || '',
-            items: (prev && prev.items && prev.items.length) ? prev.items : (unitItemLookup[cn] || []),
-          };
-        })
-        .filter(Boolean);
       const patch = {
         name: String(fd.get('name') || '').trim(),
         tier: String(fd.get('tier') || 'A'),
@@ -1833,17 +2356,18 @@
         levelTiming: String(fd.get('levelTiming') || '').trim(),
         tags: String(fd.get('tags') || '').split(',').map((s) => s.trim()).filter(Boolean),
         buildUpTip: String(fd.get('buildUpTip') || '').trim(),
-        ...(newCarries.length ? { carries: newCarries } : {}),
       };
       if (!patch.name) return;
       if (isEdit) {
         Object.assign(existingComp, patch);
+        existingComp.carries = computeFixedCarries(existingComp);
         persistCompsForDev();
         render();
         openCompDetail(existingComp.id);
-        toast('덱 정보와 핵심 기물을 수정했습니다.');
+        toast('덱 정보를 수정했습니다.');
       } else {
         const created = ensureCompByTier(NORM.normalizeComp({ ...c, ...patch }));
+        created.carries = computeFixedCarries(created);
         state.comps.unshift(created);
         persistCompsForDev();
         render();
@@ -1862,6 +2386,7 @@
     const placed = levels[lv] || [];
     const boardTraits = NORM.calcBoardTraits(placed);
     const seraForm = placed.some((u) => u.name === '세라핀') && NORM.getSeraphineForm ? NORM.getSeraphineForm(placed) : null;
+    const sonaForm = placed.some((u) => u.name === '소나') && NORM.getSonaBandForm ? NORM.getSonaBandForm(placed) : null;
     const targetBoard = levels[defaultLv] || placed;
     const itemHolders = targetBoard.filter((u) => Array.isArray(u.items) && u.items.length);
     const totalComps = NORM.calcTotalComponents(itemHolders.length ? itemHolders : comp.carries);
@@ -1905,18 +2430,24 @@
           return `<div class="hex-slot ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" data-hex-r="${r}" data-hex-c="${c}"><div class="hex-shape"><div class="hex-shape-inner">${devOn ? '<span style="font-size:15px;color:rgba(148,163,184,0.28)">+</span>' : ''}</div></div></div>`;
         }
         const isSera = u.name === '세라핀' && seraForm;
-        const imgUrl = isSera ? (seraForm.img || PICS[u.name] || '') : (PICS[u.name] || '');
-        const fallbackAttr = isSera && seraForm.fallback ? ` onerror="this.onerror=null;this.src='${esc(seraForm.fallback)}'"` : '';
+        const isSona = u.name === '소나' && sonaForm;
+        const imgUrl = isSera
+          ? (seraForm.img || PICS[u.name] || '')
+          : isSona
+            ? (sonaForm.img || PICS[u.name] || '')
+            : (PICS[u.name] || '');
+        const fallbackSrc = isSera ? (seraForm.fallback || '') : (isSona ? (PICS['소나'] || '') : '');
+        const fallbackAttr = fallbackSrc ? ` onerror="this.onerror=null;this.src='${esc(fallbackSrc)}'"` : '';
         const isLocked = Boolean(INFO[u.name]?.unlock);
         const stars = '★'.repeat(u.stars || 2);
         const itemsHtml = (u.items || []).slice(0, 3).map((itName) => {
           const itObj = NORM.itemObj(itName);
           return itObj?.icon
-            ? `<img class="hex-item-img" src="${esc(itObj.icon)}" alt="${esc(itName)}" title="${esc(itName)}" />`
+            ? `<img class="hex-item-img" src="${esc(itObj.icon)}" alt="${esc(itName)}" data-item-tip="${esc(itName)}" />`
             : '';
         }).join('');
         return `
-          <div class="hex-slot occupied cost-${u.cost} ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" ${devOn ? 'draggable="true"' : ''} data-hex-r="${r}" data-hex-c="${c}" data-champ="${esc(u.name)}" ${isSera ? `data-seraphine-stage="${esc(seraForm.key)}"` : ''} tabindex="0">
+          <div class="hex-slot occupied cost-${u.cost} ${devOn ? 'dev-editable' : ''} ${isSelected ? 'dev-selected' : ''}" ${devOn ? 'draggable="true"' : ''} data-hex-r="${r}" data-hex-c="${c}" data-champ="${esc(u.name)}" ${isSera ? `data-seraphine-stage="${esc(seraForm.key)}"` : ''} ${isSona && sonaForm.band ? `data-sona-band="${esc(sonaForm.band)}"` : ''} tabindex="0">
             <div class="hex-stars star-${u.stars || 2}">${stars}</div>
             ${isLocked ? '<div class="hex-lock" title="해금 기물">🔒</div>' : ''}
             <div class="hex-shape">
@@ -1947,36 +2478,7 @@
           </div>
         `;
       } else {
-        devEditorHtml = `
-          <div id="devVisualPicker" class="dev-unit-editor">
-            <div class="dev-picker-summary">
-              <div class="dev-picker-left">
-                <div id="devPickedPreview" style="display:flex;align-items:center;gap:8px"></div>
-                <div class="chip-row" id="devStarBtns">
-                  ${[1, 2, 3].map((st) => `<button class="chip" data-dev-star="${st}" type="button">${'★'.repeat(st)}</button>`).join('')}
-                </div>
-                <div class="dev-slot-items" id="devItemSlots" title="클릭하면 해당 슬롯의 아이템을 뺍니다"></div>
-              </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap">
-                <button class="btn btn-sm" type="button" id="toggleDevCarryBtn" title="이 기물을 덱의 핵심 기물(메인 캐리)로 지정하거나 해제합니다">⭐ 핵심 기물</button>
-                ${selUnit ? `<button class="btn btn-sm btn-danger" type="button" id="removeHexUnitBtn">기물 제거</button>` : ''}
-                <button class="btn btn-sm btn-primary" type="button" id="applyDevUnitBtn">적용 저장</button>
-                <button class="btn btn-sm" type="button" id="closeDevUnitEditor">닫기</button>
-              </div>
-            </div>
-
-            <div class="dev-picker-controls">
-              <div class="chip-row">
-                <button class="chip active" data-picker-tab="champ" type="button">챔피언 선택</button>
-                <button class="chip" data-picker-tab="item" type="button">아이템 선택 (최대 3개)</button>
-              </div>
-              <div class="chip-row" id="devPickerSubFilters"></div>
-              <input class="input" id="devPickerSearch" type="search" placeholder="기물·아이템 이름/줄임말 검색..." style="min-width:190px;max-width:240px;padding:6px 10px;font-size:12px" />
-            </div>
-
-            <div class="dev-visual-grid" id="devPickerGrid"></div>
-          </div>
-        `;
+        devEditorHtml = buildDevVisualPickerHtml(Boolean(selUnit), 'devVisualPicker');
       }
     }
 
@@ -2020,11 +2522,11 @@
               <span>🛠 <strong>개발자 편집</strong>: 드래그로 이동·교체 / 칸 클릭 → 기물·아이템 편집</span>
               <div style="display:flex;gap:6px;flex-wrap:wrap">
                 ${lv === defaultLv
-                  ? `<span class="tag tag-gold" style="align-self:center">⭐ 대표 레벨 (Lv.${lv})</span>`
-                  : `<button class="btn btn-sm" id="devSetTargetLvBtn" type="button" style="border-color:rgba(240,192,90,0.55);color:var(--gold)">⭐ Lv.${lv} 대표 레벨 지정</button>`}
+                  ? `<span class="tag tag-gold" style="align-self:center">⭐ 덱 완성 레벨 (Lv.${lv})</span>`
+                  : `<button class="btn btn-sm" id="devSetTargetLvBtn" type="button" style="border-color:rgba(240,192,90,0.55);color:var(--gold)">⭐ Lv.${lv} 완성 레벨 지정</button>`}
                 <button class="btn btn-sm" id="devCopyLevelBtn" type="button" title="현재 레벨의 기물·아이템·배치를 복사합니다">📋 이 레벨 복사</button>
                 <button class="btn btn-sm" id="devPasteLevelBtn" type="button" ${state.devBoardClipboard ? '' : 'disabled style="opacity:0.45;cursor:not-allowed"'} title="${state.devBoardClipboard ? esc(`${state.devBoardClipboard.compName} Lv.${state.devBoardClipboard.fromLv} 보드 붙여넣기`) : '먼저 다른 레벨에서 복사를 눌러주세요'}">📥 ${state.devBoardClipboard ? `Lv.${state.devBoardClipboard.fromLv} 붙여넣기` : '붙여넣기'}</button>
-                <button class="btn btn-sm" id="devSyncAllLevelsBtn" type="button" title="대표 레벨의 기물·삼신기·배치를 기준으로 나머지 Lv.4~10 조합을 자동 재구성합니다">🔄 대표덱 기준 전 레벨 재설정</button>
+                <button class="btn btn-sm" id="devSyncAllLevelsBtn" type="button" title="덱 완성 레벨의 기물·삼신기·배치를 기준으로 나머지 Lv.4~10 조합을 자동 재구성합니다">🔄 완성 덱 기준 전 레벨 재설정</button>
                 <button class="btn btn-sm btn-cyan" id="devEditCompInfoBtn" type="button">✎ 덱 정보·팁 수정</button>
                 <button class="btn btn-sm btn-danger" id="devDeleteCompBtn" type="button">삭제</button>
               </div>
@@ -2034,8 +2536,8 @@
           ${devEditorHtml}
           <div class="level-tabs-bar" role="tablist" aria-label="레벨별 배치 선택">
             ${[4, 5, 6, 7, 8, 9, 10].map((n) => `
-              <button class="level-tab-btn ${lv === n ? 'active' : ''} ${n === defaultLv ? 'is-target-lv' : ''}" data-comp-lv="${n}" type="button">
-                Lv. ${n}${n === defaultLv ? '<span class="lv-main-badge">대표</span>' : ''}
+              <button class="level-tab-btn ${lv === n ? 'active' : ''} ${n === defaultLv ? 'is-target-lv' : ''}" data-comp-lv="${n}" type="button" ${n === defaultLv ? 'title="덱 완성 레벨"' : ''}>
+                Lv. ${n}
               </button>
             `).join('')}
           </div>
@@ -2061,7 +2563,7 @@
             ${totalComps.length ? `
               <div class="comp-count-grid">
                 ${totalComps.map((c) => `
-                  <div class="comp-count-chip" title="${esc(c.name)} ${c.count}개">
+                  <div class="comp-count-chip" data-item-tip="${esc(c.name)}">
                     ${c.icon ? `<img src="${esc(c.icon)}" alt="${esc(c.name)}" />` : `<span style="font-size:10px">${esc(c.name.slice(0, 2))}</span>`}
                     <span class="comp-count-num">${c.count}</span>
                   </div>
@@ -2088,7 +2590,7 @@
       </div>
     `;
 
-    openModal(`${comp.name} · Lv.${lv} 배치 (대표 Lv.${defaultLv})`, body, { xl: true });
+    openModal(`${comp.name} · Lv.${lv} 배치 (완성 Lv.${defaultLv})`, body, { xl: true });
 
     document.querySelectorAll('[data-comp-lv]').forEach((btn) => {
       btn.onclick = () => openCompDetail(compId, Number(btn.dataset.compLv), null);
@@ -2107,31 +2609,11 @@
             items: u.items || [],
           }));
           comp.board = newBoard;
-          const unitByName = {};
-          newBoard.forEach((u) => { unitByName[u.name] = u; });
-          if (Array.isArray(comp.carries) && comp.carries.length) {
-            comp.carries = comp.carries.map((c) => {
-              const found = unitByName[c.name];
-              return {
-                ...c,
-                cost: c.cost || (found && found.cost) || (window.TFT_SET19 && window.TFT_SET19.costs[c.name]) || 3,
-                items: found ? [...(found.items || [])] : (c.items || []),
-              };
-            });
-          } else {
-            const holders = newBoard.filter((u) => u.items && u.items.length);
-            if (holders.length) {
-              comp.carries = holders.slice(0, 3).map((u, idx) => ({
-                name: u.name,
-                cost: u.cost || (window.TFT_SET19 && window.TFT_SET19.costs[u.name]) || 3,
-                role: idx === 0 ? '메인 캐리' : idx === 1 ? '서브 캐리' : '탱커/유틸',
-                items: u.items,
-              }));
-            }
-          }
           const activeTr = NORM.calcBoardTraits(newBoard).filter((t) => t.active).map((t) => t.name);
           if (activeTr.length) comp.traits = activeTr.slice(0, 6);
         }
+        /* 대표 레벨 기준 [3성 -> 아이템 개수] 순으로 핵심 기물 3명 항상 고정 */
+        comp.carries = computeFixedCarries(comp);
         persistCompsForDev();
         render();
       };
@@ -2142,7 +2624,7 @@
           comp.targetLevel = lv;
           saveBoardMut(placed.map((u) => ({ ...u })));
           openCompDetail(compId, lv, devSel);
-          toast(`'${comp.name}'의 대표 레벨을 Lv.${lv}로 변경했습니다!`);
+          toast(`'${comp.name}'의 덱 완성 레벨을 Lv.${lv}로 변경했습니다!`);
         };
       }
 
@@ -2179,7 +2661,7 @@
       const syncAllLvBtn = document.getElementById('devSyncAllLevelsBtn');
       if (syncAllLvBtn) {
         syncAllLvBtn.onclick = () => {
-          if (!confirm(`대표 레벨(Lv.${defaultLv})의 기물·아이템·배치를 기준으로\n나머지 Lv.4~10 조합을 모두 새로 자동 구성할까요?`)) return;
+          if (!confirm(`덱 완성 레벨(Lv.${defaultLv})의 기물·아이템·배치를 기준으로\n나머지 Lv.4~10 조합을 모두 새로 자동 구성할까요?`)) return;
           const repBoard = (levels[defaultLv] || placed).map((u) => ({ ...u, items: [...(u.items || [])] }));
           comp.units = repBoard.map((u) => ({
             name: u.name,
@@ -2188,15 +2670,7 @@
             stars: u.stars || 2,
             items: u.items || [],
           }));
-          const holders = repBoard.filter((u) => u.items && u.items.length);
-          if (holders.length) {
-            comp.carries = holders.slice(0, 3).map((u, idx) => ({
-              name: u.name,
-              cost: u.cost || (window.TFT_SET19 && window.TFT_SET19.costs[u.name]) || 3,
-              role: idx === 0 ? '메인 캐리' : idx === 1 ? '서브 캐리' : '탱커/유틸',
-              items: [...u.items],
-            }));
-          }
+          comp.carries = computeFixedCarries(comp);
           const rebuilt = NORM.buildLevelBoards(comp);
           rebuilt.levels[defaultLv] = repBoard;
           comp.levelBoards = rebuilt.levels;
@@ -2207,12 +2681,13 @@
             comp.customSpecialHexes = null;
           }
           comp.board = repBoard;
+          comp.carries = computeFixedCarries(comp);
           const activeTr = NORM.calcBoardTraits(repBoard).filter((t) => t.active).map((t) => t.name);
           if (activeTr.length) comp.traits = activeTr.slice(0, 6);
           persistCompsForDev();
           render();
           openCompDetail(compId, lv, null);
-          toast(`대표 레벨(Lv.${defaultLv}) 기준으로 Lv.4~10 전체 조합을 재설정했습니다!`);
+          toast(`덱 완성 레벨(Lv.${defaultLv}) 기준으로 Lv.4~10 전체 조합을 재설정했습니다!`);
         };
       }
 
@@ -2340,232 +2815,27 @@
       const closeEd = document.getElementById('closeDevUnitEditor');
       if (closeEd) closeEd.onclick = () => openCompDetail(compId, lv, null);
 
-      const remBtn = document.getElementById('removeHexUnitBtn');
-      if (remBtn && devSel) {
-        remBtn.onclick = () => {
-          const nextBoard = placed.filter((x) => !(x.row === devSel.row && x.col === devSel.col));
-          saveBoardMut(nextBoard);
-          openCompDetail(compId, lv, null);
-          toast('기물을 제거했습니다.');
-        };
-      }
-
-      /* 비주얼 기물·아이템 이미지 피커 동작 바인딩 */
-      const pickerRoot = document.getElementById('devVisualPicker');
-      if (pickerRoot && devSel) {
-        const initUnit = placed.find((x) => x.row === devSel.row && x.col === devSel.col);
-        const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
-        const allChamps = Object.keys(COSTS).sort((a, b) => (COSTS[a] - COSTS[b]) || a.localeCompare(b, 'ko'));
-        const equipItems = state.items
-          .filter((it) => it.category !== 'component')
-          .sort((a, b) => a.name.localeCompare(b.name, 'ko'));
-
-        const draft = {
-          champName: initUnit ? initUnit.name : '',
-          stars: initUnit ? (initUnit.stars || 2) : 2,
-          items: initUnit ? [...(initUnit.items || [])].slice(0, 3) : [],
-          isMainCarry: initUnit ? (comp.carries || []).some((x) => x.name === initUnit.name) : false,
-          tab: initUnit ? 'item' : 'champ',
-          costFilter: 0,
-          itemCat: 'normal',
-          search: '',
-        };
-
-        const renderSummary = () => {
-          const prevEl = document.getElementById('devPickedPreview');
-          if (prevEl) {
-            if (draft.champName) {
-              const cost = COSTS[draft.champName] || 3;
-              const img = PICS[draft.champName] || '';
-              prevEl.innerHTML = `
-                <div class="dev-pick-thumb cost-${cost}" style="width:42px;height:42px">
-                  ${img ? `<img src="${esc(img)}" alt="${esc(draft.champName)}" />` : `<span>${esc(draft.champName.slice(0, 2))}</span>`}
-                </div>
-                <div>
-                  <div style="font-size:13px;font-weight:800;color:#6ee7b7">${esc(draft.champName)}</div>
-                  <div style="font-size:11px;color:var(--text-muted)">${devSel.row + 1}열 ${devSel.col + 1}번 칸 · ${cost}코스트</div>
-                </div>
-              `;
-            } else {
-              prevEl.innerHTML = `<strong style="font-size:13px;color:#6ee7b7">➕ ${devSel.row + 1}열 ${devSel.col + 1}번 칸 · 아래에서 챔피언을 클릭하세요</strong>`;
-            }
-          }
-          document.querySelectorAll('[data-dev-star]').forEach((b) => {
-            b.classList.toggle('active', Number(b.dataset.devStar) === draft.stars);
-          });
-          const cToggle = document.getElementById('toggleDevCarryBtn');
-          if (cToggle) {
-            cToggle.style.borderColor = draft.isMainCarry ? 'rgba(240,192,90,0.75)' : '';
-            cToggle.style.color = draft.isMainCarry ? 'var(--gold)' : '';
-            cToggle.style.background = draft.isMainCarry ? 'rgba(240,192,90,0.16)' : '';
-            cToggle.textContent = draft.isMainCarry ? '⭐ 핵심 기물 ON' : '☆ 핵심 기물 지정';
-          }
-          const slotsEl = document.getElementById('devItemSlots');
-          if (slotsEl) {
-            slotsEl.innerHTML = [0, 1, 2].map((idx) => {
-              const itName = draft.items[idx] || '';
-              const obj = itName ? NORM.itemObj(itName) : null;
-              return `
-                <button class="dev-slot-item-btn ${itName ? 'filled' : ''}" data-rm-slot="${idx}" type="button" title="${itName ? esc(itName) + ' (클릭해서 제거)' : '빈 아이템 슬롯'}">
-                  ${obj?.icon ? `<img src="${esc(obj.icon)}" alt="${esc(itName)}" />` : `<span>+${idx + 1}</span>`}
-                </button>
-              `;
-            }).join('');
-            slotsEl.querySelectorAll('[data-rm-slot]').forEach((b) => {
-              b.onclick = () => {
-                const i = Number(b.dataset.rmSlot);
-                if (draft.items[i]) {
-                  draft.items.splice(i, 1);
-                  renderSummary();
-                } else {
-                  draft.tab = 'item';
-                  renderControlsAndGrid();
-                }
-              };
-            });
-          }
-        };
-
-        const renderGridOnly = () => {
-          const grid = document.getElementById('devPickerGrid');
-          if (!grid) return;
-          if (draft.tab === 'champ') {
-            const list = allChamps.filter((cn) => {
-              if (draft.costFilter && COSTS[cn] !== draft.costFilter) return false;
-              if (!draft.search.trim()) return true;
-              const traitsOf = (window.TFT_SET19.traits || []).filter((t) => t.champions.includes(cn)).map((t) => t.name);
-              return NORM.matchesQuery([cn, ...traitsOf], draft.search);
-            });
-            grid.innerHTML = list.length ? list.map((cn) => {
-              const cost = COSTS[cn] || 3;
-              const img = PICS[cn] || '';
-              return `
-                <button class="dev-pick-tile ${draft.champName === cn ? 'selected' : ''}" data-pick-champ="${esc(cn)}" type="button" title="${esc(cn)} (${cost}코)">
-                  <div class="dev-pick-thumb cost-${cost}">
-                    ${img ? `<img src="${esc(img)}" alt="${esc(cn)}" loading="lazy" />` : `<span>${esc(cn.slice(0, 2))}</span>`}
-                  </div>
-                  <span class="dev-pick-label">${esc(cn.replace(/\s*\(.*?\)/g, ''))}</span>
-                </button>
-              `;
-            }).join('') : '<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:12px;color:var(--text-muted)">일치하는 챔피언이 없어요.</div>';
-            grid.querySelectorAll('[data-pick-champ]').forEach((b) => {
-              b.onclick = () => {
-                draft.champName = b.dataset.pickChamp;
-                renderSummary();
-                renderGridOnly();
-              };
-            });
-          } else {
-            const list = equipItems.filter((it) => {
-              if (draft.itemCat !== 'all' && it.category !== draft.itemCat) return false;
-              if (!draft.search.trim()) return true;
-              return NORM.matchesQuery([it.name, it.effect, it.role, ...(it.recipe || [])], draft.search);
-            });
-            grid.innerHTML = list.length ? list.map((it) => `
-              <button class="dev-pick-tile ${draft.items.includes(it.name) ? 'selected' : ''}" data-pick-item="${esc(it.name)}" type="button" title="${esc(it.name)}">
-                <div class="dev-pick-thumb item-thumb">
-                  ${it.icon ? `<img src="${esc(it.icon)}" alt="${esc(it.name)}" loading="lazy" />` : `<span>${esc(it.name.slice(0, 2))}</span>`}
-                </div>
-                <span class="dev-pick-label">${esc(it.name)}</span>
-              </button>
-            `).join('') : '<div style="grid-column:1/-1;text-align:center;padding:18px;font-size:12px;color:var(--text-muted)">일치하는 아이템이 없어요.</div>';
-            grid.querySelectorAll('[data-pick-item]').forEach((b) => {
-              b.onclick = () => {
-                const itName = b.dataset.pickItem;
-                if (draft.items.length >= 3) {
-                  toast('아이템은 최대 3개까지 장착할 수 있어요. 위 슬롯을 클릭해 먼저 빼주세요.');
-                  return;
-                }
-                draft.items.push(itName);
-                renderSummary();
-                renderGridOnly();
-              };
-            });
-          }
-        };
-
-        const renderControlsAndGrid = () => {
-          document.querySelectorAll('[data-picker-tab]').forEach((b) => {
-            b.classList.toggle('active', b.dataset.pickerTab === draft.tab);
-          });
-          const subEl = document.getElementById('devPickerSubFilters');
-          if (subEl) {
-            if (draft.tab === 'champ') {
-              subEl.innerHTML = [0, 1, 2, 3, 4, 5, 7].map((c) => `
-                <button class="chip ${draft.costFilter === c ? 'active' : ''}" data-pick-cost="${c}" type="button" style="padding:4px 8px;font-size:11px">${c === 0 ? '전체' : c + '코'}</button>
-              `).join('');
-              subEl.querySelectorAll('[data-pick-cost]').forEach((b) => {
-                b.onclick = () => { draft.costFilter = Number(b.dataset.pickCost); renderControlsAndGrid(); };
-              });
-            } else {
-              const cats = [['normal', '완성'], ['radiant', '찬란'], ['artifact', '유물'], ['emblem', '상징'], ['all', '전체']];
-              subEl.innerHTML = cats.map(([k, lbl]) => `
-                <button class="chip ${draft.itemCat === k ? 'active' : ''}" data-pick-icat="${k}" type="button" style="padding:4px 8px;font-size:11px">${lbl}</button>
-              `).join('');
-              subEl.querySelectorAll('[data-pick-icat]').forEach((b) => {
-                b.onclick = () => { draft.itemCat = b.dataset.pickIcat; renderControlsAndGrid(); };
-              });
-            }
-          }
-          renderGridOnly();
-        };
-
-        document.querySelectorAll('[data-dev-star]').forEach((b) => {
-          b.onclick = () => { draft.stars = Number(b.dataset.devStar); renderSummary(); };
-        });
-        document.querySelectorAll('[data-picker-tab]').forEach((b) => {
-          b.onclick = () => { draft.tab = b.dataset.pickerTab; renderControlsAndGrid(); };
-        });
-        const pSearch = document.getElementById('devPickerSearch');
-        if (pSearch) {
-          pSearch.addEventListener('input', () => { draft.search = pSearch.value; renderGridOnly(); });
-        }
-        const cToggleBtn = document.getElementById('toggleDevCarryBtn');
-        if (cToggleBtn) {
-          cToggleBtn.onclick = () => {
-            draft.isMainCarry = !draft.isMainCarry;
-            renderSummary();
-          };
-        }
-        const applyBtn = document.getElementById('applyDevUnitBtn');
-        if (applyBtn) {
-          applyBtn.onclick = () => {
-            if (!draft.champName) {
-              toast('먼저 챔피언을 선택해 주세요.');
-              return;
-            }
-            const cost = COSTS[draft.champName] || 3;
+      /* 비주얼 기물·아이템 통합 피커 마운트 */
+      if (devSel) {
+        mountDevVisualPicker({
+          containerId: 'devVisualPicker',
+          sel: devSel,
+          placed,
+          onClose: () => openCompDetail(compId, lv, null),
+          onRemove: () => {
             const nextBoard = placed.filter((x) => !(x.row === devSel.row && x.col === devSel.col));
-            nextBoard.push({
-              name: draft.champName,
-              cost,
-              row: devSel.row,
-              col: devSel.col,
-              stars: draft.stars,
-              items: [...draft.items],
-              isCarry: draft.isMainCarry || draft.items.length > 0,
-            });
-            /* 핵심 기물(comp.carries) 지정/해제 동기화 */
-            const curCarries = [...(comp.carries || [])].filter((x) => x.name !== draft.champName);
-            if (draft.isMainCarry) {
-              curCarries.unshift({
-                name: draft.champName,
-                cost,
-                role: (INFO[draft.champName] && INFO[draft.champName].main) || '',
-                items: [...draft.items],
-              });
-              comp.carries = curCarries.slice(0, 3);
-            } else {
-              comp.carries = curCarries;
-            }
             saveBoardMut(nextBoard);
             openCompDetail(compId, lv, null);
-            toast(`${draft.champName} 기물/아이템을 저장했습니다.`);
-          };
-        }
-
-        renderSummary();
-        renderControlsAndGrid();
+            toast('기물을 제거했습니다.');
+          },
+          onSave: (unitObj) => {
+            const nextBoard = placed.filter((x) => !(x.row === devSel.row && x.col === devSel.col));
+            nextBoard.push(unitObj);
+            saveBoardMut(nextBoard);
+            openCompDetail(compId, lv, null);
+            toast(`${unitObj.name} 기물/아이템을 저장했습니다.`);
+          },
+        });
       }
     }
   }
@@ -2764,6 +3034,7 @@
   }
 
   function renderFitChampsVisual(champs) {
+    const INFO = window.TFT_SET19_INFO || {};
     const rawList = Array.isArray(champs) ? champs.filter(Boolean) : [];
     const seen = new Set();
     const list = [];
@@ -2775,12 +3046,15 @@
     });
     const finalList = list.slice(0, 4);
     if (!finalList.length) return '';
-    return `<div class="fit-champs-visual">${finalList.map((cName) => `
-      <span class="fit-champ-chip">
-        ${window.TFTChampions.portrait(cName, 'small')}
-        <span>${esc(cName)}</span>
-      </span>
-    `).join('')}</div>`;
+    return `<div class="fit-champs-visual">${finalList.map((cName) => {
+      const isLocked = Boolean(INFO[cName]?.unlock);
+      return `
+        <span class="fit-champ-chip">
+          ${window.TFTChampions.portrait(cName, 'small no-lock')}
+          <span>${esc(cName)}</span>${isLocked ? '<span class="fit-champ-lock" title="해금 기물">🔒</span>' : ''}
+        </span>
+      `;
+    }).join('')}</div>`;
   }
 
   function renderItemTooltipHtml(it) {
@@ -2851,9 +3125,17 @@
           return `<li class="${cls}">${esc(s)}</li>`;
         }).join('')}</ul>`
       : '';
-    const champsHtml = (tr.champions || []).map((cn) => {
+    const sonaBandForm = window.TFT_SONA_FORMS && window.TFT_SONA_FORMS[tr.name] && !tr.champions.includes('소나')
+      ? window.TFT_SONA_FORMS[tr.name]
+      : null;
+    const tipChampList = sonaBandForm ? [...(tr.champions || []), '소나'] : (tr.champions || []);
+    const champsHtml = tipChampList.map((cn) => {
       const cost = COSTS[cn] || 1;
-      const img = (cn === '세라핀' && seraForm && seraForm.img) ? seraForm.img : (PICS[cn] || '');
+      const img = (cn === '세라핀' && seraForm && seraForm.img)
+        ? seraForm.img
+        : (cn === '소나' && sonaBandForm && sonaBandForm.img)
+          ? sonaBandForm.img
+          : (PICS[cn] || '');
       const shortName = cn.replace(/\s*\(.*?\)/g, '');
       return `
         <div class="syn-tip-champ cost-${cost}" data-only-name="${esc(shortName)}">
@@ -2872,7 +3154,7 @@
       </div>
       ${tr.desc ? `<p class="syn-tip-desc">${esc(tr.desc)}</p>` : ''}
       ${stepsHtml}
-      ${champsHtml ? `<div class="syn-tip-champs-label">소속 챔피언 (${tr.champions.length}명)</div><div class="syn-tip-champs">${champsHtml}</div>` : ''}
+      ${champsHtml ? `<div class="syn-tip-champs-label">소속 챔피언 (${tipChampList.length}명)</div><div class="syn-tip-champs">${champsHtml}</div>` : ''}
     `;
     synergyHoverTip.hidden = false;
 
@@ -2909,7 +3191,13 @@
 
   function showItemHoverTip(tileEl) {
     if (!tileEl) { itemHoverTip.hidden = true; return; }
-    const raw = state.items.find((x) => x.id === tileEl.dataset.itemTile);
+    let raw = null;
+    if (tileEl.dataset.itemTile) {
+      raw = state.items.find((x) => x.id === tileEl.dataset.itemTile);
+    } else if (tileEl.dataset.itemTip) {
+      const k = NORM.itemName(tileEl.dataset.itemTip);
+      raw = state.items.find((x) => x.name === k || x.id === tileEl.dataset.itemTip);
+    }
     if (!raw) { itemHoverTip.hidden = true; return; }
     const it = resolveItemWithLiveStats(raw);
     itemHoverTip.innerHTML = renderItemTooltipHtml(it);
@@ -2923,12 +3211,12 @@
   }
 
   document.addEventListener('mouseover', (e) => {
-    const tile = e.target.closest ? e.target.closest('[data-item-tile]') : null;
+    const tile = e.target.closest ? e.target.closest('[data-item-tile], [data-item-tip]') : null;
     if (tile) showItemHoverTip(tile);
     else if (!itemHoverTip.hidden) itemHoverTip.hidden = true;
   });
   document.addEventListener('focusin', (e) => {
-    const tile = e.target.closest ? e.target.closest('[data-item-tile]') : null;
+    const tile = e.target.closest ? e.target.closest('[data-item-tile], [data-item-tip]') : null;
     if (tile) showItemHoverTip(tile);
   });
   document.addEventListener('scroll', () => (itemHoverTip.hidden = true), true);
@@ -3003,7 +3291,7 @@
           ` : ''}
         </div>
         <div class="toolbar-group">
-          <input class="input search-input" id="itemSearchInput" type="search" placeholder="아이템명, 조합 재료, 챔피언, 효과..." value="${esc(state.itemSearch)}" />
+          <input class="input search-input" id="itemSearchInput" type="search" placeholder="줄임말·재료·효과 검색 가능! (ex: 치감, 지팡이)" value="${esc(state.itemSearch)}" />
         </div>
       </div>
 
@@ -3298,7 +3586,7 @@
         <div class="chip-row">
           ${badges.map((b) => `<button class="chip ${state.cheeseBadge === b ? 'active' : ''}" data-cheese-badge="${esc(b)}" type="button">${b === 'ALL' ? '전체' : b}</button>`).join('')}
         </div>
-        <input class="input search-input" id="cheeseSearchInput" type="search" placeholder="예: 역병의 보석, 멜, 마나자네..." value="${esc(state.cheeseSearch)}" />
+        <input class="input search-input" id="cheeseSearchInput" type="search" placeholder="줄임말·키워드 검색 가능! (ex: 역보, 멜)" value="${esc(state.cheeseSearch)}" />
       </div>
 
       ${list.length ? `
@@ -3526,7 +3814,7 @@
           <div class="chip-row">
             ${categories.map((c) => `<button class="chip ${state.tipCategory === c ? 'active' : ''}" data-tip-cat="${esc(c)}" type="button">${c === 'ALL' ? '전체' : c}</button>`).join('')}
           </div>
-          <input class="input search-input" id="tipSearchInput" type="search" placeholder="팁 제목, 내용, 태그 검색..." value="${esc(state.tipSearch)}" />
+          <input class="input search-input" id="tipSearchInput" type="search" placeholder="줄임말·키워드 검색 가능! (ex: 스미치, 리롤)" value="${esc(state.tipSearch)}" />
         </div>
 
         <div id="tipsResults">
@@ -3603,7 +3891,7 @@
           <div class="chip-row">
             ${badges.map((b) => `<button class="chip ${state.cheeseBadge === b ? 'active' : ''}" data-cheese-badge="${esc(b)}" type="button">${b === 'ALL' ? '전체' : b}</button>`).join('')}
           </div>
-          <input class="input search-input" id="cheeseSearchInput" type="search" placeholder="예: 역병의 보석, 멜, 마나자네..." value="${esc(state.cheeseSearch)}" />
+          <input class="input search-input" id="cheeseSearchInput" type="search" placeholder="줄임말·키워드 검색 가능! (ex: 역보, 멜)" value="${esc(state.cheeseSearch)}" />
         </div>
 
         <div id="cheeseResults">
@@ -3883,7 +4171,7 @@
         <div class="chip-row">
           ${categories.map((c) => `<button class="chip ${state.tipCategory === c ? 'active' : ''}" data-tip-cat="${esc(c)}" type="button">${c === 'ALL' ? '전체' : c}</button>`).join('')}
         </div>
-        <input class="input search-input" id="tipSearchInput" type="search" placeholder="팁 제목, 내용, 태그 검색..." value="${esc(state.tipSearch)}" />
+        <input class="input search-input" id="tipSearchInput" type="search" placeholder="줄임말·키워드 검색 가능! (ex: 스미치, 리롤)" value="${esc(state.tipSearch)}" />
       </div>
 
       ${list.length ? `
@@ -4359,16 +4647,148 @@
       el.onclick = () => openFriendDetail(el.dataset.friendId);
     });
 
-    /* 2. 메타 조합 (10개 티어 다중 선택 & 종합 집계 + 아이템 필터 + 연승 빌드업) */
-    document.querySelectorAll('[data-meta-view]').forEach((el) => {
-      el.onclick = () => { state.metaView = el.dataset.metaView; render(); };
-    });
+    /* 2. 메타 조합 (10개 티어 다중 선택 & 종합 집계 + 아이템 필터 + 통합 연승 빌드업) */
     document.querySelectorAll('[data-meta-item]').forEach((el) => {
-      el.onclick = () => { state.metaItemFilter = el.dataset.metaItem; render(); };
+      el.onclick = () => {
+        state.metaItemFilter = el.dataset.metaItem;
+        const matching = getBuildupsForFilter(state.metaItemFilter);
+        if (matching.length && !matching.some((b) => b.id === state.activeBuildupId)) {
+          state.activeBuildupId = matching[0].id;
+        }
+        render();
+      };
     });
     document.querySelectorAll('[data-buildup-id]').forEach((el) => {
-      el.onclick = () => { state.activeBuildupId = el.dataset.buildupId; render(); };
+      el.onclick = () => {
+        const id = el.dataset.buildupId;
+        state.buildupDevSel = null;
+        if (state.buildupExpanded && state.activeBuildupId === id) {
+          state.buildupExpanded = false;
+        } else {
+          state.activeBuildupId = id;
+          state.buildupExpanded = true;
+        }
+        render();
+      };
     });
+    const closeBuildupBtn = document.getElementById('closeInlineBuildupBtn');
+    if (closeBuildupBtn) {
+      closeBuildupBtn.onclick = () => { state.buildupExpanded = false; state.buildupDevSel = null; render(); };
+    }
+
+    /* 무난한 연승 빌드업 개발자 편집 바인딩 (드래그 이동 + 클릭 피커 + 정보 수정) */
+    if (isDev() && state.buildupExpanded) {
+      const visibleBuildups = getBuildupsForFilter(state.metaItemFilter);
+      const curB = visibleBuildups.find((b) => b.id === state.activeBuildupId) || visibleBuildups[0];
+      if (curB) {
+        const editBInfoBtn = document.getElementById('devEditBuildupInfoBtn');
+        if (editBInfoBtn) editBInfoBtn.onclick = () => openBuildupInfoForm(curB);
+
+        const closeBEd = document.getElementById('closeBuildupDevEditor');
+        if (closeBEd) closeBEd.onclick = () => { state.buildupDevSel = null; render(); };
+
+        const curSp = NORM.computeSpecialHexes ? NORM.computeSpecialHexes(curB.units, curB, true) : [];
+        const moveBuildupHex = (fromR, fromC, toR, toC) => {
+          if (fromR === toR && fromC === toC) return false;
+          const srcU = curB.units.find((x) => x.row === fromR && x.col === fromC);
+          const srcSp = !srcU ? curSp.find((x) => x.row === fromR && x.col === fromC) : null;
+          if (srcSp) {
+            const nextSp = curSp.map((s) => ({ type: s.type, label: s.label, row: s.row, col: s.col }));
+            const mSp = nextSp.find((s) => s.row === fromR && s.col === fromC);
+            const tSp = nextSp.find((s) => s.row === toR && s.col === toC);
+            const tU = curB.units.find((u) => u.row === toR && u.col === toC);
+            if (tSp) { tSp.row = fromR; tSp.col = fromC; }
+            if (tU) { tU.row = fromR; tU.col = fromC; }
+            if (mSp) { mSp.row = toR; mSp.col = toC; }
+            curB.specialHexes = nextSp;
+            state.buildupDevSel = null;
+            persistBuildupsForDev();
+            render();
+            toast(`${srcSp.label} 위치를 이동했습니다.`);
+            return true;
+          }
+          if (srcU) {
+            const tU = curB.units.find((x) => x.row === toR && x.col === toC);
+            const tSp = curSp.find((s) => s.row === toR && s.col === toC);
+            if (tU) { tU.row = fromR; tU.col = fromC; }
+            if (tSp) {
+              curB.specialHexes = curSp.map((s) =>
+                s.row === toR && s.col === toC
+                  ? { type: s.type, label: s.label, row: fromR, col: fromC }
+                  : { type: s.type, label: s.label, row: s.row, col: s.col }
+              );
+            }
+            srcU.row = toR;
+            srcU.col = toC;
+            state.buildupDevSel = null;
+            persistBuildupsForDev();
+            render();
+            toast('빌드업 배치 위치를 변경했습니다.');
+            return true;
+          }
+          return false;
+        };
+
+        let bDragSrc = null;
+        document.querySelectorAll('[data-bhex-r]').forEach((el) => {
+          const r = Number(el.dataset.bhexR);
+          const c = Number(el.dataset.bhexC);
+          el.ondragstart = (e) => {
+            bDragSrc = { row: r, col: c };
+            el.classList.add('hex-dragging');
+            if (e.dataTransfer) { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', `${r},${c}`); }
+          };
+          el.ondragend = () => {
+            bDragSrc = null;
+            el.classList.remove('hex-dragging');
+            document.querySelectorAll('.hex-drop-over').forEach((x) => x.classList.remove('hex-drop-over'));
+          };
+          el.ondragover = (e) => { e.preventDefault(); el.classList.add('hex-drop-over'); };
+          el.ondragleave = () => { el.classList.remove('hex-drop-over'); };
+          el.ondrop = (e) => {
+            e.preventDefault();
+            el.classList.remove('hex-drop-over');
+            let from = bDragSrc;
+            if (!from && e.dataTransfer) {
+              const m = String(e.dataTransfer.getData('text/plain') || '').match(/^(\d+),(\d+)$/);
+              if (m) from = { row: Number(m[1]), col: Number(m[2]) };
+            }
+            if (from) moveBuildupHex(from.row, from.col, r, c);
+          };
+          el.onclick = () => {
+            if (state.buildupDevSel && (state.buildupDevSel.row !== r || state.buildupDevSel.col !== c)) {
+              if (moveBuildupHex(state.buildupDevSel.row, state.buildupDevSel.col, r, c)) return;
+            }
+            state.buildupDevSel = { row: r, col: c };
+            render();
+          };
+        });
+
+        if (state.buildupDevSel) {
+          mountDevVisualPicker({
+            containerId: 'buildupVisualPicker',
+            sel: state.buildupDevSel,
+            placed: curB.units,
+            onClose: () => { state.buildupDevSel = null; render(); },
+            onRemove: () => {
+              curB.units = curB.units.filter((x) => !(x.row === state.buildupDevSel.row && x.col === state.buildupDevSel.col));
+              state.buildupDevSel = null;
+              persistBuildupsForDev();
+              render();
+              toast('빌드업 기물을 제거했습니다.');
+            },
+            onSave: (unitObj) => {
+              curB.units = curB.units.filter((x) => !(x.row === state.buildupDevSel.row && x.col === state.buildupDevSel.col));
+              curB.units.push({ name: unitObj.name, row: unitObj.row, col: unitObj.col, stars: unitObj.stars, items: unitObj.items });
+              state.buildupDevSel = null;
+              persistBuildupsForDev();
+              render();
+              toast(`${unitObj.name} 빌드업 기물을 저장했습니다.`);
+            },
+          });
+        }
+      }
+    }
     const refreshMetaBtn = document.getElementById('refreshMetaBtn');
     if (refreshMetaBtn) refreshMetaBtn.onclick = () => handleQuickRefresh(refreshMetaBtn, 'meta', '메타 조합');
 
@@ -4571,6 +4991,9 @@
       case 'meta':
         main.innerHTML = renderMeta();
         break;
+      case 'finder':
+        main.innerHTML = window.TFTDeckFinder.render(state.comps);
+        break;
       case 'champions':
         main.innerHTML = window.TFTChampions.render();
         break;
@@ -4590,6 +5013,7 @@
     }
     bindTabEvents();
     if (state.tab === 'champions') window.TFTChampions.bind(render);
+    if (state.tab === 'finder') window.TFTDeckFinder.bind(openCompDetail);
 
     /* 개발자 모드 전용 바인딩 (새 덱 추가, 챔피언·시너지 수정) */
     const addCompBtn = document.getElementById('addCompBtn');
