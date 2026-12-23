@@ -1,33 +1,33 @@
-/* 한국 서버 누적 Riot API 메타 & 아이템 Delta (2026. 12. 24. 오전 4:58:38 KST · 총 7624보드) */
+/* 한국 서버 누적 Riot API 메타 & 아이템 Delta (2026. 12. 24. 오전 5:57:36 KST · 총 8536보드) */
 window.TFT_LIVE_META = {
-  "updatedAt": "2026. 12. 24. 오전 4:58:38 KST",
+  "updatedAt": "2026. 12. 24. 오전 5:57:36 KST",
   "source": "riot_api_kr",
   "patch": "19.2b",
   "gamePatch": "",
-  "totalMatches": 1008,
-  "totalBoards": 7624,
+  "totalMatches": 1127,
+  "totalBoards": 8536,
   "tierSamples": {
-    "CHALLENGER": 728,
-    "GRANDMASTER": 800,
-    "MASTER": 808,
-    "DIAMOND": 808,
-    "EMERALD": 792,
-    "PLATINUM": 776,
-    "GOLD": 808,
-    "SILVER": 752,
-    "BRONZE": 712,
-    "IRON": 640
+    "CHALLENGER": 816,
+    "GRANDMASTER": 896,
+    "MASTER": 904,
+    "DIAMOND": 904,
+    "EMERALD": 888,
+    "PLATINUM": 872,
+    "GOLD": 904,
+    "SILVER": 840,
+    "BRONZE": 800,
+    "IRON": 712
   },
   "itemStats": {
     "Component_NeedlesslyLargeRod": {
-      "games": 413,
-      "sumPlace": 1962,
-      "top4Count": 196,
-      "winCount": 39,
-      "avgPlace": 4.75,
-      "expectedPlace": 4.64,
-      "delta": 0.105,
-      "rawDelta": 0.109,
+      "games": 476,
+      "sumPlace": 2278,
+      "top4Count": 221,
+      "winCount": 46,
+      "avgPlace": 4.79,
+      "expectedPlace": 4.67,
+      "delta": 0.11,
+      "rawDelta": 0.113,
       "topChamps": [
         "알룬",
         "트위스티드 페이트",
@@ -35,14 +35,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "황혼의 방패": {
-      "games": 33,
-      "sumPlace": 160,
-      "top4Count": 12,
+      "games": 34,
+      "sumPlace": 164,
+      "top4Count": 13,
       "winCount": 3,
-      "avgPlace": 4.85,
-      "expectedPlace": 4.71,
-      "delta": 0.098,
-      "rawDelta": 0.142,
+      "avgPlace": 4.82,
+      "expectedPlace": 4.67,
+      "delta": 0.104,
+      "rawDelta": 0.151,
       "topChamps": [
         "레오나",
         "요릭",
@@ -50,14 +50,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "Item_Artifact_TalismanOfAscension": {
-      "games": 36,
-      "sumPlace": 168,
-      "top4Count": 17,
+      "games": 44,
+      "sumPlace": 203,
+      "top4Count": 22,
       "winCount": 4,
-      "avgPlace": 4.67,
-      "expectedPlace": 4.97,
-      "delta": -0.215,
-      "rawDelta": -0.304,
+      "avgPlace": 4.61,
+      "expectedPlace": 4.89,
+      "delta": -0.203,
+      "rawDelta": -0.272,
       "topChamps": [
         "레넥톤",
         "나서스",
@@ -65,14 +65,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "TacticiansCrown": {
-      "games": 200,
-      "sumPlace": 794,
-      "top4Count": 119,
-      "winCount": 46,
-      "avgPlace": 3.97,
-      "expectedPlace": 4.33,
-      "delta": -0.339,
-      "rawDelta": -0.365,
+      "games": 215,
+      "sumPlace": 842,
+      "top4Count": 132,
+      "winCount": 48,
+      "avgPlace": 3.92,
+      "expectedPlace": 4.34,
+      "delta": -0.401,
+      "rawDelta": -0.429,
       "topChamps": [
         "루시안",
         "나르",
@@ -80,14 +80,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 최후의 속삭임": {
-      "games": 22,
-      "sumPlace": 90,
-      "top4Count": 12,
+      "games": 27,
+      "sumPlace": 109,
+      "top4Count": 15,
       "winCount": 5,
-      "avgPlace": 4.09,
-      "expectedPlace": 4.4,
-      "delta": -0.182,
-      "rawDelta": -0.306,
+      "avgPlace": 4.04,
+      "expectedPlace": 4.56,
+      "delta": -0.336,
+      "rawDelta": -0.523,
       "topChamps": [
         "베인",
         "카이사",
@@ -101,8 +101,8 @@ window.TFT_LIVE_META = {
       "winCount": 12,
       "avgPlace": 4.37,
       "expectedPlace": 4.03,
-      "delta": 0.292,
-      "rawDelta": 0.34,
+      "delta": 0.289,
+      "rawDelta": 0.336,
       "topChamps": [
         "레오나",
         "문도 박사",
@@ -110,33 +110,33 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 라바돈의 죽음모자": {
-      "games": 43,
-      "sumPlace": 208,
-      "top4Count": 19,
-      "winCount": 5,
-      "avgPlace": 4.84,
-      "expectedPlace": 4.73,
-      "delta": 0.082,
-      "rawDelta": 0.111,
+      "games": 48,
+      "sumPlace": 227,
+      "top4Count": 22,
+      "winCount": 6,
+      "avgPlace": 4.73,
+      "expectedPlace": 4.7,
+      "delta": 0.02,
+      "rawDelta": 0.026,
       "topChamps": [
         "아리",
         "이블린",
-        "오로라"
+        "말자하"
       ]
     },
     "죽음의 검": {
-      "games": 1554,
-      "sumPlace": 6315,
-      "top4Count": 895,
-      "winCount": 245,
-      "avgPlace": 4.06,
+      "games": 1741,
+      "sumPlace": 7102,
+      "top4Count": 996,
+      "winCount": 269,
+      "avgPlace": 4.08,
       "expectedPlace": 4.37,
-      "delta": -0.302,
-      "rawDelta": -0.305,
+      "delta": -0.287,
+      "rawDelta": -0.289,
       "topChamps": [
         "진",
         "베인",
-        "애쉬"
+        "징크스"
       ]
     },
     "ProtectorsVow": {
@@ -155,14 +155,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "Artifact_DeathsDefiance": {
-      "games": 25,
-      "sumPlace": 112,
-      "top4Count": 14,
+      "games": 29,
+      "sumPlace": 137,
+      "top4Count": 15,
       "winCount": 4,
-      "avgPlace": 4.48,
-      "expectedPlace": 4.61,
-      "delta": -0.08,
-      "rawDelta": -0.128,
+      "avgPlace": 4.72,
+      "expectedPlace": 4.52,
+      "delta": 0.132,
+      "rawDelta": 0.2,
       "topChamps": [
         "그레이브즈",
         "요네",
@@ -170,14 +170,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "황금 징수의 총": {
-      "games": 225,
-      "sumPlace": 895,
-      "top4Count": 138,
-      "winCount": 44,
-      "avgPlace": 3.98,
-      "expectedPlace": 4.4,
-      "delta": -0.399,
-      "rawDelta": -0.426,
+      "games": 263,
+      "sumPlace": 1062,
+      "top4Count": 158,
+      "winCount": 47,
+      "avgPlace": 4.04,
+      "expectedPlace": 4.43,
+      "delta": -0.372,
+      "rawDelta": -0.393,
       "topChamps": [
         "키아나",
         "진",
@@ -185,29 +185,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 무한의 대검": {
-      "games": 66,
-      "sumPlace": 298,
-      "top4Count": 36,
+      "games": 72,
+      "sumPlace": 334,
+      "top4Count": 37,
       "winCount": 10,
-      "avgPlace": 4.52,
-      "expectedPlace": 4.5,
-      "delta": 0.009,
-      "rawDelta": 0.011,
+      "avgPlace": 4.64,
+      "expectedPlace": 4.47,
+      "delta": 0.137,
+      "rawDelta": 0.166,
       "topChamps": [
         "진",
         "자야",
-        "드레이븐"
+        "징크스"
       ]
     },
     "선체분쇄자": {
-      "games": 39,
-      "sumPlace": 176,
-      "top4Count": 19,
-      "winCount": 3,
-      "avgPlace": 4.51,
-      "expectedPlace": 4.59,
-      "delta": -0.053,
-      "rawDelta": -0.073,
+      "games": 41,
+      "sumPlace": 181,
+      "top4Count": 21,
+      "winCount": 4,
+      "avgPlace": 4.41,
+      "expectedPlace": 4.5,
+      "delta": -0.065,
+      "rawDelta": -0.089,
       "topChamps": [
         "브라움",
         "요릭",
@@ -215,14 +215,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "SteadfastHeartRadiant": {
-      "games": 11,
-      "sumPlace": 60,
-      "top4Count": 4,
-      "winCount": 1,
-      "avgPlace": 5.45,
-      "expectedPlace": 4.67,
-      "delta": 0.332,
-      "rawDelta": 0.785,
+      "games": 14,
+      "sumPlace": 70,
+      "top4Count": 6,
+      "winCount": 2,
+      "avgPlace": 5,
+      "expectedPlace": 4.62,
+      "delta": 0.184,
+      "rawDelta": 0.38,
       "topChamps": [
         "요네",
         "레오나",
@@ -230,14 +230,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "은빛 여명": {
-      "games": 45,
-      "sumPlace": 207,
-      "top4Count": 20,
+      "games": 47,
+      "sumPlace": 215,
+      "top4Count": 21,
       "winCount": 5,
-      "avgPlace": 4.6,
-      "expectedPlace": 5.2,
-      "delta": -0.449,
-      "rawDelta": -0.599,
+      "avgPlace": 4.57,
+      "expectedPlace": 5.22,
+      "delta": -0.493,
+      "rawDelta": -0.65,
       "topChamps": [
         "키아나",
         "세나",
@@ -245,14 +245,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "지옥불 손도끼": {
-      "games": 36,
-      "sumPlace": 160,
-      "top4Count": 21,
+      "games": 40,
+      "sumPlace": 174,
+      "top4Count": 24,
       "winCount": 2,
-      "avgPlace": 4.44,
-      "expectedPlace": 4.5,
-      "delta": -0.04,
-      "rawDelta": -0.056,
+      "avgPlace": 4.35,
+      "expectedPlace": 4.42,
+      "delta": -0.049,
+      "rawDelta": -0.068,
       "topChamps": [
         "그레이브즈",
         "모데카이저",
@@ -266,7 +266,7 @@ window.TFT_LIVE_META = {
       "winCount": 146,
       "avgPlace": 3.97,
       "expectedPlace": 4.4,
-      "delta": -0.419,
+      "delta": -0.418,
       "rawDelta": -0.426,
       "topChamps": [
         "키아나",
@@ -275,14 +275,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "VoidStaffRadiant": {
-      "games": 18,
-      "sumPlace": 71,
-      "top4Count": 11,
-      "winCount": 5,
-      "avgPlace": 3.94,
-      "expectedPlace": 4.56,
-      "delta": -0.336,
-      "rawDelta": -0.616,
+      "games": 19,
+      "sumPlace": 72,
+      "top4Count": 12,
+      "winCount": 6,
+      "avgPlace": 3.79,
+      "expectedPlace": 4.51,
+      "delta": -0.405,
+      "rawDelta": -0.725,
       "topChamps": [
         "세라핀",
         "유미",
@@ -290,18 +290,18 @@ window.TFT_LIVE_META = {
       ]
     },
     "루덴의 폭풍": {
-      "games": 36,
-      "sumPlace": 146,
+      "games": 38,
+      "sumPlace": 158,
       "top4Count": 20,
       "winCount": 5,
-      "avgPlace": 4.06,
-      "expectedPlace": 4.58,
-      "delta": -0.372,
-      "rawDelta": -0.527,
+      "avgPlace": 4.16,
+      "expectedPlace": 4.53,
+      "delta": -0.269,
+      "rawDelta": -0.375,
       "topChamps": [
         "아리",
-        "세라핀",
-        "유미"
+        "유미",
+        "세라핀"
       ]
     },
     "KDA19_Emblem": {
@@ -311,8 +311,8 @@ window.TFT_LIVE_META = {
       "winCount": 15,
       "avgPlace": 4.05,
       "expectedPlace": 4.48,
-      "delta": -0.369,
-      "rawDelta": -0.433,
+      "delta": -0.368,
+      "rawDelta": -0.432,
       "topChamps": [
         "세라핀",
         "키아나",
@@ -320,14 +320,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 대천사의 지팡이": {
-      "games": 16,
-      "sumPlace": 64,
-      "top4Count": 8,
-      "winCount": 1,
-      "avgPlace": 4,
-      "expectedPlace": 4.47,
-      "delta": -0.242,
-      "rawDelta": -0.469,
+      "games": 18,
+      "sumPlace": 71,
+      "top4Count": 9,
+      "winCount": 2,
+      "avgPlace": 3.94,
+      "expectedPlace": 4.46,
+      "delta": -0.282,
+      "rawDelta": -0.517,
       "topChamps": [
         "나서스",
         "아리",
@@ -335,29 +335,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "금지된 우상": {
-      "games": 21,
-      "sumPlace": 78,
-      "top4Count": 13,
+      "games": 25,
+      "sumPlace": 100,
+      "top4Count": 15,
       "winCount": 3,
-      "avgPlace": 3.71,
-      "expectedPlace": 4.55,
-      "delta": -0.487,
-      "rawDelta": -0.835,
+      "avgPlace": 4,
+      "expectedPlace": 4.5,
+      "delta": -0.311,
+      "rawDelta": -0.498,
       "topChamps": [
         "쉬바나",
-        "크산테",
-        "브라움"
+        "브라움",
+        "크산테"
       ]
     },
     "최후의 속삭임": {
-      "games": 2376,
-      "sumPlace": 10285,
-      "top4Count": 1250,
-      "winCount": 337,
+      "games": 2665,
+      "sumPlace": 11551,
+      "top4Count": 1402,
+      "winCount": 375,
       "avgPlace": 4.33,
-      "expectedPlace": 4.3,
-      "delta": 0.028,
-      "rawDelta": 0.028,
+      "expectedPlace": 4.31,
+      "delta": 0.027,
+      "rawDelta": 0.027,
       "topChamps": [
         "진",
         "베인",
@@ -365,14 +365,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "도적의 장갑": {
-      "games": 2533,
-      "sumPlace": 9823,
-      "top4Count": 1568,
-      "winCount": 449,
-      "avgPlace": 3.88,
-      "expectedPlace": 4.25,
-      "delta": -0.373,
-      "rawDelta": -0.376,
+      "games": 2833,
+      "sumPlace": 11020,
+      "top4Count": 1751,
+      "winCount": 497,
+      "avgPlace": 3.89,
+      "expectedPlace": 4.26,
+      "delta": -0.37,
+      "rawDelta": -0.372,
       "topChamps": [
         "크산테",
         "레오나",
@@ -380,14 +380,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "지크의 전령": {
-      "games": 13,
-      "sumPlace": 69,
+      "games": 14,
+      "sumPlace": 74,
       "top4Count": 5,
       "winCount": 1,
-      "avgPlace": 5.31,
-      "expectedPlace": 4.72,
-      "delta": 0.271,
-      "rawDelta": 0.583,
+      "avgPlace": 5.29,
+      "expectedPlace": 4.81,
+      "delta": 0.228,
+      "rawDelta": 0.473,
       "topChamps": [
         "올라프",
         "룰루",
@@ -395,14 +395,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "새벽심장": {
-      "games": 89,
-      "sumPlace": 356,
-      "top4Count": 50,
+      "games": 95,
+      "sumPlace": 377,
+      "top4Count": 55,
       "winCount": 18,
-      "avgPlace": 4,
-      "expectedPlace": 4.31,
-      "delta": -0.268,
-      "rawDelta": -0.313,
+      "avgPlace": 3.97,
+      "expectedPlace": 4.34,
+      "delta": -0.322,
+      "rawDelta": -0.372,
       "topChamps": [
         "아리",
         "잭스",
@@ -410,14 +410,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "Component_TearOfTheGoddess": {
-      "games": 336,
-      "sumPlace": 1617,
-      "top4Count": 146,
-      "winCount": 28,
-      "avgPlace": 4.81,
-      "expectedPlace": 4.75,
-      "delta": 0.061,
-      "rawDelta": 0.063,
+      "games": 380,
+      "sumPlace": 1842,
+      "top4Count": 163,
+      "winCount": 30,
+      "avgPlace": 4.85,
+      "expectedPlace": 4.77,
+      "delta": 0.073,
+      "rawDelta": 0.076,
       "topChamps": [
         "멜",
         "오로라",
@@ -446,8 +446,8 @@ window.TFT_LIVE_META = {
       "winCount": 95,
       "avgPlace": 4.1,
       "expectedPlace": 4.46,
-      "delta": -0.355,
-      "rawDelta": -0.363,
+      "delta": -0.354,
+      "rawDelta": -0.362,
       "topChamps": [
         "레오나",
         "스웨인",
@@ -455,18 +455,18 @@ window.TFT_LIVE_META = {
       ]
     },
     "대천사의 지팡이": {
-      "games": 1176,
-      "sumPlace": 4681,
-      "top4Count": 708,
-      "winCount": 171,
+      "games": 1304,
+      "sumPlace": 5186,
+      "top4Count": 790,
+      "winCount": 189,
       "avgPlace": 3.98,
       "expectedPlace": 4.45,
-      "delta": -0.463,
-      "rawDelta": -0.469,
+      "delta": -0.472,
+      "rawDelta": -0.477,
       "topChamps": [
-        "아리",
+        "룰루",
         "레나타 글라스크",
-        "룰루"
+        "아리"
       ]
     },
     "NashorsTooth": {
@@ -476,8 +476,8 @@ window.TFT_LIVE_META = {
       "winCount": 85,
       "avgPlace": 3.91,
       "expectedPlace": 4.47,
-      "delta": -0.543,
-      "rawDelta": -0.559,
+      "delta": -0.542,
+      "rawDelta": -0.558,
       "topChamps": [
         "이블린",
         "아리",
@@ -500,29 +500,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 모렐로노미콘": {
-      "games": 15,
-      "sumPlace": 74,
+      "games": 16,
+      "sumPlace": 82,
       "top4Count": 4,
       "winCount": 2,
-      "avgPlace": 4.93,
-      "expectedPlace": 4.46,
-      "delta": 0.238,
-      "rawDelta": 0.476,
+      "avgPlace": 5.13,
+      "expectedPlace": 4.5,
+      "delta": 0.324,
+      "rawDelta": 0.627,
       "topChamps": [
-        "요네",
         "유미",
+        "요네",
         "세라핀"
       ]
     },
     "카파 주스": {
-      "games": 6,
-      "sumPlace": 24,
-      "top4Count": 4,
+      "games": 8,
+      "sumPlace": 30,
+      "top4Count": 6,
       "winCount": 0,
-      "avgPlace": 4,
-      "expectedPlace": 4.78,
-      "delta": -0.222,
-      "rawDelta": -0.778,
+      "avgPlace": 3.75,
+      "expectedPlace": 4.68,
+      "delta": -0.324,
+      "rawDelta": -0.931,
       "topChamps": [
         "드레이븐",
         "키아나",
@@ -530,14 +530,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "Manager19_Emblem": {
-      "games": 195,
-      "sumPlace": 662,
-      "top4Count": 139,
-      "winCount": 50,
-      "avgPlace": 3.39,
+      "games": 222,
+      "sumPlace": 748,
+      "top4Count": 159,
+      "winCount": 60,
+      "avgPlace": 3.37,
       "expectedPlace": 3.6,
-      "delta": -0.19,
-      "rawDelta": -0.204,
+      "delta": -0.217,
+      "rawDelta": -0.232,
       "topChamps": [
         "크산테",
         "유미",
@@ -545,14 +545,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "추적자의 팔목 보호대": {
-      "games": 40,
-      "sumPlace": 208,
-      "top4Count": 16,
+      "games": 42,
+      "sumPlace": 217,
+      "top4Count": 17,
       "winCount": 2,
-      "avgPlace": 5.2,
-      "expectedPlace": 5.07,
-      "delta": 0.091,
-      "rawDelta": 0.126,
+      "avgPlace": 5.17,
+      "expectedPlace": 5.09,
+      "delta": 0.055,
+      "rawDelta": 0.074,
       "topChamps": [
         "잭스",
         "이블린",
@@ -566,8 +566,8 @@ window.TFT_LIVE_META = {
       "winCount": 7,
       "avgPlace": 4.26,
       "expectedPlace": 4.04,
-      "delta": 0.185,
-      "rawDelta": 0.219,
+      "delta": 0.182,
+      "rawDelta": 0.215,
       "topChamps": [
         "로크",
         "니달리",
@@ -575,14 +575,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "Component_GiantsBelt": {
-      "games": 519,
-      "sumPlace": 2605,
-      "top4Count": 218,
-      "winCount": 43,
-      "avgPlace": 5.02,
-      "expectedPlace": 4.75,
-      "delta": 0.26,
-      "rawDelta": 0.268,
+      "games": 583,
+      "sumPlace": 2916,
+      "top4Count": 244,
+      "winCount": 47,
+      "avgPlace": 5,
+      "expectedPlace": 4.77,
+      "delta": 0.228,
+      "rawDelta": 0.234,
       "topChamps": [
         "크산테",
         "갈리오",
@@ -590,14 +590,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 스테락의 도전": {
-      "games": 20,
-      "sumPlace": 84,
+      "games": 21,
+      "sumPlace": 91,
       "top4Count": 11,
       "winCount": 2,
-      "avgPlace": 4.2,
-      "expectedPlace": 4.71,
-      "delta": -0.293,
-      "rawDelta": -0.512,
+      "avgPlace": 4.33,
+      "expectedPlace": 4.77,
+      "delta": -0.255,
+      "rawDelta": -0.438,
       "topChamps": [
         "그레이브즈",
         "가렌",
@@ -605,29 +605,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "마나자네": {
-      "games": 62,
-      "sumPlace": 276,
-      "top4Count": 30,
+      "games": 70,
+      "sumPlace": 319,
+      "top4Count": 32,
       "winCount": 10,
-      "avgPlace": 4.45,
-      "expectedPlace": 4.68,
-      "delta": -0.182,
-      "rawDelta": -0.226,
+      "avgPlace": 4.56,
+      "expectedPlace": 4.71,
+      "delta": -0.128,
+      "rawDelta": -0.155,
       "topChamps": [
-        "이블린",
         "아리",
+        "이블린",
         "멜"
       ]
     },
     "Component_RecurveBow": {
-      "games": 444,
-      "sumPlace": 2060,
-      "top4Count": 212,
-      "winCount": 51,
-      "avgPlace": 4.64,
-      "expectedPlace": 4.71,
-      "delta": -0.064,
-      "rawDelta": -0.066,
+      "games": 496,
+      "sumPlace": 2295,
+      "top4Count": 239,
+      "winCount": 60,
+      "avgPlace": 4.63,
+      "expectedPlace": 4.7,
+      "delta": -0.074,
+      "rawDelta": -0.076,
       "topChamps": [
         "멜",
         "트위스티드 페이트",
@@ -635,14 +635,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "보석 건틀릿": {
-      "games": 3553,
-      "sumPlace": 14854,
-      "top4Count": 2009,
-      "winCount": 502,
-      "avgPlace": 4.18,
+      "games": 3977,
+      "sumPlace": 16649,
+      "top4Count": 2242,
+      "winCount": 570,
+      "avgPlace": 4.19,
       "expectedPlace": 4.32,
-      "delta": -0.14,
-      "rawDelta": -0.141,
+      "delta": -0.136,
+      "rawDelta": -0.137,
       "topChamps": [
         "아리",
         "케일",
@@ -650,18 +650,18 @@ window.TFT_LIVE_META = {
       ]
     },
     "TacticiansCape": {
-      "games": 93,
-      "sumPlace": 373,
-      "top4Count": 53,
-      "winCount": 15,
-      "avgPlace": 4.01,
-      "expectedPlace": 4.53,
-      "delta": -0.447,
-      "rawDelta": -0.52,
+      "games": 103,
+      "sumPlace": 410,
+      "top4Count": 59,
+      "winCount": 17,
+      "avgPlace": 3.98,
+      "expectedPlace": 4.56,
+      "delta": -0.502,
+      "rawDelta": -0.575,
       "topChamps": [
-        "크산테",
         "나르",
-        "루시안"
+        "크산테",
+        "에코"
       ]
     },
     "Jazz19_Emblem": {
@@ -671,8 +671,8 @@ window.TFT_LIVE_META = {
       "winCount": 1,
       "avgPlace": 4.5,
       "expectedPlace": 4.35,
-      "delta": 0.112,
-      "rawDelta": 0.149,
+      "delta": 0.111,
+      "rawDelta": 0.147,
       "topChamps": [
         "멜",
         "크산테",
@@ -680,13 +680,13 @@ window.TFT_LIVE_META = {
       ]
     },
     "태양불꽃 망토": {
-      "games": 2680,
-      "sumPlace": 10836,
-      "top4Count": 1570,
-      "winCount": 403,
-      "avgPlace": 4.04,
-      "expectedPlace": 4.34,
-      "delta": -0.296,
+      "games": 3094,
+      "sumPlace": 12554,
+      "top4Count": 1804,
+      "winCount": 461,
+      "avgPlace": 4.06,
+      "expectedPlace": 4.36,
+      "delta": -0.297,
       "rawDelta": -0.298,
       "topChamps": [
         "멜",
@@ -695,14 +695,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "불굴": {
-      "games": 58,
-      "sumPlace": 277,
-      "top4Count": 28,
-      "winCount": 6,
-      "avgPlace": 4.78,
-      "expectedPlace": 4.64,
-      "delta": 0.11,
-      "rawDelta": 0.138,
+      "games": 70,
+      "sumPlace": 335,
+      "top4Count": 34,
+      "winCount": 7,
+      "avgPlace": 4.79,
+      "expectedPlace": 4.67,
+      "delta": 0.096,
+      "rawDelta": 0.116,
       "topChamps": [
         "요릭",
         "레오나",
@@ -710,14 +710,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "가고일 돌갑옷": {
-      "games": 6451,
-      "sumPlace": 27854,
-      "top4Count": 3452,
-      "winCount": 857,
-      "avgPlace": 4.32,
-      "expectedPlace": 4.37,
-      "delta": -0.055,
-      "rawDelta": -0.055,
+      "games": 7254,
+      "sumPlace": 31443,
+      "top4Count": 3860,
+      "winCount": 951,
+      "avgPlace": 4.33,
+      "expectedPlace": 4.38,
+      "delta": -0.041,
+      "rawDelta": -0.041,
       "topChamps": [
         "요릭",
         "가렌",
@@ -725,18 +725,18 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 구인수의 격노검": {
-      "games": 82,
-      "sumPlace": 374,
-      "top4Count": 41,
-      "winCount": 7,
-      "avgPlace": 4.56,
-      "expectedPlace": 4.34,
-      "delta": 0.183,
-      "rawDelta": 0.216,
+      "games": 84,
+      "sumPlace": 378,
+      "top4Count": 43,
+      "winCount": 8,
+      "avgPlace": 4.5,
+      "expectedPlace": 4.36,
+      "delta": 0.121,
+      "rawDelta": 0.143,
       "topChamps": [
         "베인",
         "징크스",
-        "카이사"
+        "케일"
       ]
     },
     "RedBuffRadiant": {
@@ -746,8 +746,8 @@ window.TFT_LIVE_META = {
       "winCount": 2,
       "avgPlace": 4.75,
       "expectedPlace": 4.67,
-      "delta": 0.04,
-      "rawDelta": 0.077,
+      "delta": 0.042,
+      "rawDelta": 0.081,
       "topChamps": [
         "카이사",
         "파이크",
@@ -760,9 +760,9 @@ window.TFT_LIVE_META = {
       "top4Count": 32,
       "winCount": 7,
       "avgPlace": 4.32,
-      "expectedPlace": 4.07,
-      "delta": 0.198,
-      "rawDelta": 0.248,
+      "expectedPlace": 4.08,
+      "delta": 0.196,
+      "rawDelta": 0.246,
       "topChamps": [
         "미스 포츈",
         "레오나",
@@ -770,14 +770,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 거인 학살자": {
-      "games": 53,
-      "sumPlace": 219,
-      "top4Count": 31,
+      "games": 56,
+      "sumPlace": 235,
+      "top4Count": 32,
       "winCount": 8,
-      "avgPlace": 4.13,
-      "expectedPlace": 4.29,
-      "delta": -0.121,
-      "rawDelta": -0.156,
+      "avgPlace": 4.2,
+      "expectedPlace": 4.28,
+      "delta": -0.066,
+      "rawDelta": -0.084,
       "topChamps": [
         "징크스",
         "케일",
@@ -785,29 +785,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "Component_NegatronCloak": {
-      "games": 340,
-      "sumPlace": 1646,
-      "top4Count": 147,
-      "winCount": 30,
-      "avgPlace": 4.84,
-      "expectedPlace": 4.78,
-      "delta": 0.06,
-      "rawDelta": 0.062,
+      "games": 383,
+      "sumPlace": 1833,
+      "top4Count": 169,
+      "winCount": 38,
+      "avgPlace": 4.79,
+      "expectedPlace": 4.74,
+      "delta": 0.048,
+      "rawDelta": 0.049,
       "topChamps": [
         "레오나",
         "크산테",
-        "갈리오"
+        "스웨인"
       ]
     },
     "찬란한 정의의 손길": {
-      "games": 86,
-      "sumPlace": 322,
-      "top4Count": 51,
-      "winCount": 23,
-      "avgPlace": 3.74,
-      "expectedPlace": 4.7,
-      "delta": -0.814,
-      "rawDelta": -0.956,
+      "games": 92,
+      "sumPlace": 343,
+      "top4Count": 56,
+      "winCount": 24,
+      "avgPlace": 3.73,
+      "expectedPlace": 4.71,
+      "delta": -0.845,
+      "rawDelta": -0.983,
       "topChamps": [
         "키아나",
         "레넥톤",
@@ -815,14 +815,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "리치베인": {
-      "games": 51,
-      "sumPlace": 208,
-      "top4Count": 29,
+      "games": 56,
+      "sumPlace": 236,
+      "top4Count": 30,
       "winCount": 10,
-      "avgPlace": 4.08,
-      "expectedPlace": 4.78,
-      "delta": -0.54,
-      "rawDelta": -0.699,
+      "avgPlace": 4.21,
+      "expectedPlace": 4.74,
+      "delta": -0.417,
+      "rawDelta": -0.529,
       "topChamps": [
         "잭스",
         "유미",
@@ -835,9 +835,9 @@ window.TFT_LIVE_META = {
       "top4Count": 6,
       "winCount": 4,
       "avgPlace": 2.88,
-      "expectedPlace": 4.2,
-      "delta": -0.462,
-      "rawDelta": -1.328,
+      "expectedPlace": 4.21,
+      "delta": -0.463,
+      "rawDelta": -1.331,
       "topChamps": [
         "문도 박사",
         "쓰레쉬",
@@ -845,18 +845,18 @@ window.TFT_LIVE_META = {
       ]
     },
     "SpiritVisage_Radiant": {
-      "games": 40,
-      "sumPlace": 155,
-      "top4Count": 24,
-      "winCount": 8,
-      "avgPlace": 3.88,
-      "expectedPlace": 4.36,
-      "delta": -0.352,
-      "rawDelta": -0.484,
+      "games": 42,
+      "sumPlace": 158,
+      "top4Count": 26,
+      "winCount": 9,
+      "avgPlace": 3.76,
+      "expectedPlace": 4.38,
+      "delta": -0.457,
+      "rawDelta": -0.621,
       "topChamps": [
         "쓰레쉬",
         "아무무",
-        "요릭"
+        "나서스"
       ]
     },
     "IllBeats19_Emblem": {
@@ -866,8 +866,8 @@ window.TFT_LIVE_META = {
       "winCount": 13,
       "avgPlace": 4.45,
       "expectedPlace": 4.51,
-      "delta": -0.054,
-      "rawDelta": -0.063,
+      "delta": -0.053,
+      "rawDelta": -0.061,
       "topChamps": [
         "카이사",
         "갈리오",
@@ -875,14 +875,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "ProtectorsVowRadiant": {
-      "games": 20,
-      "sumPlace": 84,
+      "games": 22,
+      "sumPlace": 97,
       "top4Count": 12,
       "winCount": 6,
-      "avgPlace": 4.2,
-      "expectedPlace": 4.14,
-      "delta": 0.035,
-      "rawDelta": 0.06,
+      "avgPlace": 4.41,
+      "expectedPlace": 4.31,
+      "delta": 0.061,
+      "rawDelta": 0.103,
       "topChamps": [
         "가렌",
         "파이크",
@@ -890,14 +890,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "EdgeOfNightRadiant": {
-      "games": 28,
-      "sumPlace": 101,
-      "top4Count": 20,
-      "winCount": 5,
-      "avgPlace": 3.61,
-      "expectedPlace": 4.37,
-      "delta": -0.494,
-      "rawDelta": -0.758,
+      "games": 31,
+      "sumPlace": 114,
+      "top4Count": 21,
+      "winCount": 6,
+      "avgPlace": 3.68,
+      "expectedPlace": 4.35,
+      "delta": -0.451,
+      "rawDelta": -0.669,
       "topChamps": [
         "모데카이저",
         "키아나",
@@ -905,14 +905,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "푸른 파수꾼": {
-      "games": 1493,
-      "sumPlace": 5960,
-      "top4Count": 883,
-      "winCount": 259,
-      "avgPlace": 3.99,
-      "expectedPlace": 4.31,
-      "delta": -0.31,
-      "rawDelta": -0.313,
+      "games": 1677,
+      "sumPlace": 6710,
+      "top4Count": 987,
+      "winCount": 291,
+      "avgPlace": 4,
+      "expectedPlace": 4.3,
+      "delta": -0.3,
+      "rawDelta": -0.303,
       "topChamps": [
         "블라디미르",
         "멜",
@@ -920,14 +920,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "KrakensFury_Radiant": {
-      "games": 25,
-      "sumPlace": 117,
-      "top4Count": 12,
-      "winCount": 4,
-      "avgPlace": 4.68,
-      "expectedPlace": 4.17,
-      "delta": 0.318,
-      "rawDelta": 0.509,
+      "games": 26,
+      "sumPlace": 118,
+      "top4Count": 13,
+      "winCount": 5,
+      "avgPlace": 4.54,
+      "expectedPlace": 4.15,
+      "delta": 0.244,
+      "rawDelta": 0.385,
       "topChamps": [
         "베인",
         "징크스",
@@ -935,18 +935,18 @@ window.TFT_LIVE_META = {
       ]
     },
     "Component_SparringGloves": {
-      "games": 304,
-      "sumPlace": 1393,
-      "top4Count": 148,
-      "winCount": 36,
-      "avgPlace": 4.58,
+      "games": 336,
+      "sumPlace": 1542,
+      "top4Count": 168,
+      "winCount": 38,
+      "avgPlace": 4.59,
       "expectedPlace": 4.76,
-      "delta": -0.17,
-      "rawDelta": -0.178,
+      "delta": -0.162,
+      "rawDelta": -0.169,
       "topChamps": [
         "그레이브즈",
         "파이크",
-        "스미치"
+        "베인"
       ]
     },
     "Frontman19_Emblem": {
@@ -957,7 +957,7 @@ window.TFT_LIVE_META = {
       "avgPlace": 4.45,
       "expectedPlace": 4.25,
       "delta": 0.165,
-      "rawDelta": 0.203,
+      "rawDelta": 0.202,
       "topChamps": [
         "레오나",
         "가렌",
@@ -965,32 +965,32 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 수은": {
-      "games": 6,
-      "sumPlace": 31,
-      "top4Count": 3,
+      "games": 7,
+      "sumPlace": 34,
+      "top4Count": 4,
       "winCount": 0,
-      "avgPlace": 5.17,
-      "expectedPlace": 5.45,
-      "delta": -0.082,
-      "rawDelta": -0.286,
+      "avgPlace": 4.86,
+      "expectedPlace": 4.98,
+      "delta": -0.039,
+      "rawDelta": -0.123,
       "topChamps": [
-        "릴리아",
         "로크",
+        "릴리아",
         "모데카이저"
       ]
     },
     "TacticiansShield": {
-      "games": 24,
-      "sumPlace": 94,
-      "top4Count": 14,
-      "winCount": 5,
-      "avgPlace": 3.92,
-      "expectedPlace": 4.57,
-      "delta": -0.404,
-      "rawDelta": -0.657,
+      "games": 26,
+      "sumPlace": 96,
+      "top4Count": 16,
+      "winCount": 7,
+      "avgPlace": 3.69,
+      "expectedPlace": 4.59,
+      "delta": -0.57,
+      "rawDelta": -0.9,
       "topChamps": [
-        "세트",
         "올라프",
+        "세트",
         "나르"
       ]
     },
@@ -1000,9 +1000,9 @@ window.TFT_LIVE_META = {
       "top4Count": 2,
       "winCount": 1,
       "avgPlace": 1.5,
-      "expectedPlace": 2.92,
-      "delta": -0.167,
-      "rawDelta": -1.422,
+      "expectedPlace": 2.93,
+      "delta": -0.168,
+      "rawDelta": -1.428,
       "topChamps": [
         "바드",
         "제리"
@@ -1015,8 +1015,8 @@ window.TFT_LIVE_META = {
       "winCount": 18,
       "avgPlace": 3.84,
       "expectedPlace": 3.85,
-      "delta": -0.014,
-      "rawDelta": -0.016,
+      "delta": -0.017,
+      "rawDelta": -0.019,
       "topChamps": [
         "스미치",
         "진",
@@ -1024,29 +1024,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "ZZRotPortal": {
-      "games": 34,
-      "sumPlace": 156,
-      "top4Count": 17,
-      "winCount": 1,
-      "avgPlace": 4.59,
-      "expectedPlace": 4.76,
-      "delta": -0.122,
-      "rawDelta": -0.176,
+      "games": 44,
+      "sumPlace": 200,
+      "top4Count": 23,
+      "winCount": 3,
+      "avgPlace": 4.55,
+      "expectedPlace": 4.64,
+      "delta": -0.071,
+      "rawDelta": -0.095,
       "topChamps": [
         "레오나",
-        "타릭",
-        "스웨인"
+        "올라프",
+        "갈리오"
       ]
     },
     "모렐로노미콘": {
-      "games": 2663,
-      "sumPlace": 11208,
-      "top4Count": 1466,
-      "winCount": 403,
-      "avgPlace": 4.21,
-      "expectedPlace": 4.39,
-      "delta": -0.181,
-      "rawDelta": -0.182,
+      "games": 2964,
+      "sumPlace": 12458,
+      "top4Count": 1636,
+      "winCount": 447,
+      "avgPlace": 4.2,
+      "expectedPlace": 4.38,
+      "delta": -0.178,
+      "rawDelta": -0.179,
       "topChamps": [
         "세라핀",
         "멜",
@@ -1054,14 +1054,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 거인의 결의": {
-      "games": 26,
-      "sumPlace": 112,
+      "games": 28,
+      "sumPlace": 124,
       "top4Count": 14,
       "winCount": 1,
-      "avgPlace": 4.31,
-      "expectedPlace": 4.95,
-      "delta": -0.406,
-      "rawDelta": -0.641,
+      "avgPlace": 4.43,
+      "expectedPlace": 4.99,
+      "delta": -0.363,
+      "rawDelta": -0.558,
       "topChamps": [
         "잭스",
         "모데카이저",
@@ -1069,44 +1069,44 @@ window.TFT_LIVE_META = {
       ]
     },
     "덤불 조끼": {
-      "games": 761,
-      "sumPlace": 2837,
-      "top4Count": 490,
-      "winCount": 149,
-      "avgPlace": 3.73,
+      "games": 859,
+      "sumPlace": 3214,
+      "top4Count": 554,
+      "winCount": 169,
+      "avgPlace": 3.74,
       "expectedPlace": 4.26,
-      "delta": -0.521,
-      "rawDelta": -0.532,
+      "delta": -0.514,
+      "rawDelta": -0.523,
       "topChamps": [
-        "요릭",
         "레오나",
-        "가렌"
+        "요릭",
+        "크산테"
       ]
     },
     "Component_Spatula": {
-      "games": 13,
-      "sumPlace": 61,
-      "top4Count": 7,
+      "games": 17,
+      "sumPlace": 86,
+      "top4Count": 8,
       "winCount": 3,
-      "avgPlace": 4.69,
-      "expectedPlace": 4.41,
-      "delta": 0.13,
-      "rawDelta": 0.279,
+      "avgPlace": 5.06,
+      "expectedPlace": 4.75,
+      "delta": 0.166,
+      "rawDelta": 0.313,
       "topChamps": [
+        "알룬",
         "트위스티드 페이트",
-        "카밀",
-        "알룬"
+        "카밀"
       ]
     },
     "Bard19_UniqueItem": {
-      "games": 113,
-      "sumPlace": 641,
-      "top4Count": 31,
+      "games": 132,
+      "sumPlace": 755,
+      "top4Count": 35,
       "winCount": 8,
-      "avgPlace": 5.67,
+      "avgPlace": 5.72,
       "expectedPlace": 4.78,
-      "delta": 0.785,
-      "rawDelta": 0.889,
+      "delta": 0.845,
+      "rawDelta": 0.941,
       "topChamps": [
         "바드"
       ]
@@ -1118,8 +1118,8 @@ window.TFT_LIVE_META = {
       "winCount": 3,
       "avgPlace": 5.43,
       "expectedPlace": 5.16,
-      "delta": 0.154,
-      "rawDelta": 0.265,
+      "delta": 0.158,
+      "rawDelta": 0.27,
       "topChamps": [
         "신드라",
         "바이",
@@ -1127,18 +1127,18 @@ window.TFT_LIVE_META = {
       ]
     },
     "지평선의 초점": {
-      "games": 32,
-      "sumPlace": 138,
-      "top4Count": 18,
+      "games": 36,
+      "sumPlace": 158,
+      "top4Count": 20,
       "winCount": 4,
-      "avgPlace": 4.31,
-      "expectedPlace": 4.7,
-      "delta": -0.263,
-      "rawDelta": -0.386,
+      "avgPlace": 4.39,
+      "expectedPlace": 4.73,
+      "delta": -0.238,
+      "rawDelta": -0.336,
       "topChamps": [
         "아무무",
         "알리스타",
-        "내셔 남작"
+        "브라움"
       ]
     },
     "Swiftstriker19_Emblem": {
@@ -1148,8 +1148,8 @@ window.TFT_LIVE_META = {
       "winCount": 9,
       "avgPlace": 4.35,
       "expectedPlace": 4.38,
-      "delta": -0.027,
-      "rawDelta": -0.032,
+      "delta": -0.028,
+      "rawDelta": -0.033,
       "topChamps": [
         "멜",
         "모데카이저",
@@ -1164,7 +1164,7 @@ window.TFT_LIVE_META = {
       "avgPlace": 4.2,
       "expectedPlace": 4.35,
       "delta": -0.146,
-      "rawDelta": -0.147,
+      "rawDelta": -0.148,
       "topChamps": [
         "요릭",
         "자크",
@@ -1172,14 +1172,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 워모그의 갑옷": {
-      "games": 29,
-      "sumPlace": 113,
-      "top4Count": 16,
-      "winCount": 5,
-      "avgPlace": 3.9,
-      "expectedPlace": 4.55,
-      "delta": -0.429,
-      "rawDelta": -0.651,
+      "games": 32,
+      "sumPlace": 125,
+      "top4Count": 18,
+      "winCount": 6,
+      "avgPlace": 3.91,
+      "expectedPlace": 4.57,
+      "delta": -0.453,
+      "rawDelta": -0.665,
       "topChamps": [
         "쓰레쉬",
         "자크",
@@ -1187,48 +1187,48 @@ window.TFT_LIVE_META = {
       ]
     },
     "수은": {
-      "games": 576,
-      "sumPlace": 2245,
-      "top4Count": 361,
-      "winCount": 94,
-      "avgPlace": 3.9,
-      "expectedPlace": 4.17,
-      "delta": -0.266,
-      "rawDelta": -0.272,
+      "games": 636,
+      "sumPlace": 2473,
+      "top4Count": 398,
+      "winCount": 107,
+      "avgPlace": 3.89,
+      "expectedPlace": 4.18,
+      "delta": -0.285,
+      "rawDelta": -0.292,
       "topChamps": [
         "스미치",
         "바이",
-        "모데카이저"
+        "그레이브즈"
       ]
     },
     "생선대가리": {
-      "games": 50,
-      "sumPlace": 222,
-      "top4Count": 24,
-      "winCount": 5,
-      "avgPlace": 4.44,
-      "expectedPlace": 4.83,
-      "delta": -0.297,
-      "rawDelta": -0.386,
+      "games": 54,
+      "sumPlace": 238,
+      "top4Count": 27,
+      "winCount": 6,
+      "avgPlace": 4.41,
+      "expectedPlace": 4.82,
+      "delta": -0.322,
+      "rawDelta": -0.411,
       "topChamps": [
         "카이사",
-        "키아나",
-        "드레이븐"
+        "드레이븐",
+        "키아나"
       ]
     },
     "찬란한 용의 발톱": {
-      "games": 10,
-      "sumPlace": 56,
-      "top4Count": 4,
+      "games": 13,
+      "sumPlace": 76,
+      "top4Count": 5,
       "winCount": 0,
-      "avgPlace": 5.6,
+      "avgPlace": 5.85,
       "expectedPlace": 5.09,
-      "delta": 0.205,
-      "rawDelta": 0.513,
+      "delta": 0.352,
+      "rawDelta": 0.759,
       "topChamps": [
         "가렌",
-        "레오나",
-        "티버"
+        "자크",
+        "레오나"
       ]
     },
     "Juggernaut19_Emblem": {
@@ -1238,8 +1238,8 @@ window.TFT_LIVE_META = {
       "winCount": 10,
       "avgPlace": 3.89,
       "expectedPlace": 4.19,
-      "delta": -0.243,
-      "rawDelta": -0.3,
+      "delta": -0.244,
+      "rawDelta": -0.302,
       "topChamps": [
         "그레이브즈",
         "갈리오",
@@ -1253,8 +1253,8 @@ window.TFT_LIVE_META = {
       "winCount": 96,
       "avgPlace": 4.06,
       "expectedPlace": 4.22,
-      "delta": -0.16,
-      "rawDelta": -0.164,
+      "delta": -0.161,
+      "rawDelta": -0.165,
       "topChamps": [
         "베인",
         "카이사",
@@ -1268,8 +1268,8 @@ window.TFT_LIVE_META = {
       "winCount": 189,
       "avgPlace": 4.14,
       "expectedPlace": 4.35,
-      "delta": -0.21,
-      "rawDelta": -0.212,
+      "delta": -0.211,
+      "rawDelta": -0.213,
       "topChamps": [
         "세라핀",
         "멜",
@@ -1277,29 +1277,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 크라운가드": {
-      "games": 23,
-      "sumPlace": 115,
-      "top4Count": 9,
-      "winCount": 2,
-      "avgPlace": 5,
-      "expectedPlace": 4.61,
-      "delta": 0.235,
-      "rawDelta": 0.388,
+      "games": 25,
+      "sumPlace": 118,
+      "top4Count": 11,
+      "winCount": 3,
+      "avgPlace": 4.72,
+      "expectedPlace": 4.54,
+      "delta": 0.115,
+      "rawDelta": 0.183,
       "topChamps": [
-        "스웨인",
         "쓰레쉬",
-        "쉬바나"
+        "스웨인",
+        "나서스"
       ]
     },
     "거인의 결의": {
-      "games": 1852,
-      "sumPlace": 7617,
-      "top4Count": 1046,
-      "winCount": 303,
+      "games": 2099,
+      "sumPlace": 8621,
+      "top4Count": 1190,
+      "winCount": 353,
       "avgPlace": 4.11,
-      "expectedPlace": 4.58,
-      "delta": -0.468,
-      "rawDelta": -0.472,
+      "expectedPlace": 4.59,
+      "delta": -0.477,
+      "rawDelta": -0.48,
       "topChamps": [
         "잭스",
         "스미치",
@@ -1307,13 +1307,13 @@ window.TFT_LIVE_META = {
       ]
     },
     "도박꾼의 칼날": {
-      "games": 236,
-      "sumPlace": 918,
-      "top4Count": 149,
-      "winCount": 39,
-      "avgPlace": 3.89,
-      "expectedPlace": 4.11,
-      "delta": -0.206,
+      "games": 262,
+      "sumPlace": 1028,
+      "top4Count": 164,
+      "winCount": 41,
+      "avgPlace": 3.92,
+      "expectedPlace": 4.14,
+      "delta": -0.207,
       "rawDelta": -0.219,
       "topChamps": [
         "카이사",
@@ -1322,14 +1322,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "스테락의 도전": {
-      "games": 2276,
-      "sumPlace": 9292,
-      "top4Count": 1311,
-      "winCount": 338,
+      "games": 2559,
+      "sumPlace": 10448,
+      "top4Count": 1480,
+      "winCount": 380,
       "avgPlace": 4.08,
       "expectedPlace": 4.15,
-      "delta": -0.069,
-      "rawDelta": -0.07,
+      "delta": -0.068,
+      "rawDelta": -0.069,
       "topChamps": [
         "가렌",
         "그레이브즈",
@@ -1337,29 +1337,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "영원한 서약": {
-      "games": 46,
-      "sumPlace": 226,
-      "top4Count": 21,
+      "games": 49,
+      "sumPlace": 238,
+      "top4Count": 23,
       "winCount": 2,
-      "avgPlace": 4.91,
-      "expectedPlace": 4.74,
-      "delta": 0.129,
-      "rawDelta": 0.172,
+      "avgPlace": 4.86,
+      "expectedPlace": 4.7,
+      "delta": 0.118,
+      "rawDelta": 0.154,
       "topChamps": [
-        "세라핀",
         "아리",
-        "알룬"
+        "세라핀",
+        "오로라"
       ]
     },
     "무한한 삼위일체": {
-      "games": 48,
-      "sumPlace": 210,
+      "games": 54,
+      "sumPlace": 248,
       "top4Count": 25,
       "winCount": 3,
-      "avgPlace": 4.38,
-      "expectedPlace": 4.66,
-      "delta": -0.217,
-      "rawDelta": -0.285,
+      "avgPlace": 4.59,
+      "expectedPlace": 4.64,
+      "delta": -0.041,
+      "rawDelta": -0.052,
       "topChamps": [
         "그레이브즈",
         "스미치",
@@ -1373,7 +1373,7 @@ window.TFT_LIVE_META = {
       "winCount": 8,
       "avgPlace": 4.6,
       "expectedPlace": 4.36,
-      "delta": 0.193,
+      "delta": 0.192,
       "rawDelta": 0.237,
       "topChamps": [
         "트위스티드 페이트",
@@ -1389,7 +1389,7 @@ window.TFT_LIVE_META = {
       "avgPlace": 4.38,
       "expectedPlace": 4.13,
       "delta": 0.197,
-      "rawDelta": 0.254,
+      "rawDelta": 0.253,
       "topChamps": [
         "멜",
         "갈리오",
@@ -1397,14 +1397,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "Heavenscale19_DangerousItem": {
-      "games": 64,
-      "sumPlace": 237,
-      "top4Count": 40,
-      "winCount": 15,
-      "avgPlace": 3.7,
-      "expectedPlace": 3.33,
-      "delta": 0.302,
-      "rawDelta": 0.372,
+      "games": 71,
+      "sumPlace": 268,
+      "top4Count": 43,
+      "winCount": 16,
+      "avgPlace": 3.77,
+      "expectedPlace": 3.41,
+      "delta": 0.303,
+      "rawDelta": 0.367,
       "topChamps": [
         "리 신",
         "잔나",
@@ -1412,14 +1412,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "Component_BFSword": {
-      "games": 378,
-      "sumPlace": 1797,
-      "top4Count": 170,
-      "winCount": 35,
-      "avgPlace": 4.75,
-      "expectedPlace": 4.68,
-      "delta": 0.075,
-      "rawDelta": 0.078,
+      "games": 425,
+      "sumPlace": 2037,
+      "top4Count": 190,
+      "winCount": 38,
+      "avgPlace": 4.79,
+      "expectedPlace": 4.72,
+      "delta": 0.074,
+      "rawDelta": 0.076,
       "topChamps": [
         "그레이브즈",
         "루시안",
@@ -1427,18 +1427,18 @@ window.TFT_LIVE_META = {
       ]
     },
     "워모그의 갑옷": {
-      "games": 3315,
-      "sumPlace": 13754,
-      "top4Count": 1881,
-      "winCount": 488,
+      "games": 3690,
+      "sumPlace": 15306,
+      "top4Count": 2096,
+      "winCount": 537,
       "avgPlace": 4.15,
-      "expectedPlace": 4.38,
-      "delta": -0.228,
-      "rawDelta": -0.229,
+      "expectedPlace": 4.39,
+      "delta": -0.236,
+      "rawDelta": -0.237,
       "topChamps": [
         "요릭",
         "자크",
-        "레오나"
+        "나서스"
       ]
     },
     "StrikersFlail": {
@@ -1449,7 +1449,7 @@ window.TFT_LIVE_META = {
       "avgPlace": 4.07,
       "expectedPlace": 4.4,
       "delta": -0.329,
-      "rawDelta": -0.334,
+      "rawDelta": -0.333,
       "topChamps": [
         "아리",
         "케일",
@@ -1457,14 +1457,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "새벽의 방패": {
-      "games": 36,
-      "sumPlace": 187,
-      "top4Count": 13,
+      "games": 40,
+      "sumPlace": 210,
+      "top4Count": 14,
       "winCount": 1,
-      "avgPlace": 5.19,
-      "expectedPlace": 4.83,
-      "delta": 0.26,
-      "rawDelta": 0.369,
+      "avgPlace": 5.25,
+      "expectedPlace": 4.86,
+      "delta": 0.283,
+      "rawDelta": 0.389,
       "topChamps": [
         "요릭",
         "브라움",
@@ -1472,14 +1472,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "거대한 히드라": {
-      "games": 56,
-      "sumPlace": 195,
-      "top4Count": 40,
-      "winCount": 13,
-      "avgPlace": 3.48,
-      "expectedPlace": 4.64,
-      "delta": -0.914,
-      "rawDelta": -1.158,
+      "games": 69,
+      "sumPlace": 250,
+      "top4Count": 47,
+      "winCount": 14,
+      "avgPlace": 3.62,
+      "expectedPlace": 4.7,
+      "delta": -0.886,
+      "rawDelta": -1.079,
       "topChamps": [
         "카이사",
         "그레이브즈",
@@ -1487,14 +1487,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "구인수의 격노검": {
-      "games": 4062,
-      "sumPlace": 17628,
-      "top4Count": 2146,
-      "winCount": 513,
-      "avgPlace": 4.34,
+      "games": 4569,
+      "sumPlace": 19859,
+      "top4Count": 2409,
+      "winCount": 567,
+      "avgPlace": 4.35,
       "expectedPlace": 4.26,
-      "delta": 0.077,
-      "rawDelta": 0.077,
+      "delta": 0.085,
+      "rawDelta": 0.085,
       "topChamps": [
         "베인",
         "징크스",
@@ -1502,14 +1502,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 푸른 파수꾼": {
-      "games": 44,
-      "sumPlace": 191,
-      "top4Count": 25,
-      "winCount": 7,
-      "avgPlace": 4.34,
-      "expectedPlace": 4.61,
-      "delta": -0.2,
-      "rawDelta": -0.268,
+      "games": 51,
+      "sumPlace": 222,
+      "top4Count": 28,
+      "winCount": 8,
+      "avgPlace": 4.35,
+      "expectedPlace": 4.56,
+      "delta": -0.163,
+      "rawDelta": -0.211,
       "topChamps": [
         "아리",
         "세라핀",
@@ -1517,14 +1517,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "라바돈의 죽음모자": {
-      "games": 1698,
-      "sumPlace": 6777,
-      "top4Count": 1019,
-      "winCount": 253,
-      "avgPlace": 3.99,
+      "games": 1918,
+      "sumPlace": 7674,
+      "top4Count": 1143,
+      "winCount": 294,
+      "avgPlace": 4,
       "expectedPlace": 4.41,
-      "delta": -0.414,
-      "rawDelta": -0.417,
+      "delta": -0.401,
+      "rawDelta": -0.404,
       "topChamps": [
         "이블린",
         "아리",
@@ -1532,14 +1532,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "Component_ChainVest": {
-      "games": 364,
-      "sumPlace": 1774,
-      "top4Count": 152,
-      "winCount": 32,
-      "avgPlace": 4.87,
+      "games": 415,
+      "sumPlace": 2009,
+      "top4Count": 177,
+      "winCount": 37,
+      "avgPlace": 4.84,
       "expectedPlace": 4.75,
-      "delta": 0.119,
-      "rawDelta": 0.124,
+      "delta": 0.088,
+      "rawDelta": 0.091,
       "topChamps": [
         "레오나",
         "크산테",
@@ -1547,59 +1547,59 @@ window.TFT_LIVE_META = {
       ]
     },
     "마법사의 최후": {
-      "games": 26,
-      "sumPlace": 107,
-      "top4Count": 14,
+      "games": 29,
+      "sumPlace": 121,
+      "top4Count": 15,
       "winCount": 5,
-      "avgPlace": 4.12,
-      "expectedPlace": 4.31,
-      "delta": -0.121,
-      "rawDelta": -0.191,
+      "avgPlace": 4.17,
+      "expectedPlace": 4.4,
+      "delta": -0.151,
+      "rawDelta": -0.23,
       "topChamps": [
         "케일",
-        "블라디미르",
-        "잭스"
+        "잭스",
+        "블라디미르"
       ]
     },
     "크라운가드": {
-      "games": 2967,
-      "sumPlace": 12277,
-      "top4Count": 1703,
-      "winCount": 435,
+      "games": 3328,
+      "sumPlace": 13771,
+      "top4Count": 1907,
+      "winCount": 486,
       "avgPlace": 4.14,
       "expectedPlace": 4.41,
-      "delta": -0.274,
-      "rawDelta": -0.276,
+      "delta": -0.273,
+      "rawDelta": -0.274,
       "topChamps": [
         "쓰레쉬",
-        "레오나",
-        "자크"
+        "자크",
+        "레오나"
       ]
     },
     "찬란한 쇼진의 창": {
-      "games": 63,
-      "sumPlace": 258,
-      "top4Count": 34,
-      "winCount": 14,
-      "avgPlace": 4.1,
+      "games": 69,
+      "sumPlace": 285,
+      "top4Count": 35,
+      "winCount": 15,
+      "avgPlace": 4.13,
       "expectedPlace": 4.43,
-      "delta": -0.267,
-      "rawDelta": -0.33,
+      "delta": -0.244,
+      "rawDelta": -0.297,
       "topChamps": [
         "잭스",
-        "자야",
-        "드레이븐"
+        "드레이븐",
+        "자야"
       ]
     },
     "찬란한 마법공학 총검": {
-      "games": 19,
-      "sumPlace": 79,
-      "top4Count": 10,
+      "games": 20,
+      "sumPlace": 81,
+      "top4Count": 11,
       "winCount": 4,
-      "avgPlace": 4.16,
-      "expectedPlace": 4.18,
-      "delta": -0.013,
-      "rawDelta": -0.023,
+      "avgPlace": 4.05,
+      "expectedPlace": 4.16,
+      "delta": -0.061,
+      "rawDelta": -0.106,
       "topChamps": [
         "케일",
         "유미",
@@ -1614,7 +1614,7 @@ window.TFT_LIVE_META = {
       "avgPlace": 3.95,
       "expectedPlace": 4.33,
       "delta": -0.368,
-      "rawDelta": -0.375,
+      "rawDelta": -0.376,
       "topChamps": [
         "베인",
         "그레이브즈",
@@ -1628,8 +1628,8 @@ window.TFT_LIVE_META = {
       "winCount": 114,
       "avgPlace": 3.98,
       "expectedPlace": 4.47,
-      "delta": -0.477,
-      "rawDelta": -0.486,
+      "delta": -0.476,
+      "rawDelta": -0.485,
       "topChamps": [
         "에코",
         "그라가스",
@@ -1637,14 +1637,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "스태틱의 단검": {
-      "games": 40,
-      "sumPlace": 160,
-      "top4Count": 24,
+      "games": 43,
+      "sumPlace": 174,
+      "top4Count": 26,
       "winCount": 8,
-      "avgPlace": 4,
-      "expectedPlace": 4.21,
-      "delta": -0.152,
-      "rawDelta": -0.209,
+      "avgPlace": 4.05,
+      "expectedPlace": 4.32,
+      "delta": -0.203,
+      "rawDelta": -0.274,
       "topChamps": [
         "케일",
         "직스",
@@ -1652,29 +1652,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "라이트실드 문장": {
-      "games": 66,
-      "sumPlace": 265,
-      "top4Count": 37,
-      "winCount": 13,
-      "avgPlace": 4.02,
-      "expectedPlace": 4.26,
-      "delta": -0.204,
-      "rawDelta": -0.25,
+      "games": 73,
+      "sumPlace": 289,
+      "top4Count": 42,
+      "winCount": 15,
+      "avgPlace": 3.96,
+      "expectedPlace": 4.31,
+      "delta": -0.289,
+      "rawDelta": -0.348,
       "topChamps": [
         "레오나",
         "요릭",
-        "그라가스"
+        "쉬바나"
       ]
     },
     "적응형 투구": {
-      "games": 1934,
-      "sumPlace": 7826,
-      "top4Count": 1139,
-      "winCount": 326,
-      "avgPlace": 4.05,
-      "expectedPlace": 4.27,
-      "delta": -0.221,
-      "rawDelta": -0.223,
+      "games": 2154,
+      "sumPlace": 8790,
+      "top4Count": 1254,
+      "winCount": 352,
+      "avgPlace": 4.08,
+      "expectedPlace": 4.28,
+      "delta": -0.199,
+      "rawDelta": -0.2,
       "topChamps": [
         "블라디미르",
         "레넥톤",
@@ -1682,14 +1682,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "역병의 보석": {
-      "games": 68,
-      "sumPlace": 303,
-      "top4Count": 35,
-      "winCount": 11,
-      "avgPlace": 4.46,
-      "expectedPlace": 4.67,
-      "delta": -0.174,
-      "rawDelta": -0.213,
+      "games": 78,
+      "sumPlace": 343,
+      "top4Count": 40,
+      "winCount": 14,
+      "avgPlace": 4.4,
+      "expectedPlace": 4.66,
+      "delta": -0.218,
+      "rawDelta": -0.26,
       "topChamps": [
         "세라핀",
         "멜",
@@ -1704,7 +1704,7 @@ window.TFT_LIVE_META = {
       "avgPlace": 4.18,
       "expectedPlace": 4.43,
       "delta": -0.211,
-      "rawDelta": -0.248,
+      "rawDelta": -0.247,
       "topChamps": [
         "로크",
         "크산테",
@@ -1712,14 +1712,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "ChaliceOfPower": {
-      "games": 15,
-      "sumPlace": 86,
-      "top4Count": 5,
+      "games": 17,
+      "sumPlace": 93,
+      "top4Count": 7,
       "winCount": 0,
-      "avgPlace": 5.73,
-      "expectedPlace": 5.34,
-      "delta": 0.196,
-      "rawDelta": 0.392,
+      "avgPlace": 5.47,
+      "expectedPlace": 5.36,
+      "delta": 0.061,
+      "rawDelta": 0.114,
       "topChamps": [
         "말자하",
         "멜",
@@ -1733,8 +1733,8 @@ window.TFT_LIVE_META = {
       "winCount": 189,
       "avgPlace": 4.02,
       "expectedPlace": 4.57,
-      "delta": -0.546,
-      "rawDelta": -0.553,
+      "delta": -0.544,
+      "rawDelta": -0.551,
       "topChamps": [
         "키아나",
         "그레이브즈",
@@ -1742,44 +1742,44 @@ window.TFT_LIVE_META = {
       ]
     },
     "방한 장갑": {
-      "games": 30,
-      "sumPlace": 140,
-      "top4Count": 13,
+      "games": 34,
+      "sumPlace": 162,
+      "top4Count": 14,
       "winCount": 5,
-      "avgPlace": 4.67,
-      "expectedPlace": 4.48,
-      "delta": 0.127,
-      "rawDelta": 0.191,
+      "avgPlace": 4.76,
+      "expectedPlace": 4.58,
+      "delta": 0.132,
+      "rawDelta": 0.19,
       "topChamps": [
         "그레이브즈",
-        "모데카이저",
-        "요네"
+        "요네",
+        "모데카이저"
       ]
     },
     "찬란한 가고일 돌갑옷": {
-      "games": 68,
-      "sumPlace": 293,
-      "top4Count": 40,
-      "winCount": 10,
-      "avgPlace": 4.31,
-      "expectedPlace": 4.45,
-      "delta": -0.115,
-      "rawDelta": -0.14,
+      "games": 77,
+      "sumPlace": 328,
+      "top4Count": 46,
+      "winCount": 11,
+      "avgPlace": 4.26,
+      "expectedPlace": 4.48,
+      "delta": -0.184,
+      "rawDelta": -0.22,
       "topChamps": [
         "브라움",
         "쉬바나",
-        "코부코"
+        "가렌"
       ]
     },
     "무한의 대검": {
-      "games": 3456,
-      "sumPlace": 14903,
-      "top4Count": 1834,
-      "winCount": 497,
+      "games": 3856,
+      "sumPlace": 16630,
+      "top4Count": 2043,
+      "winCount": 554,
       "avgPlace": 4.31,
       "expectedPlace": 4.32,
-      "delta": -0.008,
-      "rawDelta": -0.008,
+      "delta": -0.012,
+      "rawDelta": -0.012,
       "topChamps": [
         "드레이븐",
         "징크스",
@@ -1787,44 +1787,44 @@ window.TFT_LIVE_META = {
       ]
     },
     "고속 연사포": {
-      "games": 43,
-      "sumPlace": 187,
-      "top4Count": 24,
-      "winCount": 3,
-      "avgPlace": 4.35,
-      "expectedPlace": 4.55,
-      "delta": -0.149,
-      "rawDelta": -0.2,
+      "games": 50,
+      "sumPlace": 217,
+      "top4Count": 28,
+      "winCount": 4,
+      "avgPlace": 4.34,
+      "expectedPlace": 4.61,
+      "delta": -0.208,
+      "rawDelta": -0.271,
       "topChamps": [
         "모데카이저",
-        "그레이브즈",
-        "키아나"
+        "키아나",
+        "그레이브즈"
       ]
     },
     "쇼진의 창": {
-      "games": 4247,
-      "sumPlace": 17787,
-      "top4Count": 2352,
-      "winCount": 667,
+      "games": 4752,
+      "sumPlace": 19922,
+      "top4Count": 2638,
+      "winCount": 742,
       "avgPlace": 4.19,
       "expectedPlace": 4.51,
-      "delta": -0.318,
-      "rawDelta": -0.319,
+      "delta": -0.32,
+      "rawDelta": -0.321,
       "topChamps": [
-        "아리",
         "잭스",
+        "아리",
         "드레이븐"
       ]
     },
     "거물의 갑옷": {
-      "games": 151,
-      "sumPlace": 682,
-      "top4Count": 72,
-      "winCount": 20,
-      "avgPlace": 4.52,
-      "expectedPlace": 4.26,
-      "delta": 0.233,
-      "rawDelta": 0.257,
+      "games": 167,
+      "sumPlace": 747,
+      "top4Count": 79,
+      "winCount": 22,
+      "avgPlace": 4.47,
+      "expectedPlace": 4.28,
+      "delta": 0.177,
+      "rawDelta": 0.193,
       "topChamps": [
         "요릭",
         "브라움",
@@ -1838,8 +1838,8 @@ window.TFT_LIVE_META = {
       "winCount": 12,
       "avgPlace": 4.23,
       "expectedPlace": 4,
-      "delta": 0.187,
-      "rawDelta": 0.229,
+      "delta": 0.185,
+      "rawDelta": 0.227,
       "topChamps": [
         "누누와 윌럼프",
         "스미치",
@@ -1847,14 +1847,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "이온 충격기": {
-      "games": 1079,
-      "sumPlace": 4282,
-      "top4Count": 637,
-      "winCount": 180,
-      "avgPlace": 3.97,
-      "expectedPlace": 4.45,
-      "delta": -0.479,
-      "rawDelta": -0.486,
+      "games": 1198,
+      "sumPlace": 4732,
+      "top4Count": 713,
+      "winCount": 200,
+      "avgPlace": 3.95,
+      "expectedPlace": 4.46,
+      "delta": -0.506,
+      "rawDelta": -0.513,
       "topChamps": [
         "레오나",
         "나서스",
@@ -1862,14 +1862,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 피바라기": {
-      "games": 31,
-      "sumPlace": 152,
-      "top4Count": 12,
-      "winCount": 3,
-      "avgPlace": 4.9,
-      "expectedPlace": 5.13,
-      "delta": -0.153,
-      "rawDelta": -0.227,
+      "games": 35,
+      "sumPlace": 168,
+      "top4Count": 14,
+      "winCount": 5,
+      "avgPlace": 4.8,
+      "expectedPlace": 5.06,
+      "delta": -0.181,
+      "rawDelta": -0.258,
       "topChamps": [
         "잭스",
         "모데카이저",
@@ -1883,8 +1883,8 @@ window.TFT_LIVE_META = {
       "winCount": 1,
       "avgPlace": 5.11,
       "expectedPlace": 4.73,
-      "delta": 0.142,
-      "rawDelta": 0.38,
+      "delta": 0.144,
+      "rawDelta": 0.384,
       "topChamps": [
         "그레이브즈",
         "모데카이저",
@@ -1892,33 +1892,33 @@ window.TFT_LIVE_META = {
       ]
     },
     "RanduinsOmen": {
-      "games": 9,
-      "sumPlace": 35,
-      "top4Count": 6,
-      "winCount": 0,
-      "avgPlace": 3.89,
-      "expectedPlace": 4.24,
-      "delta": -0.133,
-      "rawDelta": -0.354,
+      "games": 13,
+      "sumPlace": 48,
+      "top4Count": 9,
+      "winCount": 1,
+      "avgPlace": 3.69,
+      "expectedPlace": 4.53,
+      "delta": -0.391,
+      "rawDelta": -0.841,
       "topChamps": [
         "쉬바나",
-        "렐",
-        "쓰레쉬"
+        "크산테",
+        "렐"
       ]
     },
     "공허 건틀릿": {
-      "games": 29,
-      "sumPlace": 118,
-      "top4Count": 19,
-      "winCount": 4,
-      "avgPlace": 4.07,
-      "expectedPlace": 4.38,
-      "delta": -0.205,
-      "rawDelta": -0.311,
+      "games": 32,
+      "sumPlace": 128,
+      "top4Count": 21,
+      "winCount": 5,
+      "avgPlace": 4,
+      "expectedPlace": 4.36,
+      "delta": -0.243,
+      "rawDelta": -0.357,
       "topChamps": [
         "쓰레쉬",
         "요릭",
-        "자크"
+        "레오나"
       ]
     },
     "NashorsToothRadiant": {
@@ -1928,8 +1928,8 @@ window.TFT_LIVE_META = {
       "winCount": 2,
       "avgPlace": 4.38,
       "expectedPlace": 4.61,
-      "delta": -0.121,
-      "rawDelta": -0.234,
+      "delta": -0.119,
+      "rawDelta": -0.231,
       "topChamps": [
         "오로라",
         "이블린",
@@ -1944,7 +1944,7 @@ window.TFT_LIVE_META = {
       "avgPlace": 3.76,
       "expectedPlace": 4.46,
       "delta": -0.503,
-      "rawDelta": -0.701,
+      "rawDelta": -0.702,
       "topChamps": [
         "진",
         "드레이븐",
@@ -1952,29 +1952,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "StrikersFlailRadiant": {
-      "games": 45,
-      "sumPlace": 178,
-      "top4Count": 30,
-      "winCount": 5,
+      "games": 51,
+      "sumPlace": 202,
+      "top4Count": 33,
+      "winCount": 7,
       "avgPlace": 3.96,
-      "expectedPlace": 4.34,
-      "delta": -0.285,
-      "rawDelta": -0.381,
+      "expectedPlace": 4.3,
+      "delta": -0.266,
+      "rawDelta": -0.344,
       "topChamps": [
         "아리",
-        "아펠리오스",
-        "그레이브즈"
+        "징크스",
+        "아펠리오스"
       ]
     },
     "찬란한 도적의 장갑": {
-      "games": 78,
-      "sumPlace": 355,
-      "top4Count": 37,
-      "winCount": 13,
-      "avgPlace": 4.55,
-      "expectedPlace": 4.53,
-      "delta": 0.021,
-      "rawDelta": 0.025,
+      "games": 84,
+      "sumPlace": 380,
+      "top4Count": 40,
+      "winCount": 15,
+      "avgPlace": 4.52,
+      "expectedPlace": 4.52,
+      "delta": 0.004,
+      "rawDelta": 0.005,
       "topChamps": [
         "요네",
         "그레이브즈",
@@ -1982,18 +1982,18 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 덤불 조끼": {
-      "games": 16,
-      "sumPlace": 66,
-      "top4Count": 9,
+      "games": 18,
+      "sumPlace": 77,
+      "top4Count": 10,
       "winCount": 3,
-      "avgPlace": 4.13,
-      "expectedPlace": 4.44,
-      "delta": -0.161,
-      "rawDelta": -0.312,
+      "avgPlace": 4.28,
+      "expectedPlace": 4.56,
+      "delta": -0.154,
+      "rawDelta": -0.282,
       "topChamps": [
+        "쓰레쉬",
         "갈리오",
-        "가렌",
-        "쓰레쉬"
+        "가렌"
       ]
     },
     "Arcanist19_Emblem": {
@@ -2003,8 +2003,8 @@ window.TFT_LIVE_META = {
       "winCount": 3,
       "avgPlace": 4.76,
       "expectedPlace": 4.31,
-      "delta": 0.326,
-      "rawDelta": 0.455,
+      "delta": 0.325,
+      "rawDelta": 0.453,
       "topChamps": [
         "로크",
         "갈리오",
@@ -2012,29 +2012,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "존야의 역설": {
-      "games": 31,
-      "sumPlace": 125,
-      "top4Count": 19,
+      "games": 38,
+      "sumPlace": 167,
+      "top4Count": 20,
       "winCount": 5,
-      "avgPlace": 4.03,
-      "expectedPlace": 4.34,
-      "delta": -0.206,
-      "rawDelta": -0.305,
+      "avgPlace": 4.39,
+      "expectedPlace": 4.54,
+      "delta": -0.105,
+      "rawDelta": -0.146,
       "topChamps": [
-        "멜",
         "이블린",
+        "멜",
         "모데카이저"
       ]
     },
     "마법공학 총검": {
-      "games": 1152,
-      "sumPlace": 4750,
-      "top4Count": 670,
-      "winCount": 178,
-      "avgPlace": 4.12,
-      "expectedPlace": 4.5,
-      "delta": -0.369,
-      "rawDelta": -0.374,
+      "games": 1270,
+      "sumPlace": 5195,
+      "top4Count": 742,
+      "winCount": 200,
+      "avgPlace": 4.09,
+      "expectedPlace": 4.49,
+      "delta": -0.397,
+      "rawDelta": -0.402,
       "topChamps": [
         "레나타 글라스크",
         "유미",
@@ -2048,8 +2048,8 @@ window.TFT_LIVE_META = {
       "winCount": 11,
       "avgPlace": 4.39,
       "expectedPlace": 4.49,
-      "delta": -0.084,
-      "rawDelta": -0.104,
+      "delta": -0.082,
+      "rawDelta": -0.101,
       "topChamps": [
         "아무무",
         "크산테",
@@ -2057,14 +2057,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "찬란한 보석 건틀릿": {
-      "games": 56,
-      "sumPlace": 218,
-      "top4Count": 31,
-      "winCount": 12,
-      "avgPlace": 3.89,
-      "expectedPlace": 4.33,
-      "delta": -0.342,
-      "rawDelta": -0.434,
+      "games": 62,
+      "sumPlace": 246,
+      "top4Count": 34,
+      "winCount": 13,
+      "avgPlace": 3.97,
+      "expectedPlace": 4.29,
+      "delta": -0.257,
+      "rawDelta": -0.319,
       "topChamps": [
         "아리",
         "케일",
@@ -2078,8 +2078,8 @@ window.TFT_LIVE_META = {
       "winCount": 10,
       "avgPlace": 4.07,
       "expectedPlace": 4.04,
-      "delta": 0.024,
-      "rawDelta": 0.029,
+      "delta": 0.023,
+      "rawDelta": 0.028,
       "topChamps": [
         "유미",
         "룰루",
@@ -2092,9 +2092,9 @@ window.TFT_LIVE_META = {
       "top4Count": 81,
       "winCount": 30,
       "avgPlace": 3.47,
-      "expectedPlace": 3.83,
-      "delta": -0.323,
-      "rawDelta": -0.364,
+      "expectedPlace": 3.84,
+      "delta": -0.326,
+      "rawDelta": -0.368,
       "topChamps": [
         "블라디미르",
         "유미",
@@ -2108,8 +2108,8 @@ window.TFT_LIVE_META = {
       "winCount": 15,
       "avgPlace": 3.71,
       "expectedPlace": 4.1,
-      "delta": -0.33,
-      "rawDelta": -0.387,
+      "delta": -0.332,
+      "rawDelta": -0.389,
       "topChamps": [
         "세라핀",
         "바이",
@@ -2117,14 +2117,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "명멸검": {
-      "games": 77,
-      "sumPlace": 339,
-      "top4Count": 39,
+      "games": 79,
+      "sumPlace": 348,
+      "top4Count": 40,
       "winCount": 11,
-      "avgPlace": 4.4,
-      "expectedPlace": 4.35,
-      "delta": 0.042,
-      "rawDelta": 0.05,
+      "avgPlace": 4.41,
+      "expectedPlace": 4.39,
+      "delta": 0.01,
+      "rawDelta": 0.011,
       "topChamps": [
         "베인",
         "아펠리오스",
@@ -2132,14 +2132,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "피바라기": {
-      "games": 2095,
-      "sumPlace": 8564,
-      "top4Count": 1216,
-      "winCount": 329,
-      "avgPlace": 4.09,
+      "games": 2358,
+      "sumPlace": 9591,
+      "top4Count": 1379,
+      "winCount": 375,
+      "avgPlace": 4.07,
       "expectedPlace": 4.43,
-      "delta": -0.343,
-      "rawDelta": -0.346,
+      "delta": -0.363,
+      "rawDelta": -0.365,
       "topChamps": [
         "잭스",
         "모데카이저",
@@ -2147,14 +2147,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "용의 발톱": {
-      "games": 974,
-      "sumPlace": 3808,
-      "top4Count": 583,
-      "winCount": 179,
-      "avgPlace": 3.91,
+      "games": 1087,
+      "sumPlace": 4242,
+      "top4Count": 655,
+      "winCount": 198,
+      "avgPlace": 3.9,
       "expectedPlace": 4.3,
-      "delta": -0.382,
-      "rawDelta": -0.388,
+      "delta": -0.394,
+      "rawDelta": -0.4,
       "topChamps": [
         "레오나",
         "요릭",
@@ -2162,14 +2162,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "Heavenscale19_HeavenlyPrayer": {
-      "games": 93,
-      "sumPlace": 319,
-      "top4Count": 66,
-      "winCount": 24,
+      "games": 100,
+      "sumPlace": 343,
+      "top4Count": 71,
+      "winCount": 25,
       "avgPlace": 3.43,
-      "expectedPlace": 3.63,
-      "delta": -0.171,
-      "rawDelta": -0.199,
+      "expectedPlace": 3.64,
+      "delta": -0.181,
+      "rawDelta": -0.208,
       "topChamps": [
         "리 신",
         "잔나",
@@ -2184,7 +2184,7 @@ window.TFT_LIVE_META = {
       "avgPlace": 3.91,
       "expectedPlace": 4.39,
       "delta": -0.467,
-      "rawDelta": -0.481,
+      "rawDelta": -0.482,
       "topChamps": [
         "나서스",
         "레오나",
@@ -2192,44 +2192,44 @@ window.TFT_LIVE_META = {
       ]
     },
     "학살자 상징": {
-      "games": 229,
-      "sumPlace": 799,
-      "top4Count": 154,
-      "winCount": 60,
-      "avgPlace": 3.49,
-      "expectedPlace": 3.78,
-      "delta": -0.276,
-      "rawDelta": -0.294,
+      "games": 265,
+      "sumPlace": 938,
+      "top4Count": 175,
+      "winCount": 67,
+      "avgPlace": 3.54,
+      "expectedPlace": 3.79,
+      "delta": -0.232,
+      "rawDelta": -0.245,
       "topChamps": [
         "블라디미르",
         "진",
-        "아리"
+        "유미"
       ]
     },
     "전쟁기계 상징": {
-      "games": 106,
-      "sumPlace": 457,
-      "top4Count": 57,
-      "winCount": 16,
-      "avgPlace": 4.31,
-      "expectedPlace": 4.28,
-      "delta": 0.024,
-      "rawDelta": 0.027,
+      "games": 123,
+      "sumPlace": 514,
+      "top4Count": 68,
+      "winCount": 24,
+      "avgPlace": 4.18,
+      "expectedPlace": 4.2,
+      "delta": -0.02,
+      "rawDelta": -0.022,
       "topChamps": [
         "그레이브즈",
         "모데카이저",
-        "스미치"
+        "쉬바나"
       ]
     },
     "비치 팝 상징": {
-      "games": 105,
-      "sumPlace": 411,
-      "top4Count": 67,
-      "winCount": 19,
-      "avgPlace": 3.91,
-      "expectedPlace": 4.13,
-      "delta": -0.188,
-      "rawDelta": -0.215,
+      "games": 124,
+      "sumPlace": 497,
+      "top4Count": 77,
+      "winCount": 21,
+      "avgPlace": 4.01,
+      "expectedPlace": 4.22,
+      "delta": -0.19,
+      "rawDelta": -0.213,
       "topChamps": [
         "유미",
         "룰루",
@@ -2237,74 +2237,74 @@ window.TFT_LIVE_META = {
       ]
     },
     "K/DA 상징": {
-      "games": 128,
-      "sumPlace": 480,
-      "top4Count": 82,
-      "winCount": 31,
-      "avgPlace": 3.75,
-      "expectedPlace": 4.31,
-      "delta": -0.5,
-      "rawDelta": -0.559,
+      "games": 148,
+      "sumPlace": 553,
+      "top4Count": 94,
+      "winCount": 37,
+      "avgPlace": 3.74,
+      "expectedPlace": 4.29,
+      "delta": -0.499,
+      "rawDelta": -0.549,
       "topChamps": [
         "세라핀",
         "키아나",
-        "가렌"
+        "에코"
       ]
     },
     "비전 마법사 상징": {
-      "games": 82,
-      "sumPlace": 330,
-      "top4Count": 47,
+      "games": 97,
+      "sumPlace": 417,
+      "top4Count": 50,
       "winCount": 18,
-      "avgPlace": 4.02,
-      "expectedPlace": 4.23,
-      "delta": -0.175,
-      "rawDelta": -0.207,
+      "avgPlace": 4.3,
+      "expectedPlace": 4.3,
+      "delta": -0.003,
+      "rawDelta": -0.003,
       "topChamps": [
-        "바드",
         "유미",
-        "누누와 윌럼프"
+        "바드",
+        "알룬"
       ]
     },
     "일류 비트 상징": {
-      "games": 164,
-      "sumPlace": 667,
-      "top4Count": 98,
-      "winCount": 20,
+      "games": 199,
+      "sumPlace": 810,
+      "top4Count": 117,
+      "winCount": 27,
       "avgPlace": 4.07,
-      "expectedPlace": 4.43,
-      "delta": -0.33,
-      "rawDelta": -0.36,
+      "expectedPlace": 4.49,
+      "delta": -0.389,
+      "rawDelta": -0.419,
       "topChamps": [
         "카이사",
-        "스미치",
+        "레오나",
         "베인"
       ]
     },
     "무법자 상징": {
-      "games": 181,
-      "sumPlace": 726,
-      "top4Count": 107,
-      "winCount": 32,
-      "avgPlace": 4.01,
-      "expectedPlace": 4.52,
-      "delta": -0.468,
-      "rawDelta": -0.507,
+      "games": 218,
+      "sumPlace": 878,
+      "top4Count": 130,
+      "winCount": 38,
+      "avgPlace": 4.03,
+      "expectedPlace": 4.55,
+      "delta": -0.493,
+      "rawDelta": -0.527,
       "topChamps": [
         "에코",
-        "그라가스",
-        "크산테"
+        "크산테",
+        "그라가스"
       ]
     },
     "프론트맨 상징": {
-      "games": 132,
-      "sumPlace": 548,
-      "top4Count": 70,
-      "winCount": 21,
-      "avgPlace": 4.15,
-      "expectedPlace": 4.28,
-      "delta": -0.118,
-      "rawDelta": -0.131,
+      "games": 153,
+      "sumPlace": 649,
+      "top4Count": 79,
+      "winCount": 23,
+      "avgPlace": 4.24,
+      "expectedPlace": 4.27,
+      "delta": -0.027,
+      "rawDelta": -0.029,
       "topChamps": [
         "문도 박사",
         "레오나",
@@ -2312,29 +2312,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "신속타격대 상징": {
-      "games": 143,
-      "sumPlace": 599,
-      "top4Count": 76,
-      "winCount": 24,
-      "avgPlace": 4.19,
-      "expectedPlace": 4.15,
-      "delta": 0.039,
-      "rawDelta": 0.043,
+      "games": 164,
+      "sumPlace": 682,
+      "top4Count": 89,
+      "winCount": 26,
+      "avgPlace": 4.16,
+      "expectedPlace": 4.16,
+      "delta": -0.003,
+      "rawDelta": -0.004,
       "topChamps": [
-        "스미치",
         "멜",
+        "스미치",
         "그레이브즈"
       ]
     },
     "락 상징": {
-      "games": 120,
-      "sumPlace": 495,
-      "top4Count": 72,
-      "winCount": 15,
-      "avgPlace": 4.13,
-      "expectedPlace": 4.14,
-      "delta": -0.011,
-      "rawDelta": -0.012,
+      "games": 139,
+      "sumPlace": 581,
+      "top4Count": 81,
+      "winCount": 19,
+      "avgPlace": 4.18,
+      "expectedPlace": 4.13,
+      "delta": 0.041,
+      "rawDelta": 0.045,
       "topChamps": [
         "트위스티드 페이트",
         "바드",
@@ -2342,14 +2342,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "경호대 상징": {
-      "games": 173,
-      "sumPlace": 728,
-      "top4Count": 95,
-      "winCount": 33,
-      "avgPlace": 4.21,
-      "expectedPlace": 4.65,
-      "delta": -0.411,
-      "rawDelta": -0.447,
+      "games": 214,
+      "sumPlace": 909,
+      "top4Count": 117,
+      "winCount": 37,
+      "avgPlace": 4.25,
+      "expectedPlace": 4.68,
+      "delta": -0.4,
+      "rawDelta": -0.428,
       "topChamps": [
         "세라핀",
         "갈리오",
@@ -2357,29 +2357,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "스타 제조기 상징": {
-      "games": 162,
-      "sumPlace": 545,
-      "top4Count": 116,
-      "winCount": 42,
-      "avgPlace": 3.36,
-      "expectedPlace": 3.74,
-      "delta": -0.348,
-      "rawDelta": -0.38,
+      "games": 198,
+      "sumPlace": 672,
+      "top4Count": 140,
+      "winCount": 50,
+      "avgPlace": 3.39,
+      "expectedPlace": 3.75,
+      "delta": -0.333,
+      "rawDelta": -0.358,
       "topChamps": [
         "스미치",
         "진",
-        "야스오"
+        "크산테"
       ]
     },
     "Ionic Spark 상징": {
-      "games": 117,
-      "sumPlace": 524,
-      "top4Count": 58,
-      "winCount": 16,
-      "avgPlace": 4.48,
-      "expectedPlace": 4,
-      "delta": 0.426,
-      "rawDelta": 0.481,
+      "games": 131,
+      "sumPlace": 571,
+      "top4Count": 69,
+      "winCount": 17,
+      "avgPlace": 4.36,
+      "expectedPlace": 3.98,
+      "delta": 0.337,
+      "rawDelta": 0.376,
       "topChamps": [
         "미스 포츈",
         "레오나",
@@ -2387,29 +2387,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "HEARTSTEEL 상징": {
-      "games": 159,
-      "sumPlace": 656,
-      "top4Count": 89,
-      "winCount": 28,
-      "avgPlace": 4.13,
-      "expectedPlace": 3.93,
-      "delta": 0.178,
-      "rawDelta": 0.195,
+      "games": 191,
+      "sumPlace": 790,
+      "top4Count": 107,
+      "winCount": 31,
+      "avgPlace": 4.14,
+      "expectedPlace": 4,
+      "delta": 0.125,
+      "rawDelta": 0.135,
       "topChamps": [
         "레오나",
         "문도 박사",
-        "스미치"
+        "누누와 윌럼프"
       ]
     },
     "클래식 상징": {
-      "games": 113,
-      "sumPlace": 457,
-      "top4Count": 63,
-      "winCount": 22,
-      "avgPlace": 4.04,
-      "expectedPlace": 4.04,
-      "delta": 0.005,
-      "rawDelta": 0.005,
+      "games": 130,
+      "sumPlace": 521,
+      "top4Count": 75,
+      "winCount": 26,
+      "avgPlace": 4.01,
+      "expectedPlace": 4.06,
+      "delta": -0.045,
+      "rawDelta": -0.05,
       "topChamps": [
         "멜",
         "스미치",
@@ -2417,29 +2417,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "재즈 상징": {
-      "games": 87,
-      "sumPlace": 423,
-      "top4Count": 40,
-      "winCount": 9,
-      "avgPlace": 4.86,
-      "expectedPlace": 4.25,
-      "delta": 0.526,
-      "rawDelta": 0.617,
+      "games": 107,
+      "sumPlace": 514,
+      "top4Count": 49,
+      "winCount": 12,
+      "avgPlace": 4.8,
+      "expectedPlace": 4.29,
+      "delta": 0.451,
+      "rawDelta": 0.514,
       "topChamps": [
         "멜",
         "스웨인",
-        "레오나"
+        "로크"
       ]
     },
     "안무가 상징": {
-      "games": 114,
-      "sumPlace": 419,
-      "top4Count": 75,
-      "winCount": 23,
-      "avgPlace": 3.68,
-      "expectedPlace": 3.9,
-      "delta": -0.202,
-      "rawDelta": -0.229,
+      "games": 131,
+      "sumPlace": 480,
+      "top4Count": 87,
+      "winCount": 27,
+      "avgPlace": 3.66,
+      "expectedPlace": 3.91,
+      "delta": -0.22,
+      "rawDelta": -0.245,
       "topChamps": [
         "유미",
         "레오나",
@@ -2447,29 +2447,29 @@ window.TFT_LIVE_META = {
       ]
     },
     "신동 상징": {
-      "games": 106,
-      "sumPlace": 432,
-      "top4Count": 60,
-      "winCount": 20,
-      "avgPlace": 4.08,
-      "expectedPlace": 4.35,
-      "delta": -0.245,
-      "rawDelta": -0.279,
+      "games": 127,
+      "sumPlace": 525,
+      "top4Count": 69,
+      "winCount": 25,
+      "avgPlace": 4.13,
+      "expectedPlace": 4.46,
+      "delta": -0.291,
+      "rawDelta": -0.325,
       "topChamps": [
         "아무무",
         "가렌",
-        "오공"
+        "미스 포츈"
       ]
     },
     "펜타킬 상징": {
-      "games": 135,
-      "sumPlace": 576,
-      "top4Count": 71,
-      "winCount": 9,
+      "games": 152,
+      "sumPlace": 649,
+      "top4Count": 79,
+      "winCount": 13,
       "avgPlace": 4.27,
       "expectedPlace": 4.06,
-      "delta": 0.182,
-      "rawDelta": 0.202,
+      "delta": 0.19,
+      "rawDelta": 0.209,
       "topChamps": [
         "니달리",
         "로크",
@@ -2477,14 +2477,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "True Damage 상징": {
-      "games": 90,
-      "sumPlace": 376,
-      "top4Count": 48,
-      "winCount": 19,
-      "avgPlace": 4.18,
-      "expectedPlace": 4.39,
-      "delta": -0.179,
-      "rawDelta": -0.209,
+      "games": 104,
+      "sumPlace": 424,
+      "top4Count": 58,
+      "winCount": 23,
+      "avgPlace": 4.08,
+      "expectedPlace": 4.36,
+      "delta": -0.243,
+      "rawDelta": -0.279,
       "topChamps": [
         "요네",
         "이블린",
@@ -2492,14 +2492,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "수호자의 맹세": {
-      "games": 1138,
-      "sumPlace": 4731,
-      "top4Count": 653,
-      "winCount": 175,
-      "avgPlace": 4.16,
-      "expectedPlace": 4.29,
-      "delta": -0.133,
-      "rawDelta": -0.135,
+      "games": 1433,
+      "sumPlace": 5941,
+      "top4Count": 824,
+      "winCount": 212,
+      "avgPlace": 4.15,
+      "expectedPlace": 4.31,
+      "delta": -0.159,
+      "rawDelta": -0.161,
       "topChamps": [
         "알리스타",
         "자크",
@@ -2507,14 +2507,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "공허의 지팡이": {
-      "games": 1392,
-      "sumPlace": 5613,
-      "top4Count": 816,
-      "winCount": 246,
-      "avgPlace": 4.03,
-      "expectedPlace": 4.31,
-      "delta": -0.27,
-      "rawDelta": -0.273,
+      "games": 1700,
+      "sumPlace": 6903,
+      "top4Count": 987,
+      "winCount": 290,
+      "avgPlace": 4.06,
+      "expectedPlace": 4.3,
+      "delta": -0.24,
+      "rawDelta": -0.243,
       "topChamps": [
         "세라핀",
         "멜",
@@ -2522,14 +2522,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "밤의 끝자락": {
-      "games": 1020,
-      "sumPlace": 3988,
-      "top4Count": 637,
-      "winCount": 158,
-      "avgPlace": 3.91,
-      "expectedPlace": 4.44,
-      "delta": -0.52,
-      "rawDelta": -0.528,
+      "games": 1229,
+      "sumPlace": 4747,
+      "top4Count": 774,
+      "winCount": 200,
+      "avgPlace": 3.86,
+      "expectedPlace": 4.41,
+      "delta": -0.537,
+      "rawDelta": -0.544,
       "topChamps": [
         "키아나",
         "모데카이저",
@@ -2537,14 +2537,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "정의의 손길": {
-      "games": 1342,
-      "sumPlace": 5295,
-      "top4Count": 820,
-      "winCount": 213,
-      "avgPlace": 3.95,
-      "expectedPlace": 4.6,
-      "delta": -0.646,
-      "rawDelta": -0.653,
+      "games": 1640,
+      "sumPlace": 6419,
+      "top4Count": 1008,
+      "winCount": 276,
+      "avgPlace": 3.91,
+      "expectedPlace": 4.58,
+      "delta": -0.661,
+      "rawDelta": -0.667,
       "topChamps": [
         "키아나",
         "그레이브즈",
@@ -2552,44 +2552,44 @@ window.TFT_LIVE_META = {
       ]
     },
     "거인 학살자": {
-      "games": 916,
-      "sumPlace": 3706,
-      "top4Count": 528,
-      "winCount": 145,
-      "avgPlace": 4.05,
-      "expectedPlace": 4.35,
-      "delta": -0.298,
-      "rawDelta": -0.302,
+      "games": 1109,
+      "sumPlace": 4468,
+      "top4Count": 648,
+      "winCount": 175,
+      "avgPlace": 4.03,
+      "expectedPlace": 4.37,
+      "delta": -0.335,
+      "rawDelta": -0.339,
       "topChamps": [
         "베인",
-        "그레이브즈",
-        "이블린"
+        "이블린",
+        "케일"
       ]
     },
     "정령의 형상": {
-      "games": 2075,
-      "sumPlace": 8699,
-      "top4Count": 1156,
-      "winCount": 288,
-      "avgPlace": 4.19,
+      "games": 2578,
+      "sumPlace": 10817,
+      "top4Count": 1434,
+      "winCount": 369,
+      "avgPlace": 4.2,
       "expectedPlace": 4.32,
-      "delta": -0.128,
-      "rawDelta": -0.129,
+      "delta": -0.124,
+      "rawDelta": -0.125,
       "topChamps": [
         "요릭",
         "자크",
-        "쉬바나"
+        "쓰레쉬"
       ]
     },
     "저녁갑주": {
-      "games": 874,
-      "sumPlace": 3580,
-      "top4Count": 501,
-      "winCount": 132,
-      "avgPlace": 4.1,
-      "expectedPlace": 4.48,
-      "delta": -0.374,
-      "rawDelta": -0.38,
+      "games": 1079,
+      "sumPlace": 4341,
+      "top4Count": 632,
+      "winCount": 175,
+      "avgPlace": 4.02,
+      "expectedPlace": 4.45,
+      "delta": -0.422,
+      "rawDelta": -0.428,
       "topChamps": [
         "그라가스",
         "에코",
@@ -2597,14 +2597,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "굳건한 심장": {
-      "games": 613,
-      "sumPlace": 2482,
-      "top4Count": 363,
-      "winCount": 102,
-      "avgPlace": 4.05,
-      "expectedPlace": 4.42,
-      "delta": -0.366,
-      "rawDelta": -0.375,
+      "games": 769,
+      "sumPlace": 3096,
+      "top4Count": 458,
+      "winCount": 128,
+      "avgPlace": 4.03,
+      "expectedPlace": 4.41,
+      "delta": -0.376,
+      "rawDelta": -0.383,
       "topChamps": [
         "레오나",
         "나서스",
@@ -2612,14 +2612,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "크라켄의 분노": {
-      "games": 750,
-      "sumPlace": 3181,
-      "top4Count": 404,
-      "winCount": 92,
-      "avgPlace": 4.24,
+      "games": 914,
+      "sumPlace": 3854,
+      "top4Count": 500,
+      "winCount": 115,
+      "avgPlace": 4.22,
       "expectedPlace": 4.35,
-      "delta": -0.106,
-      "rawDelta": -0.108,
+      "delta": -0.133,
+      "rawDelta": -0.135,
       "topChamps": [
         "베인",
         "카이사",
@@ -2627,14 +2627,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "내셔의 이빨": {
-      "games": 635,
-      "sumPlace": 2556,
-      "top4Count": 373,
-      "winCount": 101,
-      "avgPlace": 4.03,
-      "expectedPlace": 4.56,
-      "delta": -0.522,
-      "rawDelta": -0.534,
+      "games": 796,
+      "sumPlace": 3200,
+      "top4Count": 466,
+      "winCount": 126,
+      "avgPlace": 4.02,
+      "expectedPlace": 4.54,
+      "delta": -0.514,
+      "rawDelta": -0.524,
       "topChamps": [
         "이블린",
         "아리",
@@ -2642,14 +2642,14 @@ window.TFT_LIVE_META = {
       ]
     },
     "타격대의 철퇴": {
-      "games": 1099,
-      "sumPlace": 4374,
-      "top4Count": 661,
-      "winCount": 182,
-      "avgPlace": 3.98,
-      "expectedPlace": 4.41,
-      "delta": -0.42,
-      "rawDelta": -0.425,
+      "games": 1378,
+      "sumPlace": 5523,
+      "top4Count": 823,
+      "winCount": 222,
+      "avgPlace": 4.01,
+      "expectedPlace": 4.4,
+      "delta": -0.386,
+      "rawDelta": -0.39,
       "topChamps": [
         "아리",
         "케일",
@@ -2662,9 +2662,9 @@ window.TFT_LIVE_META = {
       "top4Count": 0,
       "winCount": 0,
       "avgPlace": 6,
-      "expectedPlace": 5.8,
-      "delta": 0.034,
-      "rawDelta": 0.202,
+      "expectedPlace": 5.79,
+      "delta": 0.035,
+      "rawDelta": 0.21,
       "topChamps": [
         "레넥톤",
         "요네",
@@ -2675,408 +2675,408 @@ window.TFT_LIVE_META = {
   "champItemStats": {
     "트위스티드 페이트": [
       {
-        "item": "라바돈의 죽음모자",
-        "games": 36,
-        "avgPlace": 2.64,
-        "top4Rate": 86.1,
-        "delta": -0.685
-      },
-      {
         "item": "타격대의 철퇴",
-        "games": 4,
-        "avgPlace": 2,
+        "games": 12,
+        "avgPlace": 2.25,
         "top4Rate": 100,
-        "delta": -0.631
+        "delta": -0.812
       },
       {
         "item": "적응형 투구",
-        "games": 7,
-        "avgPlace": 2.71,
-        "top4Rate": 85.7,
-        "delta": -0.411
+        "games": 8,
+        "avgPlace": 2.5,
+        "top4Rate": 87.5,
+        "delta": -0.554
+      },
+      {
+        "item": "거인의 결의",
+        "games": 3,
+        "avgPlace": 2,
+        "top4Rate": 100,
+        "delta": -0.525
+      },
+      {
+        "item": "라바돈의 죽음모자",
+        "games": 51,
+        "avgPlace": 2.84,
+        "top4Rate": 82.4,
+        "delta": -0.508
       },
       {
         "item": "밤의 끝자락",
         "games": 2,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.406
-      },
-      {
-        "item": "거인의 결의",
-        "games": 2,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
-        "delta": -0.263
-      },
-      {
-        "item": "구인수의 격노검",
-        "games": 126,
-        "avgPlace": 3.24,
-        "top4Rate": 76.2,
-        "delta": -0.174
-      },
-      {
-        "item": "수은",
-        "games": 5,
-        "avgPlace": 3.2,
-        "top4Rate": 60,
-        "delta": -0.11
+        "delta": -0.4
       },
       {
         "item": "무한의 대검",
-        "games": 4,
+        "games": 5,
+        "avgPlace": 2.8,
+        "top4Rate": 80,
+        "delta": -0.3
+      },
+      {
+        "item": "내셔의 이빨",
+        "games": 16,
         "avgPlace": 3.25,
-        "top4Rate": 75,
-        "delta": -0.075
+        "top4Rate": 81.3,
+        "delta": -0.115
+      },
+      {
+        "item": "구인수의 격노검",
+        "games": 149,
+        "avgPlace": 3.33,
+        "top4Rate": 74.5,
+        "delta": -0.069
       }
     ],
     "스미치": [
       {
-        "item": "마법공학 총검",
-        "games": 14,
-        "avgPlace": 2.07,
-        "top4Rate": 85.7,
-        "delta": -0.535
+        "item": "워모그의 갑옷",
+        "games": 5,
+        "avgPlace": 2,
+        "top4Rate": 100,
+        "delta": -0.414
       },
       {
         "item": "푸른 파수꾼",
         "games": 2,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.371
-      },
-      {
-        "item": "저녁갑주",
-        "games": 6,
-        "avgPlace": 2.17,
-        "top4Rate": 83.3,
-        "delta": -0.344
+        "delta": -0.379
       },
       {
         "item": "용의 발톱",
         "games": 3,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.299
+        "delta": -0.31
       },
       {
         "item": "수호자의 맹세",
         "games": 3,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.299
-      },
-      {
-        "item": "라바돈의 죽음모자",
-        "games": 3,
-        "avgPlace": 2,
-        "top4Rate": 100,
-        "delta": -0.299
+        "delta": -0.31
       },
       {
         "item": "대천사의 지팡이",
         "games": 4,
         "avgPlace": 2.25,
         "top4Rate": 75,
-        "delta": -0.243
+        "delta": -0.257
       },
       {
         "item": "모렐로노미콘",
         "games": 7,
         "avgPlace": 2.43,
         "top4Rate": 85.7,
-        "delta": -0.215
+        "delta": -0.233
+      },
+      {
+        "item": "무한의 대검",
+        "games": 48,
+        "avgPlace": 2.58,
+        "top4Rate": 89.6,
+        "delta": -0.221
+      },
+      {
+        "item": "크라켄의 분노",
+        "games": 14,
+        "avgPlace": 2.57,
+        "top4Rate": 85.7,
+        "delta": -0.189
       }
     ],
     "문도 박사": [
       {
         "item": "수호자의 맹세",
-        "games": 23,
-        "avgPlace": 2.35,
-        "top4Rate": 87,
-        "delta": -0.82
+        "games": 28,
+        "avgPlace": 2.54,
+        "top4Rate": 78.6,
+        "delta": -0.735
+      },
+      {
+        "item": "정의의 손길",
+        "games": 2,
+        "avgPlace": 1,
+        "top4Rate": 100,
+        "delta": -0.686
+      },
+      {
+        "item": "저녁갑주",
+        "games": 28,
+        "avgPlace": 2.71,
+        "top4Rate": 78.6,
+        "delta": -0.584
       },
       {
         "item": "푸른 파수꾼",
         "games": 2,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.528
-      },
-      {
-        "item": "라바돈의 죽음모자",
-        "games": 4,
-        "avgPlace": 2.25,
-        "top4Rate": 75,
-        "delta": -0.487
-      },
-      {
-        "item": "도적의 장갑",
-        "games": 42,
-        "avgPlace": 2.98,
-        "top4Rate": 73.8,
-        "delta": -0.331
-      },
-      {
-        "item": "저녁갑주",
-        "games": 22,
-        "avgPlace": 2.95,
-        "top4Rate": 72.7,
-        "delta": -0.319
-      },
-      {
-        "item": "용의 발톱",
-        "games": 22,
-        "avgPlace": 2.95,
-        "top4Rate": 72.7,
-        "delta": -0.319
+        "delta": -0.544
       },
       {
         "item": "덤불 조끼",
-        "games": 18,
-        "avgPlace": 3,
-        "top4Rate": 83.3,
-        "delta": -0.271
+        "games": 23,
+        "avgPlace": 3.09,
+        "top4Rate": 82.6,
+        "delta": -0.259
       },
       {
         "item": "무한의 대검",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.242
+        "delta": -0.258
+      },
+      {
+        "item": "죽음의 검",
+        "games": 2,
+        "avgPlace": 2.5,
+        "top4Rate": 100,
+        "delta": -0.258
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 50,
+        "avgPlace": 3.16,
+        "top4Rate": 68,
+        "delta": -0.22
       }
     ],
     "소나": [
       {
-        "item": "라바돈의 죽음모자",
-        "games": 6,
-        "avgPlace": 2,
+        "item": "죽음의 검",
+        "games": 2,
+        "avgPlace": 1,
         "top4Rate": 100,
-        "delta": -0.449
+        "delta": -0.546
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 2,
+        "avgPlace": 1,
+        "top4Rate": 100,
+        "delta": -0.546
       },
       {
         "item": "타격대의 철퇴",
-        "games": 3,
-        "avgPlace": 1.67,
+        "games": 4,
+        "avgPlace": 1.75,
         "top4Rate": 100,
-        "delta": -0.434
+        "delta": -0.517
+      },
+      {
+        "item": "공허의 지팡이",
+        "games": 13,
+        "avgPlace": 2.23,
+        "top4Rate": 84.6,
+        "delta": -0.492
       },
       {
         "item": "거인 학살자",
         "games": 3,
         "avgPlace": 1.67,
         "top4Rate": 100,
-        "delta": -0.434
-      },
-      {
-        "item": "공허의 지팡이",
-        "games": 12,
-        "avgPlace": 2.33,
-        "top4Rate": 83.3,
-        "delta": -0.346
+        "delta": -0.467
       },
       {
         "item": "최후의 속삭임",
         "games": 2,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.235
+        "delta": -0.261
       },
       {
         "item": "모렐로노미콘",
         "games": 11,
         "avgPlace": 2.55,
         "top4Rate": 81.8,
-        "delta": -0.191
+        "delta": -0.252
       },
       {
-        "item": "내셔의 이빨",
-        "games": 3,
-        "avgPlace": 2.33,
-        "top4Rate": 66.7,
-        "delta": -0.184
-      },
-      {
-        "item": "마법공학 총검",
-        "games": 3,
-        "avgPlace": 2.33,
-        "top4Rate": 100,
-        "delta": -0.184
+        "item": "라바돈의 죽음모자",
+        "games": 9,
+        "avgPlace": 2.56,
+        "top4Rate": 88.9,
+        "delta": -0.23
       }
     ],
     "쓰레쉬": [
       {
-        "item": "덤불 조끼",
-        "games": 13,
-        "avgPlace": 2.77,
-        "top4Rate": 76.9,
-        "delta": -1.01
-      },
-      {
         "item": "저녁갑주",
-        "games": 12,
-        "avgPlace": 3.08,
-        "top4Rate": 83.3,
-        "delta": -0.766
+        "games": 14,
+        "avgPlace": 2.79,
+        "top4Rate": 85.7,
+        "delta": -1.015
       },
       {
-        "item": "이온 충격기",
-        "games": 7,
-        "avgPlace": 3,
-        "top4Rate": 71.4,
-        "delta": -0.681
+        "item": "덤불 조끼",
+        "games": 16,
+        "avgPlace": 2.94,
+        "top4Rate": 75,
+        "delta": -0.934
       },
       {
         "item": "태양불꽃 망토",
         "games": 11,
         "avgPlace": 3.18,
         "top4Rate": 72.7,
-        "delta": -0.678
+        "delta": -0.675
+      },
+      {
+        "item": "이온 충격기",
+        "games": 8,
+        "avgPlace": 3.25,
+        "top4Rate": 62.5,
+        "delta": -0.562
       },
       {
         "item": "수호자의 맹세",
-        "games": 23,
-        "avgPlace": 3.61,
-        "top4Rate": 65.2,
-        "delta": -0.459
-      },
-      {
-        "item": "거인의 결의",
-        "games": 8,
-        "avgPlace": 3.5,
-        "top4Rate": 50,
-        "delta": -0.411
-      },
-      {
-        "item": "적응형 투구",
-        "games": 5,
-        "avgPlace": 3.4,
-        "top4Rate": 60,
-        "delta": -0.384
+        "games": 25,
+        "avgPlace": 3.56,
+        "top4Rate": 68,
+        "delta": -0.503
       },
       {
         "item": "용의 발톱",
         "games": 7,
         "avgPlace": 3.57,
         "top4Rate": 57.1,
-        "delta": -0.348
+        "delta": -0.345
+      },
+      {
+        "item": "거인의 결의",
+        "games": 9,
+        "avgPlace": 3.67,
+        "top4Rate": 44.4,
+        "delta": -0.319
+      },
+      {
+        "item": "스테락의 도전",
+        "games": 6,
+        "avgPlace": 3.83,
+        "top4Rate": 66.7,
+        "delta": -0.18
       }
     ],
     "진": [
       {
-        "item": "거인 학살자",
-        "games": 33,
-        "avgPlace": 4,
-        "top4Rate": 54.5,
-        "delta": -0.303
-      },
-      {
         "item": "죽음의 검",
-        "games": 126,
-        "avgPlace": 4.21,
-        "top4Rate": 55.6,
-        "delta": -0.13
+        "games": 157,
+        "avgPlace": 4.17,
+        "top4Rate": 56.7,
+        "delta": -0.211
       },
       {
-        "item": "구인수의 격노검",
-        "games": 29,
-        "avgPlace": 4.21,
-        "top4Rate": 51.7,
-        "delta": -0.122
-      },
-      {
-        "item": "무한의 대검",
-        "games": 213,
-        "avgPlace": 4.26,
-        "top4Rate": 52.6,
-        "delta": -0.089
+        "item": "거인 학살자",
+        "games": 41,
+        "avgPlace": 4.22,
+        "top4Rate": 53.7,
+        "delta": -0.146
       },
       {
         "item": "마법공학 총검",
-        "games": 7,
-        "avgPlace": 4.29,
-        "top4Rate": 42.9,
-        "delta": -0.037
+        "games": 9,
+        "avgPlace": 4.22,
+        "top4Rate": 44.4,
+        "delta": -0.104
+      },
+      {
+        "item": "무한의 대검",
+        "games": 262,
+        "avgPlace": 4.31,
+        "top4Rate": 52.3,
+        "delta": -0.073
       },
       {
         "item": "최후의 속삭임",
-        "games": 181,
-        "avgPlace": 4.39,
-        "top4Rate": 51.4,
-        "delta": 0.036
-      },
-      {
-        "item": "보석 건틀릿",
-        "games": 2,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": 0.043
+        "games": 217,
+        "avgPlace": 4.37,
+        "top4Rate": 52.1,
+        "delta": -0.01
       },
       {
         "item": "수은",
         "games": 4,
         "avgPlace": 4.5,
         "top4Rate": 50,
-        "delta": 0.067
+        "delta": 0.052
+      },
+      {
+        "item": "보석 건틀릿",
+        "games": 3,
+        "avgPlace": 4.67,
+        "top4Rate": 33.3,
+        "delta": 0.106
+      },
+      {
+        "item": "구인수의 격노검",
+        "games": 39,
+        "avgPlace": 4.54,
+        "top4Rate": 43.6,
+        "delta": 0.137
       }
     ],
     "블라디미르": [
+      {
+        "item": "마법공학 총검",
+        "games": 19,
+        "avgPlace": 3.16,
+        "top4Rate": 78.9,
+        "delta": -0.5
+      },
       {
         "item": "수호자의 맹세",
         "games": 7,
         "avgPlace": 3.14,
         "top4Rate": 71.4,
-        "delta": -0.434
-      },
-      {
-        "item": "이온 충격기",
-        "games": 6,
-        "avgPlace": 3.17,
-        "top4Rate": 66.7,
-        "delta": -0.392
-      },
-      {
-        "item": "마법공학 총검",
-        "games": 14,
-        "avgPlace": 3.43,
-        "top4Rate": 71.4,
-        "delta": -0.337
+        "delta": -0.377
       },
       {
         "item": "푸른 파수꾼",
-        "games": 99,
-        "avgPlace": 3.56,
-        "top4Rate": 67.7,
-        "delta": -0.315
+        "games": 119,
+        "avgPlace": 3.42,
+        "top4Rate": 70.6,
+        "delta": -0.355
       },
       {
         "item": "타격대의 철퇴",
-        "games": 9,
-        "avgPlace": 3.44,
-        "top4Rate": 77.8,
-        "delta": -0.284
+        "games": 10,
+        "avgPlace": 3.3,
+        "top4Rate": 80,
+        "delta": -0.327
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 18,
+        "avgPlace": 3.5,
+        "top4Rate": 66.7,
+        "delta": -0.227
       },
       {
         "item": "정령의 형상",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.253
+        "delta": -0.226
+      },
+      {
+        "item": "크라켄의 분노",
+        "games": 3,
+        "avgPlace": 3.33,
+        "top4Rate": 66.7,
+        "delta": -0.171
       },
       {
         "item": "쇼진의 창",
-        "games": 47,
-        "avgPlace": 3.62,
-        "top4Rate": 63.8,
-        "delta": -0.243
-      },
-      {
-        "item": "도적의 장갑",
-        "games": 15,
-        "avgPlace": 3.6,
-        "top4Rate": 66.7,
-        "delta": -0.215
+        "games": 62,
+        "avgPlace": 3.63,
+        "top4Rate": 66.1,
+        "delta": -0.149
       }
     ],
     "잭스": [
@@ -3085,520 +3085,520 @@ window.TFT_LIVE_META = {
         "games": 2,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.729
-      },
-      {
-        "item": "도적의 장갑",
-        "games": 8,
-        "avgPlace": 3.5,
-        "top4Rate": 75,
-        "delta": -0.646
+        "delta": -0.692
       },
       {
         "item": "크라운가드",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.586
+        "delta": -0.55
       },
       {
         "item": "밤의 끝자락",
-        "games": 4,
-        "avgPlace": 3.75,
-        "top4Rate": 75,
-        "delta": -0.356
+        "games": 7,
+        "avgPlace": 3.71,
+        "top4Rate": 71.4,
+        "delta": -0.414
       },
       {
         "item": "피바라기",
-        "games": 275,
-        "avgPlace": 4.4,
-        "top4Rate": 52,
-        "delta": -0.144
+        "games": 336,
+        "avgPlace": 4.29,
+        "top4Rate": 54.2,
+        "delta": -0.13
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 11,
+        "avgPlace": 4.27,
+        "top4Rate": 54.5,
+        "delta": -0.104
       },
       {
         "item": "거인의 결의",
-        "games": 272,
-        "avgPlace": 4.47,
-        "top4Rate": 50.7,
-        "delta": -0.078
+        "games": 339,
+        "avgPlace": 4.32,
+        "top4Rate": 53.7,
+        "delta": -0.103
       },
       {
         "item": "쇼진의 창",
-        "games": 280,
-        "avgPlace": 4.53,
-        "top4Rate": 49.3,
-        "delta": -0.018
+        "games": 344,
+        "avgPlace": 4.32,
+        "top4Rate": 53.5,
+        "delta": -0.102
       },
       {
-        "item": "무한의 대검",
+        "item": "타격대의 철퇴",
         "games": 3,
         "avgPlace": 4.67,
         "top4Rate": 33.3,
-        "delta": 0.044
+        "delta": 0.091
       }
     ],
     "세라핀": [
       {
         "item": "대천사의 지팡이",
-        "games": 22,
-        "avgPlace": 3.45,
-        "top4Rate": 68.2,
-        "delta": -0.515
+        "games": 27,
+        "avgPlace": 3.7,
+        "top4Rate": 63,
+        "delta": -0.265
       },
       {
-        "item": "쇼진의 창",
-        "games": 179,
-        "avgPlace": 3.82,
-        "top4Rate": 62.6,
-        "delta": -0.258
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 38,
-        "avgPlace": 3.84,
-        "top4Rate": 63.2,
-        "delta": -0.216
+        "item": "도적의 장갑",
+        "games": 3,
+        "avgPlace": 3.33,
+        "top4Rate": 66.7,
+        "delta": -0.256
       },
       {
         "item": "태양불꽃 망토",
-        "games": 43,
-        "avgPlace": 3.86,
+        "games": 53,
+        "avgPlace": 3.75,
+        "top4Rate": 64.2,
+        "delta": -0.24
+      },
+      {
+        "item": "쇼진의 창",
+        "games": 215,
+        "avgPlace": 3.81,
         "top4Rate": 62.8,
-        "delta": -0.203
+        "delta": -0.199
       },
       {
         "item": "정의의 손길",
         "games": 3,
         "avgPlace": 3.67,
         "top4Rate": 66.7,
-        "delta": -0.157
+        "delta": -0.131
       },
       {
         "item": "공허의 지팡이",
-        "games": 265,
-        "avgPlace": 3.93,
-        "top4Rate": 58.9,
-        "delta": -0.155
+        "games": 323,
+        "avgPlace": 3.9,
+        "top4Rate": 59.8,
+        "delta": -0.118
+      },
+      {
+        "item": "푸른 파수꾼",
+        "games": 50,
+        "avgPlace": 3.92,
+        "top4Rate": 64,
+        "delta": -0.088
       },
       {
         "item": "구인수의 격노검",
-        "games": 6,
-        "avgPlace": 4.33,
-        "top4Rate": 50,
-        "delta": 0.135
-      },
-      {
-        "item": "모렐로노미콘",
-        "games": 279,
-        "avgPlace": 4.24,
-        "top4Rate": 54.5,
-        "delta": 0.154
+        "games": 9,
+        "avgPlace": 3.89,
+        "top4Rate": 66.7,
+        "delta": -0.082
       }
     ],
     "크산테": [
       {
-        "item": "수은",
-        "games": 8,
-        "avgPlace": 2.63,
-        "top4Rate": 87.5,
-        "delta": -1.075
-      },
-      {
         "item": "덤불 조끼",
-        "games": 18,
-        "avgPlace": 3.06,
-        "top4Rate": 77.8,
-        "delta": -1.03
+        "games": 26,
+        "avgPlace": 3.35,
+        "top4Rate": 73.1,
+        "delta": -0.878
       },
       {
-        "item": "타격대의 철퇴",
+        "item": "수은",
         "games": 9,
-        "avgPlace": 2.78,
+        "avgPlace": 3.11,
         "top4Rate": 77.8,
-        "delta": -1.024
+        "delta": -0.824
       },
       {
         "item": "거인 학살자",
-        "games": 7,
-        "avgPlace": 3.29,
-        "top4Rate": 71.4,
-        "delta": -0.633
-      },
-      {
-        "item": "최후의 속삭임",
-        "games": 6,
-        "avgPlace": 3.33,
-        "top4Rate": 83.3,
-        "delta": -0.566
-      },
-      {
-        "item": "구인수의 격노검",
         "games": 8,
-        "avgPlace": 3.5,
-        "top4Rate": 62.5,
-        "delta": -0.536
+        "avgPlace": 3.13,
+        "top4Rate": 75,
+        "delta": -0.781
+      },
+      {
+        "item": "이온 충격기",
+        "games": 25,
+        "avgPlace": 3.76,
+        "top4Rate": 60,
+        "delta": -0.528
       },
       {
         "item": "무한의 대검",
         "games": 11,
         "avgPlace": 3.64,
         "top4Rate": 63.6,
-        "delta": -0.505
+        "delta": -0.52
       },
       {
-        "item": "도적의 장갑",
-        "games": 111,
-        "avgPlace": 3.91,
-        "top4Rate": 59.5,
-        "delta": -0.442
+        "item": "내셔의 이빨",
+        "games": 9,
+        "avgPlace": 3.78,
+        "top4Rate": 55.6,
+        "delta": -0.396
+      },
+      {
+        "item": "최후의 속삭임",
+        "games": 7,
+        "avgPlace": 3.71,
+        "top4Rate": 71.4,
+        "delta": -0.396
+      },
+      {
+        "item": "구인수의 격노검",
+        "games": 11,
+        "avgPlace": 3.82,
+        "top4Rate": 54.5,
+        "delta": -0.395
       }
     ],
     "키아나": [
       {
         "item": "최후의 속삭임",
-        "games": 11,
-        "avgPlace": 3.27,
-        "top4Rate": 72.7,
-        "delta": -0.524
+        "games": 12,
+        "avgPlace": 3.33,
+        "top4Rate": 75,
+        "delta": -0.431
       },
       {
         "item": "수은",
-        "games": 3,
-        "avgPlace": 2.67,
-        "top4Rate": 66.7,
-        "delta": -0.513
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 3,
-        "avgPlace": 3,
-        "top4Rate": 66.7,
-        "delta": -0.388
+        "games": 4,
+        "avgPlace": 3.5,
+        "top4Rate": 50,
+        "delta": -0.197
       },
       {
         "item": "스테락의 도전",
-        "games": 8,
-        "avgPlace": 3.5,
-        "top4Rate": 62.5,
-        "delta": -0.329
+        "games": 10,
+        "avgPlace": 3.7,
+        "top4Rate": 60,
+        "delta": -0.162
       },
       {
         "item": "구인수의 격노검",
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 100,
-        "delta": -0.153
-      },
-      {
-        "item": "죽음의 검",
-        "games": 60,
-        "avgPlace": 3.95,
-        "top4Rate": 58.3,
-        "delta": -0.078
+        "delta": -0.127
       },
       {
         "item": "타격대의 철퇴",
-        "games": 21,
-        "avgPlace": 3.95,
+        "games": 27,
+        "avgPlace": 3.81,
         "top4Rate": 66.7,
-        "delta": -0.067
+        "delta": -0.109
+      },
+      {
+        "item": "푸른 파수꾼",
+        "games": 4,
+        "avgPlace": 3.75,
+        "top4Rate": 50,
+        "delta": -0.086
+      },
+      {
+        "item": "죽음의 검",
+        "games": 74,
+        "avgPlace": 3.86,
+        "top4Rate": 58.1,
+        "delta": -0.074
       },
       {
         "item": "정의의 손길",
-        "games": 377,
-        "avgPlace": 4,
-        "top4Rate": 62.6,
-        "delta": -0.034
+        "games": 466,
+        "avgPlace": 3.9,
+        "top4Rate": 63.3,
+        "delta": -0.046
       }
     ],
     "이블린": [
       {
-        "item": "적응형 투구",
-        "games": 4,
-        "avgPlace": 2,
-        "top4Rate": 100,
-        "delta": -0.828
+        "item": "타격대의 철퇴",
+        "games": 90,
+        "avgPlace": 3.1,
+        "top4Rate": 77.8,
+        "delta": -0.663
       },
       {
         "item": "굳건한 심장",
         "games": 2,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.675
-      },
-      {
-        "item": "타격대의 철퇴",
-        "games": 76,
-        "avgPlace": 3.25,
-        "top4Rate": 75,
-        "delta": -0.575
-      },
-      {
-        "item": "밤의 끝자락",
-        "games": 20,
-        "avgPlace": 3.15,
-        "top4Rate": 80,
-        "delta": -0.57
-      },
-      {
-        "item": "대천사의 지팡이",
-        "games": 11,
-        "avgPlace": 3.09,
-        "top4Rate": 81.8,
-        "delta": -0.53
-      },
-      {
-        "item": "도적의 장갑",
-        "games": 9,
-        "avgPlace": 3.11,
-        "top4Rate": 88.9,
-        "delta": -0.483
+        "delta": -0.657
       },
       {
         "item": "쇼진의 창",
-        "games": 32,
-        "avgPlace": 3.47,
-        "top4Rate": 62.5,
-        "delta": -0.341
+        "games": 41,
+        "avgPlace": 3.07,
+        "top4Rate": 70.7,
+        "delta": -0.647
+      },
+      {
+        "item": "적응형 투구",
+        "games": 6,
+        "avgPlace": 2.67,
+        "top4Rate": 83.3,
+        "delta": -0.618
+      },
+      {
+        "item": "밤의 끝자락",
+        "games": 23,
+        "avgPlace": 3.26,
+        "top4Rate": 78.3,
+        "delta": -0.443
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 10,
+        "avgPlace": 3.4,
+        "top4Rate": 80,
+        "delta": -0.266
+      },
+      {
+        "item": "수은",
+        "games": 3,
+        "avgPlace": 3.33,
+        "top4Rate": 100,
+        "delta": -0.175
       },
       {
         "item": "이온 충격기",
-        "games": 17,
-        "avgPlace": 3.65,
-        "top4Rate": 70.6,
-        "delta": -0.167
+        "games": 21,
+        "avgPlace": 3.62,
+        "top4Rate": 71.4,
+        "delta": -0.146
       }
     ],
     "에코": [
       {
         "item": "굳건한 심장",
-        "games": 18,
-        "avgPlace": 2.89,
-        "top4Rate": 83.3,
-        "delta": -0.579
+        "games": 21,
+        "avgPlace": 3,
+        "top4Rate": 81,
+        "delta": -0.504
       },
       {
         "item": "거인 학살자",
         "games": 2,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.465
+        "delta": -0.464
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 98,
+        "avgPlace": 3.17,
+        "top4Rate": 75.5,
+        "delta": -0.429
+      },
+      {
+        "item": "용의 발톱",
+        "games": 26,
+        "avgPlace": 3.12,
+        "top4Rate": 76.9,
+        "delta": -0.427
+      },
+      {
+        "item": "크라운가드",
+        "games": 84,
+        "avgPlace": 3.24,
+        "top4Rate": 75,
+        "delta": -0.364
       },
       {
         "item": "공허의 지팡이",
         "games": 3,
         "avgPlace": 2.67,
         "top4Rate": 66.7,
-        "delta": -0.361
-      },
-      {
-        "item": "크라운가드",
-        "games": 76,
-        "avgPlace": 3.26,
-        "top4Rate": 75,
-        "delta": -0.343
+        "delta": -0.359
       },
       {
         "item": "구인수의 격노검",
         "games": 6,
         "avgPlace": 3,
         "top4Rate": 83.3,
-        "delta": -0.343
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 82,
-        "avgPlace": 3.27,
-        "top4Rate": 75.6,
         "delta": -0.34
       },
       {
-        "item": "용의 발톱",
-        "games": 21,
-        "avgPlace": 3.24,
-        "top4Rate": 76.2,
-        "delta": -0.316
-      },
-      {
-        "item": "적응형 투구",
-        "games": 14,
-        "avgPlace": 3.21,
-        "top4Rate": 85.7,
+        "item": "저녁갑주",
+        "games": 121,
+        "avgPlace": 3.31,
+        "top4Rate": 70.2,
         "delta": -0.306
       }
     ],
     "카이사": [
       {
         "item": "마법공학 총검",
-        "games": 10,
-        "avgPlace": 3.5,
-        "top4Rate": 80,
-        "delta": -0.596
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 19,
-        "avgPlace": 4,
-        "top4Rate": 57.9,
-        "delta": -0.312
+        "games": 14,
+        "avgPlace": 3.36,
+        "top4Rate": 78.6,
+        "delta": -0.72
       },
       {
         "item": "크라켄의 분노",
-        "games": 123,
-        "avgPlace": 4.07,
-        "top4Rate": 53.7,
-        "delta": -0.309
+        "games": 159,
+        "avgPlace": 4.09,
+        "top4Rate": 54.1,
+        "delta": -0.238
+      },
+      {
+        "item": "최후의 속삭임",
+        "games": 106,
+        "avgPlace": 4.11,
+        "top4Rate": 56.6,
+        "delta": -0.211
       },
       {
         "item": "죽음의 검",
-        "games": 28,
-        "avgPlace": 4.07,
-        "top4Rate": 53.6,
-        "delta": -0.274
+        "games": 35,
+        "avgPlace": 4.11,
+        "top4Rate": 54.3,
+        "delta": -0.192
       },
       {
         "item": "보석 건틀릿",
         "games": 2,
         "avgPlace": 4,
         "top4Rate": 50,
-        "delta": -0.113
+        "delta": -0.095
+      },
+      {
+        "item": "거인 학살자",
+        "games": 27,
+        "avgPlace": 4.22,
+        "top4Rate": 55.6,
+        "delta": -0.094
       },
       {
         "item": "수은",
         "games": 4,
         "avgPlace": 4.25,
         "top4Rate": 50,
-        "delta": -0.064
+        "delta": -0.037
       },
       {
-        "item": "거인 학살자",
-        "games": 23,
-        "avgPlace": 4.35,
-        "top4Rate": 52.2,
-        "delta": -0.038
-      },
-      {
-        "item": "최후의 속삭임",
-        "games": 83,
-        "avgPlace": 4.37,
-        "top4Rate": 51.8,
-        "delta": -0.02
+        "item": "정의의 손길",
+        "games": 6,
+        "avgPlace": 4.33,
+        "top4Rate": 50,
+        "delta": 0
       }
     ],
     "드레이븐": [
       {
-        "item": "태양불꽃 망토",
-        "games": 6,
-        "avgPlace": 2.5,
+        "item": "보석 건틀릿",
+        "games": 2,
+        "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.96
+        "delta": -0.638
       },
       {
         "item": "내셔의 이빨",
-        "games": 6,
-        "avgPlace": 3.5,
-        "top4Rate": 66.7,
-        "delta": -0.415
+        "games": 7,
+        "avgPlace": 3.29,
+        "top4Rate": 71.4,
+        "delta": -0.552
       },
       {
         "item": "거인 학살자",
-        "games": 30,
-        "avgPlace": 3.8,
-        "top4Rate": 60,
-        "delta": -0.395
+        "games": 38,
+        "avgPlace": 3.66,
+        "top4Rate": 65.8,
+        "delta": -0.508
       },
       {
-        "item": "푸른 파수꾼",
-        "games": 41,
-        "avgPlace": 4.05,
-        "top4Rate": 63.4,
-        "delta": -0.189
-      },
-      {
-        "item": "죽음의 검",
-        "games": 50,
-        "avgPlace": 4.06,
-        "top4Rate": 60,
-        "delta": -0.182
+        "item": "밤의 끝자락",
+        "games": 2,
+        "avgPlace": 2.5,
+        "top4Rate": 100,
+        "delta": -0.495
       },
       {
         "item": "타격대의 철퇴",
-        "games": 82,
-        "avgPlace": 4.17,
-        "top4Rate": 50,
-        "delta": -0.085
+        "games": 98,
+        "avgPlace": 4.04,
+        "top4Rate": 53.1,
+        "delta": -0.182
+      },
+      {
+        "item": "푸른 파수꾼",
+        "games": 50,
+        "avgPlace": 4.14,
+        "top4Rate": 62,
+        "delta": -0.084
       },
       {
         "item": "무한의 대검",
-        "games": 231,
-        "avgPlace": 4.23,
-        "top4Rate": 54.1,
-        "delta": -0.035
+        "games": 285,
+        "avgPlace": 4.16,
+        "top4Rate": 55.1,
+        "delta": -0.07
       },
       {
-        "item": "최후의 속삭임",
-        "games": 89,
-        "avgPlace": 4.33,
-        "top4Rate": 48.3,
-        "delta": 0.062
+        "item": "죽음의 검",
+        "games": 65,
+        "avgPlace": 4.17,
+        "top4Rate": 56.9,
+        "delta": -0.059
       }
     ],
     "일라오이": [
-      {
-        "item": "태양불꽃 망토",
-        "games": 18,
-        "avgPlace": 3.78,
-        "top4Rate": 66.7,
-        "delta": -0.864
-      },
       {
         "item": "수은",
         "games": 4,
         "avgPlace": 3.5,
         "top4Rate": 50,
-        "delta": -0.614
+        "delta": -0.62
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 24,
+        "avgPlace": 4.17,
+        "top4Rate": 58.3,
+        "delta": -0.602
       },
       {
         "item": "마법공학 총검",
         "games": 3,
         "avgPlace": 3.33,
         "top4Rate": 66.7,
-        "delta": -0.581
-      },
-      {
-        "item": "크라운가드",
-        "games": 17,
-        "avgPlace": 4.35,
-        "top4Rate": 52.9,
-        "delta": -0.409
-      },
-      {
-        "item": "굳건한 심장",
-        "games": 13,
-        "avgPlace": 4.38,
-        "top4Rate": 53.8,
-        "delta": -0.359
+        "delta": -0.585
       },
       {
         "item": "스테락의 도전",
-        "games": 7,
-        "avgPlace": 4.29,
-        "top4Rate": 42.9,
-        "delta": -0.348
+        "games": 9,
+        "avgPlace": 4.11,
+        "top4Rate": 55.6,
+        "delta": -0.503
+      },
+      {
+        "item": "용의 발톱",
+        "games": 8,
+        "avgPlace": 4.25,
+        "top4Rate": 62.5,
+        "delta": -0.396
       },
       {
         "item": "크라켄의 분노",
         "games": 3,
         "avgPlace": 4,
         "top4Rate": 33.3,
-        "delta": -0.331
+        "delta": -0.335
       },
       {
-        "item": "거인의 결의",
-        "games": 8,
-        "avgPlace": 4.5,
-        "top4Rate": 37.5,
-        "delta": -0.235
+        "item": "크라운가드",
+        "games": 23,
+        "avgPlace": 4.52,
+        "top4Rate": 52.2,
+        "delta": -0.306
+      },
+      {
+        "item": "굳건한 심장",
+        "games": 17,
+        "avgPlace": 4.65,
+        "top4Rate": 52.9,
+        "delta": -0.191
       }
     ],
     "브라움": [
@@ -3607,520 +3607,520 @@ window.TFT_LIVE_META = {
         "games": 2,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.772
+        "delta": -0.77
       },
       {
         "item": "적응형 투구",
-        "games": 30,
-        "avgPlace": 3.5,
-        "top4Rate": 70,
-        "delta": -0.603
+        "games": 37,
+        "avgPlace": 3.38,
+        "top4Rate": 70.3,
+        "delta": -0.721
+      },
+      {
+        "item": "모렐로노미콘",
+        "games": 3,
+        "avgPlace": 2.33,
+        "top4Rate": 100,
+        "delta": -0.699
       },
       {
         "item": "크라켄의 분노",
         "games": 4,
         "avgPlace": 3.25,
         "top4Rate": 75,
-        "delta": -0.424
+        "delta": -0.421
       },
       {
         "item": "밤의 끝자락",
-        "games": 2,
-        "avgPlace": 3,
-        "top4Rate": 100,
-        "delta": -0.344
-      },
-      {
-        "item": "정령의 형상",
-        "games": 113,
-        "avgPlace": 3.91,
-        "top4Rate": 59.3,
-        "delta": -0.28
-      },
-      {
-        "item": "크라운가드",
-        "games": 110,
-        "avgPlace": 3.94,
-        "top4Rate": 59.1,
-        "delta": -0.256
+        "games": 4,
+        "avgPlace": 3.25,
+        "top4Rate": 75,
+        "delta": -0.421
       },
       {
         "item": "용의 발톱",
-        "games": 20,
-        "avgPlace": 3.9,
-        "top4Rate": 55,
-        "delta": -0.243
+        "games": 22,
+        "avgPlace": 3.77,
+        "top4Rate": 59.1,
+        "delta": -0.345
       },
       {
-        "item": "구인수의 격노검",
-        "games": 4,
-        "avgPlace": 3.75,
-        "top4Rate": 50,
-        "delta": -0.202
+        "item": "정령의 형상",
+        "games": 135,
+        "avgPlace": 3.9,
+        "top4Rate": 60,
+        "delta": -0.282
+      },
+      {
+        "item": "크라운가드",
+        "games": 136,
+        "avgPlace": 3.94,
+        "top4Rate": 59.6,
+        "delta": -0.246
       }
     ],
     "아펠리오스": [
       {
+        "item": "정의의 손길",
+        "games": 4,
+        "avgPlace": 2.5,
+        "top4Rate": 100,
+        "delta": -0.867
+      },
+      {
         "item": "타격대의 철퇴",
-        "games": 28,
-        "avgPlace": 3.57,
-        "top4Rate": 67.9,
-        "delta": -0.746
+        "games": 31,
+        "avgPlace": 3.61,
+        "top4Rate": 67.7,
+        "delta": -0.722
       },
       {
         "item": "죽음의 검",
-        "games": 38,
-        "avgPlace": 3.95,
-        "top4Rate": 60.5,
-        "delta": -0.444
+        "games": 46,
+        "avgPlace": 4.13,
+        "top4Rate": 54.3,
+        "delta": -0.29
       },
       {
-        "item": "정의의 손길",
+        "item": "도적의 장갑",
         "games": 2,
-        "avgPlace": 3,
-        "top4Rate": 100,
-        "delta": -0.414
-      },
-      {
-        "item": "수은",
-        "games": 3,
         "avgPlace": 4,
-        "top4Rate": 66.7,
-        "delta": -0.169
+        "top4Rate": 50,
+        "delta": -0.129
       },
       {
         "item": "무한의 대검",
-        "games": 156,
-        "avgPlace": 4.32,
-        "top4Rate": 53.2,
-        "delta": -0.126
+        "games": 188,
+        "avgPlace": 4.35,
+        "top4Rate": 52.1,
+        "delta": -0.103
+      },
+      {
+        "item": "수은",
+        "games": 4,
+        "avgPlace": 4.25,
+        "top4Rate": 50,
+        "delta": -0.09
       },
       {
         "item": "크라켄의 분노",
-        "games": 59,
-        "avgPlace": 4.42,
-        "top4Rate": 52.5,
-        "delta": -0.024
+        "games": 67,
+        "avgPlace": 4.48,
+        "top4Rate": 52.2,
+        "delta": 0.024
       },
       {
         "item": "구인수의 격노검",
-        "games": 210,
+        "games": 253,
         "avgPlace": 4.57,
-        "top4Rate": 49,
-        "delta": 0.114
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 9,
-        "avgPlace": 4.67,
-        "top4Rate": 55.6,
-        "delta": 0.139
+        "top4Rate": 48.6,
+        "delta": 0.115
       }
     ],
     "레넥톤": [
       {
         "item": "용의 발톱",
-        "games": 2,
+        "games": 3,
         "avgPlace": 3,
-        "top4Rate": 50,
-        "delta": -0.493
+        "top4Rate": 66.7,
+        "delta": -0.679
       },
       {
         "item": "밤의 끝자락",
         "games": 4,
         "avgPlace": 3.75,
         "top4Rate": 75,
-        "delta": -0.433
+        "delta": -0.472
       },
       {
         "item": "이온 충격기",
         "games": 3,
         "avgPlace": 3.67,
         "top4Rate": 66.7,
-        "delta": -0.396
-      },
-      {
-        "item": "죽음의 검",
-        "games": 3,
-        "avgPlace": 4,
-        "top4Rate": 100,
-        "delta": -0.271
+        "delta": -0.429
       },
       {
         "item": "적응형 투구",
-        "games": 83,
-        "avgPlace": 4.53,
-        "top4Rate": 53,
-        "delta": -0.183
+        "games": 93,
+        "avgPlace": 4.54,
+        "top4Rate": 52.7,
+        "delta": -0.26
       },
       {
         "item": "피바라기",
-        "games": 7,
-        "avgPlace": 4.43,
-        "top4Rate": 57.1,
-        "delta": -0.172
+        "games": 9,
+        "avgPlace": 4.44,
+        "top4Rate": 55.6,
+        "delta": -0.236
       },
       {
-        "item": "수호자의 맹세",
-        "games": 3,
-        "avgPlace": 4.33,
-        "top4Rate": 33.3,
-        "delta": -0.146
+        "item": "죽음의 검",
+        "games": 4,
+        "avgPlace": 4.5,
+        "top4Rate": 75,
+        "delta": -0.138
       },
       {
-        "item": "무한의 대검",
-        "games": 13,
+        "item": "거인의 결의",
+        "games": 39,
         "avgPlace": 4.69,
         "top4Rate": 46.2,
-        "delta": -0.023
+        "delta": -0.105
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 6,
+        "avgPlace": 4.67,
+        "top4Rate": 33.3,
+        "delta": -0.079
       }
     ],
     "신드라": [
       {
         "item": "거인 학살자",
-        "games": 6,
-        "avgPlace": 3,
-        "top4Rate": 66.7,
-        "delta": -0.55
+        "games": 7,
+        "avgPlace": 2.71,
+        "top4Rate": 71.4,
+        "delta": -0.767
+      },
+      {
+        "item": "밤의 끝자락",
+        "games": 2,
+        "avgPlace": 2,
+        "top4Rate": 100,
+        "delta": -0.58
       },
       {
         "item": "마법공학 총검",
         "games": 6,
         "avgPlace": 3.17,
         "top4Rate": 83.3,
-        "delta": -0.459
+        "delta": -0.471
       },
       {
-        "item": "공허의 지팡이",
-        "games": 12,
-        "avgPlace": 3.67,
-        "top4Rate": 66.7,
-        "delta": -0.241
+        "item": "최후의 속삭임",
+        "games": 2,
+        "avgPlace": 3,
+        "top4Rate": 100,
+        "delta": -0.294
       },
       {
         "item": "적응형 투구",
-        "games": 4,
-        "avgPlace": 3.5,
-        "top4Rate": 75,
-        "delta": -0.226
+        "games": 5,
+        "avgPlace": 3.6,
+        "top4Rate": 80,
+        "delta": -0.215
       },
       {
         "item": "태양불꽃 망토",
         "games": 8,
         "avgPlace": 3.75,
         "top4Rate": 75,
-        "delta": -0.159
+        "delta": -0.172
+      },
+      {
+        "item": "공허의 지팡이",
+        "games": 13,
+        "avgPlace": 3.85,
+        "top4Rate": 61.5,
+        "delta": -0.133
       },
       {
         "item": "모렐로노미콘",
-        "games": 10,
-        "avgPlace": 3.8,
-        "top4Rate": 70,
-        "delta": -0.139
-      },
-      {
-        "item": "보석 건틀릿",
-        "games": 18,
+        "games": 11,
         "avgPlace": 4,
-        "top4Rate": 50,
-        "delta": -0.007
-      },
-      {
-        "item": "내셔의 이빨",
-        "games": 4,
-        "avgPlace": 4,
-        "top4Rate": 75,
-        "delta": -0.004
+        "top4Rate": 63.6,
+        "delta": -0.021
       }
     ],
     "멜": [
+      {
+        "item": "수은",
+        "games": 3,
+        "avgPlace": 2.67,
+        "top4Rate": 100,
+        "delta": -0.562
+      },
       {
         "item": "피바라기",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.453
-      },
-      {
-        "item": "수은",
-        "games": 2,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
-        "delta": -0.453
-      },
-      {
-        "item": "거인 학살자",
-        "games": 31,
-        "avgPlace": 3.74,
-        "top4Rate": 61.3,
-        "delta": -0.296
-      },
-      {
-        "item": "공허의 지팡이",
-        "games": 237,
-        "avgPlace": 3.81,
-        "top4Rate": 65.4,
-        "delta": -0.274
-      },
-      {
-        "item": "대천사의 지팡이",
-        "games": 32,
-        "avgPlace": 3.78,
-        "top4Rate": 68.8,
-        "delta": -0.263
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 91,
-        "avgPlace": 3.82,
-        "top4Rate": 62.6,
-        "delta": -0.247
+        "delta": -0.476
       },
       {
         "item": "구인수의 격노검",
-        "games": 11,
-        "avgPlace": 3.73,
-        "top4Rate": 63.6,
-        "delta": -0.246
+        "games": 12,
+        "avgPlace": 3.5,
+        "top4Rate": 66.7,
+        "delta": -0.469
+      },
+      {
+        "item": "거인 학살자",
+        "games": 35,
+        "avgPlace": 3.8,
+        "top4Rate": 60,
+        "delta": -0.319
+      },
+      {
+        "item": "정의의 손길",
+        "games": 7,
+        "avgPlace": 3.71,
+        "top4Rate": 71.4,
+        "delta": -0.263
       },
       {
         "item": "푸른 파수꾼",
-        "games": 64,
-        "avgPlace": 3.84,
-        "top4Rate": 67.2,
-        "delta": -0.224
+        "games": 82,
+        "avgPlace": 3.91,
+        "top4Rate": 62.2,
+        "delta": -0.236
+      },
+      {
+        "item": "공허의 지팡이",
+        "games": 295,
+        "avgPlace": 3.94,
+        "top4Rate": 62.4,
+        "delta": -0.219
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 117,
+        "avgPlace": 3.96,
+        "top4Rate": 59.8,
+        "delta": -0.199
       }
     ],
     "자크": [
       {
         "item": "덤불 조끼",
-        "games": 31,
-        "avgPlace": 3.06,
-        "top4Rate": 77.4,
-        "delta": -1.01
+        "games": 38,
+        "avgPlace": 3.16,
+        "top4Rate": 78.9,
+        "delta": -0.931
       },
       {
         "item": "이온 충격기",
-        "games": 16,
-        "avgPlace": 3.25,
-        "top4Rate": 75,
-        "delta": -0.753
+        "games": 17,
+        "avgPlace": 3.18,
+        "top4Rate": 76.5,
+        "delta": -0.8
       },
       {
         "item": "굳건한 심장",
-        "games": 21,
-        "avgPlace": 3.9,
-        "top4Rate": 57.1,
-        "delta": -0.269
+        "games": 27,
+        "avgPlace": 3.74,
+        "top4Rate": 59.3,
+        "delta": -0.398
       },
       {
         "item": "도적의 장갑",
-        "games": 5,
-        "avgPlace": 3.8,
-        "top4Rate": 60,
-        "delta": -0.219
+        "games": 6,
+        "avgPlace": 3.83,
+        "top4Rate": 66.7,
+        "delta": -0.207
       },
       {
         "item": "워모그의 갑옷",
-        "games": 171,
-        "avgPlace": 4.03,
-        "top4Rate": 61.4,
-        "delta": -0.203
+        "games": 198,
+        "avgPlace": 4.02,
+        "top4Rate": 60.6,
+        "delta": -0.187
       },
       {
-        "item": "적응형 투구",
-        "games": 22,
-        "avgPlace": 4.05,
-        "top4Rate": 54.5,
-        "delta": -0.157
+        "item": "저녁갑주",
+        "games": 62,
+        "avgPlace": 4.03,
+        "top4Rate": 56.5,
+        "delta": -0.166
       },
       {
         "item": "모렐로노미콘",
         "games": 2,
         "avgPlace": 4,
         "top4Rate": 50,
-        "delta": -0.068
+        "delta": -0.061
       },
       {
         "item": "수은",
         "games": 2,
         "avgPlace": 4,
         "top4Rate": 50,
-        "delta": -0.068
+        "delta": -0.061
       }
     ],
     "베인": [
-      {
-        "item": "정의의 손길",
-        "games": 2,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
-        "delta": -0.524
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 23,
-        "avgPlace": 3.78,
-        "top4Rate": 69.6,
-        "delta": -0.452
-      },
       {
         "item": "공허의 지팡이",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.381
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 6,
-        "avgPlace": 3.67,
-        "top4Rate": 66.7,
         "delta": -0.363
       },
       {
-        "item": "죽음의 검",
-        "games": 94,
-        "avgPlace": 4.11,
-        "top4Rate": 57.4,
-        "delta": -0.215
+        "item": "스테락의 도전",
+        "games": 2,
+        "avgPlace": 3,
+        "top4Rate": 100,
+        "delta": -0.363
+      },
+      {
+        "item": "정의의 손길",
+        "games": 4,
+        "avgPlace": 3.5,
+        "top4Rate": 75,
+        "delta": -0.343
+      },
+      {
+        "item": "수은",
+        "games": 8,
+        "avgPlace": 3.88,
+        "top4Rate": 75,
+        "delta": -0.244
+      },
+      {
+        "item": "밤의 끝자락",
+        "games": 4,
+        "avgPlace": 3.75,
+        "top4Rate": 50,
+        "delta": -0.232
       },
       {
         "item": "거인 학살자",
-        "games": 52,
-        "avgPlace": 4.15,
-        "top4Rate": 57.7,
-        "delta": -0.163
+        "games": 62,
+        "avgPlace": 4.06,
+        "top4Rate": 59.7,
+        "delta": -0.191
       },
       {
-        "item": "최후의 속삭임",
-        "games": 148,
-        "avgPlace": 4.18,
-        "top4Rate": 58.8,
-        "delta": -0.146
+        "item": "태양불꽃 망토",
+        "games": 31,
+        "avgPlace": 4.1,
+        "top4Rate": 61.3,
+        "delta": -0.15
       },
       {
-        "item": "쇼진의 창",
-        "games": 2,
-        "avgPlace": 4,
-        "top4Rate": 100,
-        "delta": -0.095
+        "item": "죽음의 검",
+        "games": 112,
+        "avgPlace": 4.14,
+        "top4Rate": 56.3,
+        "delta": -0.123
       }
     ],
     "그레이브즈": [
       {
+        "item": "마법공학 총검",
+        "games": 18,
+        "avgPlace": 3.17,
+        "top4Rate": 77.8,
+        "delta": -0.565
+      },
+      {
         "item": "도적의 장갑",
-        "games": 40,
-        "avgPlace": 3.27,
-        "top4Rate": 77.5,
-        "delta": -0.6
+        "games": 48,
+        "avgPlace": 3.35,
+        "top4Rate": 75,
+        "delta": -0.484
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 79,
+        "avgPlace": 3.38,
+        "top4Rate": 74.7,
+        "delta": -0.478
       },
       {
         "item": "적응형 투구",
         "games": 5,
         "avgPlace": 3,
         "top4Rate": 60,
-        "delta": -0.475
+        "delta": -0.444
       },
       {
-        "item": "마법공학 총검",
-        "games": 16,
-        "avgPlace": 3.38,
-        "top4Rate": 75,
-        "delta": -0.438
-      },
-      {
-        "item": "굳건한 심장",
-        "games": 4,
-        "avgPlace": 3,
-        "top4Rate": 75,
-        "delta": -0.422
-      },
-      {
-        "item": "타격대의 철퇴",
-        "games": 60,
-        "avgPlace": 3.52,
-        "top4Rate": 71.7,
-        "delta": -0.4
+        "item": "구인수의 격노검",
+        "games": 15,
+        "avgPlace": 3.33,
+        "top4Rate": 73.3,
+        "delta": -0.416
       },
       {
         "item": "용의 발톱",
         "games": 3,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.356
+        "delta": -0.333
       },
       {
-        "item": "덤불 조끼",
-        "games": 2,
-        "avgPlace": 3,
-        "top4Rate": 100,
-        "delta": -0.271
+        "item": "최후의 속삭임",
+        "games": 54,
+        "avgPlace": 3.57,
+        "top4Rate": 68.5,
+        "delta": -0.288
       },
       {
-        "item": "구인수의 격노검",
-        "games": 12,
-        "avgPlace": 3.58,
-        "top4Rate": 66.7,
-        "delta": -0.259
+        "item": "거인의 결의",
+        "games": 29,
+        "avgPlace": 3.55,
+        "top4Rate": 72.4,
+        "delta": -0.287
       }
     ],
     "스웨인": [
       {
         "item": "덤불 조끼",
-        "games": 18,
-        "avgPlace": 3.17,
-        "top4Rate": 83.3,
-        "delta": -0.83
+        "games": 21,
+        "avgPlace": 3.05,
+        "top4Rate": 85.7,
+        "delta": -0.962
       },
       {
         "item": "이온 충격기",
-        "games": 27,
-        "avgPlace": 3.44,
-        "top4Rate": 70.4,
-        "delta": -0.661
-      },
-      {
-        "item": "수호자의 맹세",
-        "games": 47,
-        "avgPlace": 3.77,
-        "top4Rate": 61.7,
-        "delta": -0.417
-      },
-      {
-        "item": "적응형 투구",
-        "games": 19,
-        "avgPlace": 3.74,
-        "top4Rate": 63.2,
-        "delta": -0.388
+        "games": 34,
+        "avgPlace": 3.65,
+        "top4Rate": 67.6,
+        "delta": -0.515
       },
       {
         "item": "태양불꽃 망토",
-        "games": 59,
-        "avgPlace": 3.81,
-        "top4Rate": 62.7,
-        "delta": -0.382
+        "games": 73,
+        "avgPlace": 3.75,
+        "top4Rate": 67.1,
+        "delta": -0.454
       },
       {
-        "item": "푸른 파수꾼",
-        "games": 2,
-        "avgPlace": 3,
-        "top4Rate": 100,
-        "delta": -0.351
+        "item": "수호자의 맹세",
+        "games": 54,
+        "avgPlace": 3.83,
+        "top4Rate": 61.1,
+        "delta": -0.371
       },
       {
         "item": "스테락의 도전",
-        "games": 17,
-        "avgPlace": 3.88,
-        "top4Rate": 64.7,
-        "delta": -0.267
+        "games": 21,
+        "avgPlace": 3.86,
+        "top4Rate": 61.9,
+        "delta": -0.308
       },
       {
-        "item": "정령의 형상",
-        "games": 60,
-        "avgPlace": 4.05,
-        "top4Rate": 56.7,
-        "delta": -0.164
+        "item": "적응형 투구",
+        "games": 24,
+        "avgPlace": 3.92,
+        "top4Rate": 58.3,
+        "delta": -0.266
+      },
+      {
+        "item": "저녁갑주",
+        "games": 31,
+        "avgPlace": 3.97,
+        "top4Rate": 58.1,
+        "delta": -0.233
+      },
+      {
+        "item": "정의의 손길",
+        "games": 4,
+        "avgPlace": 3.75,
+        "top4Rate": 75,
+        "delta": -0.217
       }
     ],
     "바드": [
@@ -4129,93 +4129,93 @@ window.TFT_LIVE_META = {
         "games": 3,
         "avgPlace": 2.67,
         "top4Rate": 100,
-        "delta": -0.675
+        "delta": -0.702
       },
       {
         "item": "내셔의 이빨",
-        "games": 8,
-        "avgPlace": 3.88,
-        "top4Rate": 62.5,
-        "delta": -0.363
+        "games": 11,
+        "avgPlace": 3.64,
+        "top4Rate": 72.7,
+        "delta": -0.62
       },
       {
         "item": "거인 학살자",
-        "games": 13,
-        "avgPlace": 4,
-        "top4Rate": 69.2,
-        "delta": -0.336
+        "games": 16,
+        "avgPlace": 3.88,
+        "top4Rate": 68.8,
+        "delta": -0.505
       },
       {
         "item": "수은",
-        "games": 4,
-        "avgPlace": 3.75,
-        "top4Rate": 50,
-        "delta": -0.318
+        "games": 5,
+        "avgPlace": 3.6,
+        "top4Rate": 60,
+        "delta": -0.469
       },
       {
-        "item": "최후의 속삭임",
-        "games": 4,
-        "avgPlace": 3.75,
-        "top4Rate": 50,
-        "delta": -0.318
+        "item": "정의의 손길",
+        "games": 2,
+        "avgPlace": 3,
+        "top4Rate": 100,
+        "delta": -0.439
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 38,
+        "avgPlace": 4.26,
+        "top4Rate": 60.5,
+        "delta": -0.243
       },
       {
         "item": "푸른 파수꾼",
-        "games": 7,
+        "games": 9,
+        "avgPlace": 4.22,
+        "top4Rate": 44.4,
+        "delta": -0.203
+      },
+      {
+        "item": "크라켄의 분노",
+        "games": 3,
         "avgPlace": 4,
-        "top4Rate": 42.9,
-        "delta": -0.272
-      },
-      {
-        "item": "라바돈의 죽음모자",
-        "games": 14,
-        "avgPlace": 4.14,
-        "top4Rate": 78.6,
-        "delta": -0.238
-      },
-      {
-        "item": "공허의 지팡이",
-        "games": 66,
-        "avgPlace": 4.26,
-        "top4Rate": 56.1,
-        "delta": -0.193
+        "top4Rate": 33.3,
+        "delta": -0.202
       }
     ],
     "아무무": [
       {
         "item": "도적의 장갑",
-        "games": 4,
-        "avgPlace": 2.75,
-        "top4Rate": 75,
-        "delta": -0.692
+        "games": 6,
+        "avgPlace": 3.17,
+        "top4Rate": 83.3,
+        "delta": -0.623
       },
       {
         "item": "내셔의 이빨",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.516
+        "delta": -0.517
       },
       {
         "item": "타격대의 철퇴",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.516
+        "delta": -0.517
+      },
+      {
+        "item": "수호자의 맹세",
+        "games": 31,
+        "avgPlace": 3.94,
+        "top4Rate": 58.1,
+        "delta": -0.321
       },
       {
         "item": "정령의 형상",
-        "games": 87,
-        "avgPlace": 3.84,
-        "top4Rate": 64.4,
-        "delta": -0.443
-      },
-      {
-        "item": "덤불 조끼",
-        "games": 6,
-        "avgPlace": 3.67,
-        "top4Rate": 66.7,
-        "delta": -0.35
+        "games": 104,
+        "avgPlace": 3.98,
+        "top4Rate": 61.5,
+        "delta": -0.312
       },
       {
         "item": "수은",
@@ -4225,76 +4225,76 @@ window.TFT_LIVE_META = {
         "delta": -0.231
       },
       {
-        "item": "거인의 결의",
-        "games": 10,
-        "avgPlace": 4,
-        "top4Rate": 50,
-        "delta": -0.205
+        "item": "크라운가드",
+        "games": 93,
+        "avgPlace": 4.12,
+        "top4Rate": 57,
+        "delta": -0.18
       },
       {
-        "item": "크라운가드",
-        "games": 71,
-        "avgPlace": 4.17,
-        "top4Rate": 54.9,
-        "delta": -0.13
+        "item": "덤불 조끼",
+        "games": 7,
+        "avgPlace": 4.29,
+        "top4Rate": 57.1,
+        "delta": -0.013
       }
     ],
     "갈리오": [
       {
-        "item": "굳건한 심장",
-        "games": 28,
-        "avgPlace": 3.79,
-        "top4Rate": 71.4,
-        "delta": -0.633
+        "item": "죽음의 검",
+        "games": 2,
+        "avgPlace": 2,
+        "top4Rate": 100,
+        "delta": -0.712
       },
       {
-        "item": "태양불꽃 망토",
-        "games": 35,
-        "avgPlace": 3.91,
-        "top4Rate": 57.1,
-        "delta": -0.54
+        "item": "공허의 지팡이",
+        "games": 3,
+        "avgPlace": 3,
+        "top4Rate": 66.7,
+        "delta": -0.56
       },
       {
         "item": "라바돈의 죽음모자",
         "games": 3,
         "avgPlace": 3.33,
         "top4Rate": 66.7,
-        "delta": -0.449
+        "delta": -0.435
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 41,
+        "avgPlace": 4.05,
+        "top4Rate": 53.7,
+        "delta": -0.395
       },
       {
         "item": "수은",
         "games": 8,
         "avgPlace": 3.88,
         "top4Rate": 62.5,
-        "delta": -0.404
-      },
-      {
-        "item": "적응형 투구",
-        "games": 15,
-        "avgPlace": 4.07,
-        "top4Rate": 60,
-        "delta": -0.349
-      },
-      {
-        "item": "피바라기",
-        "games": 8,
-        "avgPlace": 4,
-        "top4Rate": 62.5,
-        "delta": -0.327
+        "delta": -0.38
       },
       {
         "item": "정의의 손길",
-        "games": 3,
-        "avgPlace": 3.67,
+        "games": 5,
+        "avgPlace": 3.8,
         "top4Rate": 100,
-        "delta": -0.324
+        "delta": -0.346
       },
       {
-        "item": "보석 건틀릿",
-        "games": 4,
+        "item": "굳건한 심장",
+        "games": 37,
+        "avgPlace": 4.11,
+        "top4Rate": 62.2,
+        "delta": -0.338
+      },
+      {
+        "item": "피바라기",
+        "games": 11,
         "avgPlace": 4,
-        "top4Rate": 50,
-        "delta": -0.236
+        "top4Rate": 63.6,
+        "delta": -0.338
       }
     ],
     "징크스": [
@@ -4303,56 +4303,56 @@ window.TFT_LIVE_META = {
         "games": 3,
         "avgPlace": 3.33,
         "top4Rate": 66.7,
-        "delta": -0.391
-      },
-      {
-        "item": "거인 학살자",
-        "games": 30,
-        "avgPlace": 3.97,
-        "top4Rate": 70,
-        "delta": -0.351
+        "delta": -0.399
       },
       {
         "item": "타격대의 철퇴",
-        "games": 22,
-        "avgPlace": 4,
-        "top4Rate": 63.6,
-        "delta": -0.306
+        "games": 31,
+        "avgPlace": 3.94,
+        "top4Rate": 64.5,
+        "delta": -0.398
       },
       {
-        "item": "죽음의 검",
-        "games": 61,
-        "avgPlace": 4.26,
-        "top4Rate": 49.2,
-        "delta": -0.105
+        "item": "거인 학살자",
+        "games": 39,
+        "avgPlace": 4.23,
+        "top4Rate": 59,
+        "delta": -0.148
+      },
+      {
+        "item": "무한의 대검",
+        "games": 275,
+        "avgPlace": 4.34,
+        "top4Rate": 50.9,
+        "delta": -0.058
       },
       {
         "item": "구인수의 격노검",
-        "games": 279,
+        "games": 353,
         "avgPlace": 4.37,
-        "top4Rate": 52,
-        "delta": -0.01
-      },
-      {
-        "item": "최후의 속삭임",
-        "games": 124,
-        "avgPlace": 4.4,
-        "top4Rate": 47.6,
-        "delta": 0.026
+        "top4Rate": 51.8,
+        "delta": -0.026
       },
       {
         "item": "마법공학 총검",
         "games": 4,
         "avgPlace": 4.5,
         "top4Rate": 50,
-        "delta": 0.055
+        "delta": 0.046
       },
       {
-        "item": "무한의 대검",
-        "games": 224,
-        "avgPlace": 4.43,
-        "top4Rate": 48.7,
+        "item": "크라켄의 분노",
+        "games": 81,
+        "avgPlace": 4.46,
+        "top4Rate": 49.4,
         "delta": 0.056
+      },
+      {
+        "item": "죽음의 검",
+        "games": 83,
+        "avgPlace": 4.47,
+        "top4Rate": 45.8,
+        "delta": 0.068
       }
     ],
     "오로라": [
@@ -4361,114 +4361,114 @@ window.TFT_LIVE_META = {
         "games": 2,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.691
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 25,
-        "avgPlace": 3.24,
-        "top4Rate": 72,
-        "delta": -0.566
+        "delta": -0.707
       },
       {
         "item": "도적의 장갑",
-        "games": 18,
-        "avgPlace": 3.28,
-        "top4Rate": 72.2,
-        "delta": -0.502
+        "games": 22,
+        "avgPlace": 3.27,
+        "top4Rate": 72.7,
+        "delta": -0.573
       },
       {
-        "item": "정의의 손길",
-        "games": 8,
-        "avgPlace": 3.13,
-        "top4Rate": 75,
-        "delta": -0.488
-      },
-      {
-        "item": "무한의 대검",
-        "games": 4,
-        "avgPlace": 3,
-        "top4Rate": 75,
-        "delta": -0.408
+        "item": "푸른 파수꾼",
+        "games": 33,
+        "avgPlace": 3.42,
+        "top4Rate": 66.7,
+        "delta": -0.479
       },
       {
         "item": "태양불꽃 망토",
-        "games": 56,
-        "avgPlace": 3.59,
-        "top4Rate": 66.1,
-        "delta": -0.303
+        "games": 68,
+        "avgPlace": 3.65,
+        "top4Rate": 67.6,
+        "delta": -0.306
       },
       {
-        "item": "최후의 속삭임",
-        "games": 6,
-        "avgPlace": 3.67,
-        "top4Rate": 66.7,
-        "delta": -0.138
+        "item": "덤불 조끼",
+        "games": 2,
+        "avgPlace": 3,
+        "top4Rate": 100,
+        "delta": -0.279
+      },
+      {
+        "item": "무한의 대검",
+        "games": 5,
+        "avgPlace": 3.6,
+        "top4Rate": 60,
+        "delta": -0.188
       },
       {
         "item": "공허의 지팡이",
-        "games": 63,
-        "avgPlace": 3.78,
-        "top4Rate": 66.7,
-        "delta": -0.131
+        "games": 81,
+        "avgPlace": 3.8,
+        "top4Rate": 65.4,
+        "delta": -0.163
+      },
+      {
+        "item": "대천사의 지팡이",
+        "games": 29,
+        "avgPlace": 3.79,
+        "top4Rate": 69,
+        "delta": -0.156
       }
     ],
     "티버": [
       {
-        "item": "용의 발톱",
-        "games": 6,
-        "avgPlace": 3,
-        "top4Rate": 83.3,
-        "delta": -0.562
-      },
-      {
         "item": "피바라기",
-        "games": 4,
-        "avgPlace": 3,
-        "top4Rate": 75,
-        "delta": -0.458
+        "games": 5,
+        "avgPlace": 3.4,
+        "top4Rate": 60,
+        "delta": -0.297
       },
       {
         "item": "모렐로노미콘",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 50,
-        "delta": -0.295
+        "delta": -0.284
       },
       {
-        "item": "도적의 장갑",
-        "games": 8,
-        "avgPlace": 3.63,
-        "top4Rate": 75,
-        "delta": -0.25
+        "item": "용의 발톱",
+        "games": 9,
+        "avgPlace": 3.56,
+        "top4Rate": 66.7,
+        "delta": -0.282
       },
       {
-        "item": "덤불 조끼",
-        "games": 4,
-        "avgPlace": 3.5,
-        "top4Rate": 75,
-        "delta": -0.236
+        "item": "굳건한 심장",
+        "games": 3,
+        "avgPlace": 3.33,
+        "top4Rate": 66.7,
+        "delta": -0.248
       },
       {
         "item": "저녁갑주",
-        "games": 12,
-        "avgPlace": 4,
-        "top4Rate": 50,
-        "delta": -0.022
+        "games": 15,
+        "avgPlace": 3.73,
+        "top4Rate": 53.3,
+        "delta": -0.195
       },
       {
-        "item": "워모그의 갑옷",
+        "item": "도적의 장갑",
         "games": 9,
-        "avgPlace": 4,
-        "top4Rate": 44.4,
-        "delta": -0.02
+        "avgPlace": 3.78,
+        "top4Rate": 66.7,
+        "delta": -0.139
+      },
+      {
+        "item": "덤불 조끼",
+        "games": 7,
+        "avgPlace": 3.86,
+        "top4Rate": 71.4,
+        "delta": -0.08
       },
       {
         "item": "스테락의 도전",
         "games": 4,
         "avgPlace": 4,
         "top4Rate": 50,
-        "delta": -0.014
+        "delta": 0.003
       }
     ],
     "쉬바나": [
@@ -4481,10 +4481,10 @@ window.TFT_LIVE_META = {
       },
       {
         "item": "덤불 조끼",
-        "games": 17,
-        "avgPlace": 3.29,
-        "top4Rate": 70.6,
-        "delta": -0.685
+        "games": 22,
+        "avgPlace": 3.59,
+        "top4Rate": 68.2,
+        "delta": -0.481
       },
       {
         "item": "무한의 대검",
@@ -4494,25 +4494,25 @@ window.TFT_LIVE_META = {
         "delta": -0.48
       },
       {
-        "item": "수호자의 맹세",
-        "games": 39,
-        "avgPlace": 3.9,
-        "top4Rate": 64.1,
-        "delta": -0.251
-      },
-      {
-        "item": "스테락의 도전",
-        "games": 11,
-        "avgPlace": 3.82,
-        "top4Rate": 63.6,
-        "delta": -0.249
-      },
-      {
         "item": "크라운가드",
-        "games": 87,
-        "avgPlace": 3.94,
-        "top4Rate": 57.5,
-        "delta": -0.225
+        "games": 110,
+        "avgPlace": 3.9,
+        "top4Rate": 60,
+        "delta": -0.269
+      },
+      {
+        "item": "수호자의 맹세",
+        "games": 51,
+        "avgPlace": 3.9,
+        "top4Rate": 60.8,
+        "delta": -0.254
+      },
+      {
+        "item": "정의의 손길",
+        "games": 3,
+        "avgPlace": 3.67,
+        "top4Rate": 66.7,
+        "delta": -0.193
       },
       {
         "item": "거인의 결의",
@@ -4522,69 +4522,69 @@ window.TFT_LIVE_META = {
         "delta": -0.124
       },
       {
-        "item": "태양불꽃 망토",
-        "games": 28,
-        "avgPlace": 4.04,
-        "top4Rate": 50,
-        "delta": -0.123
+        "item": "워모그의 갑옷",
+        "games": 133,
+        "avgPlace": 4.06,
+        "top4Rate": 57.9,
+        "delta": -0.116
       }
     ],
     "그웬": [
       {
         "item": "거인 학살자",
-        "games": 15,
-        "avgPlace": 2.93,
-        "top4Rate": 80,
-        "delta": -0.546
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 14,
-        "avgPlace": 2.93,
-        "top4Rate": 85.7,
-        "delta": -0.54
-      },
-      {
-        "item": "타격대의 철퇴",
-        "games": 9,
-        "avgPlace": 2.89,
-        "top4Rate": 77.8,
-        "delta": -0.497
-      },
-      {
-        "item": "공허의 지팡이",
-        "games": 29,
-        "avgPlace": 3.14,
-        "top4Rate": 75.9,
-        "delta": -0.447
-      },
-      {
-        "item": "내셔의 이빨",
-        "games": 9,
-        "avgPlace": 3,
-        "top4Rate": 55.6,
-        "delta": -0.425
+        "games": 19,
+        "avgPlace": 2.95,
+        "top4Rate": 78.9,
+        "delta": -0.57
       },
       {
         "item": "수은",
-        "games": 6,
-        "avgPlace": 3.17,
+        "games": 8,
+        "avgPlace": 3,
+        "top4Rate": 75,
+        "delta": -0.411
+      },
+      {
+        "item": "푸른 파수꾼",
+        "games": 18,
+        "avgPlace": 3.33,
+        "top4Rate": 72.2,
+        "delta": -0.262
+      },
+      {
+        "item": "공허의 지팡이",
+        "games": 35,
+        "avgPlace": 3.37,
+        "top4Rate": 71.4,
+        "delta": -0.259
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 12,
+        "avgPlace": 3.33,
         "top4Rate": 66.7,
-        "delta": -0.27
+        "delta": -0.236
       },
       {
         "item": "이온 충격기",
-        "games": 13,
-        "avgPlace": 3.38,
-        "top4Rate": 69.2,
-        "delta": -0.2
+        "games": 14,
+        "avgPlace": 3.36,
+        "top4Rate": 71.4,
+        "delta": -0.229
       },
       {
-        "item": "보석 건틀릿",
-        "games": 68,
-        "avgPlace": 3.53,
-        "top4Rate": 69.1,
-        "delta": -0.123
+        "item": "거인의 결의",
+        "games": 14,
+        "avgPlace": 3.43,
+        "top4Rate": 78.6,
+        "delta": -0.176
+      },
+      {
+        "item": "피바라기",
+        "games": 26,
+        "avgPlace": 3.46,
+        "top4Rate": 73.1,
+        "delta": -0.173
       }
     ],
     "리 신": [
@@ -4593,114 +4593,114 @@ window.TFT_LIVE_META = {
         "games": 4,
         "avgPlace": 1.75,
         "top4Rate": 100,
-        "delta": -0.757
+        "delta": -0.749
       },
       {
         "item": "수은",
         "games": 6,
         "avgPlace": 2.5,
         "top4Rate": 83.3,
-        "delta": -0.52
-      },
-      {
-        "item": "정의의 손길",
-        "games": 17,
-        "avgPlace": 2.94,
-        "top4Rate": 70.6,
-        "delta": -0.395
+        "delta": -0.51
       },
       {
         "item": "거인 학살자",
-        "games": 4,
-        "avgPlace": 2.75,
-        "top4Rate": 75,
-        "delta": -0.312
+        "games": 5,
+        "avgPlace": 2.6,
+        "top4Rate": 80,
+        "delta": -0.417
       },
       {
         "item": "태양불꽃 망토",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.272
+        "delta": -0.267
       },
       {
         "item": "타격대의 철퇴",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.272
+        "delta": -0.267
       },
       {
         "item": "크라운가드",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 50,
-        "delta": -0.129
+        "delta": -0.124
       },
       {
         "item": "수호자의 맹세",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.129
-      }
-    ],
-    "유미": [
-      {
-        "item": "마법공학 총검",
-        "games": 39,
-        "avgPlace": 3.67,
-        "top4Rate": 69.2,
-        "delta": -0.55
-      },
-      {
-        "item": "대천사의 지팡이",
-        "games": 32,
-        "avgPlace": 3.66,
-        "top4Rate": 75,
-        "delta": -0.546
-      },
-      {
-        "item": "라바돈의 죽음모자",
-        "games": 49,
-        "avgPlace": 3.84,
-        "top4Rate": 61.2,
-        "delta": -0.409
+        "delta": -0.124
       },
       {
         "item": "도적의 장갑",
         "games": 8,
-        "avgPlace": 3.63,
+        "avgPlace": 3.25,
         "top4Rate": 62.5,
-        "delta": -0.408
+        "delta": -0.114
+      }
+    ],
+    "유미": [
+      {
+        "item": "라바돈의 죽음모자",
+        "games": 61,
+        "avgPlace": 3.77,
+        "top4Rate": 63.9,
+        "delta": -0.57
+      },
+      {
+        "item": "마법공학 총검",
+        "games": 43,
+        "avgPlace": 3.79,
+        "top4Rate": 65.1,
+        "delta": -0.534
       },
       {
         "item": "밤의 끝자락",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.368
+        "delta": -0.396
+      },
+      {
+        "item": "대천사의 지팡이",
+        "games": 41,
+        "avgPlace": 4,
+        "top4Rate": 65.9,
+        "delta": -0.345
+      },
+      {
+        "item": "최후의 속삭임",
+        "games": 5,
+        "avgPlace": 3.8,
+        "top4Rate": 80,
+        "delta": -0.293
       },
       {
         "item": "이온 충격기",
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 100,
-        "delta": -0.225
+        "delta": -0.253
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 20,
+        "avgPlace": 4.15,
+        "top4Rate": 55,
+        "delta": -0.189
       },
       {
         "item": "쇼진의 창",
-        "games": 87,
-        "avgPlace": 4.26,
-        "top4Rate": 49.4,
-        "delta": -0.022
-      },
-      {
-        "item": "모렐로노미콘",
-        "games": 147,
-        "avgPlace": 4.27,
-        "top4Rate": 52.4,
-        "delta": -0.015
+        "games": 107,
+        "avgPlace": 4.25,
+        "top4Rate": 52.3,
+        "delta": -0.128
       }
     ],
     "아리": [
@@ -4709,404 +4709,404 @@ window.TFT_LIVE_META = {
         "games": 3,
         "avgPlace": 1.33,
         "top4Rate": 100,
-        "delta": -1.157
+        "delta": -1.185
       },
       {
         "item": "마법공학 총검",
-        "games": 26,
-        "avgPlace": 4.12,
-        "top4Rate": 65.4,
-        "delta": -0.254
-      },
-      {
-        "item": "쇼진의 창",
-        "games": 256,
-        "avgPlace": 4.23,
-        "top4Rate": 53.9,
-        "delta": -0.181
+        "games": 30,
+        "avgPlace": 4.17,
+        "top4Rate": 60,
+        "delta": -0.28
       },
       {
         "item": "태양불꽃 망토",
-        "games": 24,
-        "avgPlace": 4.33,
-        "top4Rate": 58.3,
-        "delta": -0.071
+        "games": 26,
+        "avgPlace": 4.31,
+        "top4Rate": 61.5,
+        "delta": -0.155
       },
       {
-        "item": "라바돈의 죽음모자",
-        "games": 76,
-        "avgPlace": 4.37,
-        "top4Rate": 50,
-        "delta": -0.047
+        "item": "쇼진의 창",
+        "games": 306,
+        "avgPlace": 4.34,
+        "top4Rate": 52.3,
+        "delta": -0.154
       },
       {
         "item": "타격대의 철퇴",
-        "games": 124,
-        "avgPlace": 4.42,
-        "top4Rate": 48.4,
-        "delta": 0.001
+        "games": 151,
+        "avgPlace": 4.45,
+        "top4Rate": 49,
+        "delta": -0.041
+      },
+      {
+        "item": "구인수의 격노검",
+        "games": 4,
+        "avgPlace": 4.5,
+        "top4Rate": 50,
+        "delta": 0.003
       },
       {
         "item": "보석 건틀릿",
-        "games": 317,
-        "avgPlace": 4.44,
-        "top4Rate": 50.5,
-        "delta": 0.016
+        "games": 383,
+        "avgPlace": 4.54,
+        "top4Rate": 48.8,
+        "delta": 0.042
       },
       {
-        "item": "거인 학살자",
-        "games": 22,
-        "avgPlace": 4.59,
-        "top4Rate": 50,
-        "delta": 0.14
+        "item": "라바돈의 죽음모자",
+        "games": 89,
+        "avgPlace": 4.55,
+        "top4Rate": 46.1,
+        "delta": 0.055
       }
     ],
     "가렌": [
       {
         "item": "피바라기",
-        "games": 16,
-        "avgPlace": 3.25,
-        "top4Rate": 75,
-        "delta": -0.688
+        "games": 23,
+        "avgPlace": 2.91,
+        "top4Rate": 78.3,
+        "delta": -1.044
       },
       {
         "item": "덤불 조끼",
-        "games": 25,
-        "avgPlace": 3.36,
-        "top4Rate": 68,
-        "delta": -0.661
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 22,
-        "avgPlace": 3.55,
-        "top4Rate": 63.6,
-        "delta": -0.496
-      },
-      {
-        "item": "도적의 장갑",
-        "games": 30,
-        "avgPlace": 3.63,
-        "top4Rate": 66.7,
-        "delta": -0.446
+        "games": 26,
+        "avgPlace": 3.35,
+        "top4Rate": 69.2,
+        "delta": -0.702
       },
       {
         "item": "수은",
-        "games": 4,
-        "avgPlace": 3.25,
-        "top4Rate": 75,
-        "delta": -0.402
-      },
-      {
-        "item": "정의의 손길",
         "games": 5,
-        "avgPlace": 3.4,
-        "top4Rate": 60,
-        "delta": -0.377
+        "avgPlace": 3,
+        "top4Rate": 80,
+        "delta": -0.592
       },
       {
         "item": "용의 발톱",
-        "games": 24,
-        "avgPlace": 3.71,
-        "top4Rate": 58.3,
-        "delta": -0.368
+        "games": 30,
+        "avgPlace": 3.6,
+        "top4Rate": 60,
+        "delta": -0.5
+      },
+      {
+        "item": "저녁갑주",
+        "games": 17,
+        "avgPlace": 3.59,
+        "top4Rate": 64.7,
+        "delta": -0.46
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 28,
+        "avgPlace": 3.64,
+        "top4Rate": 60.7,
+        "delta": -0.459
       },
       {
         "item": "거인 학살자",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.33
+        "delta": -0.338
+      },
+      {
+        "item": "마법공학 총검",
+        "games": 3,
+        "avgPlace": 3.33,
+        "top4Rate": 66.7,
+        "delta": -0.319
       }
     ],
     "세나": [
+      {
+        "item": "적응형 투구",
+        "games": 2,
+        "avgPlace": 2,
+        "top4Rate": 100,
+        "delta": -0.821
+      },
       {
         "item": "내셔의 이빨",
         "games": 3,
         "avgPlace": 3.67,
         "top4Rate": 66.7,
-        "delta": -0.483
+        "delta": -0.452
+      },
+      {
+        "item": "거인 학살자",
+        "games": 6,
+        "avgPlace": 4.33,
+        "top4Rate": 50,
+        "delta": -0.294
       },
       {
         "item": "구인수의 격노검",
         "games": 4,
         "avgPlace": 4.25,
         "top4Rate": 50,
-        "delta": -0.314
+        "delta": -0.277
       },
       {
         "item": "쇼진의 창",
-        "games": 73,
-        "avgPlace": 4.68,
-        "top4Rate": 49.3,
-        "delta": -0.253
+        "games": 87,
+        "avgPlace": 4.74,
+        "top4Rate": 49.4,
+        "delta": -0.129
       },
       {
-        "item": "거인 학살자",
-        "games": 5,
-        "avgPlace": 4.6,
-        "top4Rate": 40,
-        "delta": -0.178
+        "item": "푸른 파수꾼",
+        "games": 9,
+        "avgPlace": 4.78,
+        "top4Rate": 33.3,
+        "delta": -0.061
       },
       {
         "item": "무한의 대검",
-        "games": 44,
-        "avgPlace": 4.98,
-        "top4Rate": 45.5,
-        "delta": 0.02
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 3,
-        "avgPlace": 5.33,
-        "top4Rate": 33.3,
-        "delta": 0.142
+        "games": 51,
+        "avgPlace": 4.88,
+        "top4Rate": 47.1,
+        "delta": 0.009
       },
       {
         "item": "타격대의 철퇴",
         "games": 2,
         "avgPlace": 5.5,
         "top4Rate": 50,
-        "delta": 0.156
-      },
-      {
-        "item": "최후의 속삭임",
-        "games": 6,
-        "avgPlace": 5.67,
-        "top4Rate": 33.3,
-        "delta": 0.388
+        "delta": 0.179
       }
     ],
     "야스오": [
-      {
-        "item": "스테락의 도전",
-        "games": 18,
-        "avgPlace": 3.06,
-        "top4Rate": 77.8,
-        "delta": -1.087
-      },
       {
         "item": "죽음의 검",
         "games": 7,
         "avgPlace": 3.14,
         "top4Rate": 85.7,
-        "delta": -0.76
+        "delta": -0.833
       },
       {
-        "item": "도적의 장갑",
-        "games": 12,
-        "avgPlace": 3.58,
-        "top4Rate": 66.7,
-        "delta": -0.608
+        "item": "스테락의 도전",
+        "games": 28,
+        "avgPlace": 3.71,
+        "top4Rate": 67.9,
+        "delta": -0.726
       },
       {
         "item": "타격대의 철퇴",
-        "games": 5,
-        "avgPlace": 3.6,
-        "top4Rate": 80,
-        "delta": -0.422
+        "games": 7,
+        "avgPlace": 3.57,
+        "top4Rate": 71.4,
+        "delta": -0.583
       },
       {
-        "item": "저녁갑주",
-        "games": 2,
-        "avgPlace": 3.5,
-        "top4Rate": 50,
-        "delta": -0.27
-      },
-      {
-        "item": "크라켄의 분노",
-        "games": 2,
-        "avgPlace": 3.5,
-        "top4Rate": 50,
-        "delta": -0.27
+        "item": "밤의 끝자락",
+        "games": 25,
+        "avgPlace": 4.12,
+        "top4Rate": 60,
+        "delta": -0.375
       },
       {
         "item": "태양불꽃 망토",
         "games": 7,
         "avgPlace": 4,
         "top4Rate": 57.1,
-        "delta": -0.26
+        "delta": -0.333
       },
       {
-        "item": "구인수의 격노검",
+        "item": "크라켄의 분노",
+        "games": 2,
+        "avgPlace": 3.5,
+        "top4Rate": 50,
+        "delta": -0.306
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 15,
+        "avgPlace": 4.2,
+        "top4Rate": 60,
+        "delta": -0.278
+      },
+      {
+        "item": "대천사의 지팡이",
         "games": 3,
-        "avgPlace": 4,
+        "avgPlace": 4.33,
         "top4Rate": 66.7,
-        "delta": -0.167
+        "delta": -0.089
       }
     ],
     "요릭": [
       {
+        "item": "죽음의 검",
+        "games": 3,
+        "avgPlace": 2,
+        "top4Rate": 100,
+        "delta": -0.766
+      },
+      {
         "item": "용의 발톱",
-        "games": 44,
-        "avgPlace": 3.25,
-        "top4Rate": 70.5,
-        "delta": -0.71
+        "games": 52,
+        "avgPlace": 3.33,
+        "top4Rate": 69.2,
+        "delta": -0.652
+      },
+      {
+        "item": "이온 충격기",
+        "games": 28,
+        "avgPlace": 3.61,
+        "top4Rate": 64.3,
+        "delta": -0.369
       },
       {
         "item": "덤불 조끼",
-        "games": 34,
-        "avgPlace": 3.38,
-        "top4Rate": 73.5,
-        "delta": -0.574
-      },
-      {
-        "item": "죽음의 검",
-        "games": 2,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
-        "delta": -0.44
+        "games": 43,
+        "avgPlace": 3.65,
+        "top4Rate": 67.4,
+        "delta": -0.35
       },
       {
         "item": "타격대의 철퇴",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.297
+        "delta": -0.298
       },
       {
-        "item": "이온 충격기",
-        "games": 21,
-        "avgPlace": 3.71,
-        "top4Rate": 61.9,
-        "delta": -0.264
+        "item": "저녁갑주",
+        "games": 65,
+        "avgPlace": 3.82,
+        "top4Rate": 61.5,
+        "delta": -0.21
+      },
+      {
+        "item": "수호자의 맹세",
+        "games": 128,
+        "avgPlace": 3.87,
+        "top4Rate": 62.5,
+        "delta": -0.168
       },
       {
         "item": "거인의 결의",
-        "games": 22,
+        "games": 28,
         "avgPlace": 3.86,
-        "top4Rate": 72.7,
-        "delta": -0.144
-      },
-      {
-        "item": "대천사의 지팡이",
-        "games": 4,
-        "avgPlace": 3.75,
-        "top4Rate": 75,
-        "delta": -0.129
-      },
-      {
-        "item": "크라운가드",
-        "games": 114,
-        "avgPlace": 3.97,
-        "top4Rate": 62.3,
-        "delta": -0.064
+        "top4Rate": 71.4,
+        "delta": -0.157
       }
     ],
     "알룬": [
       {
         "item": "대천사의 지팡이",
-        "games": 48,
-        "avgPlace": 3.56,
-        "top4Rate": 75,
-        "delta": -0.896
+        "games": 53,
+        "avgPlace": 3.7,
+        "top4Rate": 71.7,
+        "delta": -0.732
       },
       {
         "item": "내셔의 이빨",
-        "games": 19,
-        "avgPlace": 3.47,
-        "top4Rate": 57.9,
-        "delta": -0.853
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 72,
-        "avgPlace": 4.24,
-        "top4Rate": 58.3,
-        "delta": -0.295
+        "games": 22,
+        "avgPlace": 3.77,
+        "top4Rate": 50,
+        "delta": -0.592
       },
       {
         "item": "도적의 장갑",
-        "games": 7,
-        "avgPlace": 4.14,
-        "top4Rate": 42.9,
-        "delta": -0.238
+        "games": 11,
+        "avgPlace": 4.09,
+        "top4Rate": 45.5,
+        "delta": -0.28
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 79,
+        "avgPlace": 4.33,
+        "top4Rate": 55.7,
+        "delta": -0.16
+      },
+      {
+        "item": "공허의 지팡이",
+        "games": 91,
+        "avgPlace": 4.34,
+        "top4Rate": 52.7,
+        "delta": -0.15
       },
       {
         "item": "무한의 대검",
         "games": 5,
         "avgPlace": 4.2,
         "top4Rate": 60,
-        "delta": -0.176
+        "delta": -0.149
       },
       {
         "item": "죽음의 검",
         "games": 2,
         "avgPlace": 4,
         "top4Rate": 50,
-        "delta": -0.158
+        "delta": -0.143
       },
       {
-        "item": "보석 건틀릿",
-        "games": 87,
-        "avgPlace": 4.48,
-        "top4Rate": 48.3,
-        "delta": -0.065
-      },
-      {
-        "item": "타격대의 철퇴",
-        "games": 10,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": -0.034
+        "item": "거인 학살자",
+        "games": 34,
+        "avgPlace": 4.47,
+        "top4Rate": 55.9,
+        "delta": -0.025
       }
     ],
     "요네": [
       {
         "item": "거인 학살자",
-        "games": 13,
-        "avgPlace": 3.08,
-        "top4Rate": 76.9,
-        "delta": -0.804
+        "games": 19,
+        "avgPlace": 3.05,
+        "top4Rate": 78.9,
+        "delta": -0.908
       },
       {
         "item": "정령의 형상",
         "games": 4,
         "avgPlace": 2.5,
         "top4Rate": 75,
-        "delta": -0.751
-      },
-      {
-        "item": "수은",
-        "games": 22,
-        "avgPlace": 3.36,
-        "top4Rate": 72.7,
-        "delta": -0.673
+        "delta": -0.756
       },
       {
         "item": "용의 발톱",
-        "games": 3,
-        "avgPlace": 2.67,
+        "games": 4,
+        "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.571
+        "delta": -0.533
       },
       {
-        "item": "타격대의 철퇴",
-        "games": 15,
-        "avgPlace": 3.67,
+        "item": "수은",
+        "games": 24,
+        "avgPlace": 3.63,
         "top4Rate": 66.7,
-        "delta": -0.393
+        "delta": -0.476
+      },
+      {
+        "item": "이온 충격기",
+        "games": 10,
+        "avgPlace": 3.6,
+        "top4Rate": 70,
+        "delta": -0.4
       },
       {
         "item": "밤의 끝자락",
-        "games": 48,
-        "avgPlace": 3.83,
-        "top4Rate": 62.5,
-        "delta": -0.323
+        "games": 57,
+        "avgPlace": 3.82,
+        "top4Rate": 61.4,
+        "delta": -0.345
       },
       {
         "item": "적응형 투구",
         "games": 6,
         "avgPlace": 3.67,
         "top4Rate": 83.3,
-        "delta": -0.286
+        "delta": -0.291
       },
       {
         "item": "정의의 손길",
-        "games": 49,
-        "avgPlace": 3.94,
-        "top4Rate": 63.3,
-        "delta": -0.228
+        "games": 57,
+        "avgPlace": 3.98,
+        "top4Rate": 64.9,
+        "delta": -0.2
       }
     ],
     "레오나": [
@@ -5115,462 +5115,462 @@ window.TFT_LIVE_META = {
         "games": 3,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.798
-      },
-      {
-        "item": "무한의 대검",
-        "games": 5,
-        "avgPlace": 2.6,
-        "top4Rate": 100,
-        "delta": -0.764
-      },
-      {
-        "item": "크라켄의 분노",
-        "games": 7,
-        "avgPlace": 3,
-        "top4Rate": 85.7,
-        "delta": -0.658
-      },
-      {
-        "item": "밤의 끝자락",
-        "games": 6,
-        "avgPlace": 3.17,
-        "top4Rate": 83.3,
-        "delta": -0.524
-      },
-      {
-        "item": "수은",
-        "games": 9,
-        "avgPlace": 3.33,
-        "top4Rate": 77.8,
-        "delta": -0.511
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 84,
-        "avgPlace": 3.67,
-        "top4Rate": 64.3,
-        "delta": -0.435
+        "delta": -0.805
       },
       {
         "item": "거인의 결의",
-        "games": 20,
-        "avgPlace": 3.6,
-        "top4Rate": 65,
-        "delta": -0.422
+        "games": 27,
+        "avgPlace": 3.26,
+        "top4Rate": 70.4,
+        "delta": -0.75
+      },
+      {
+        "item": "수은",
+        "games": 10,
+        "avgPlace": 3.2,
+        "top4Rate": 80,
+        "delta": -0.632
+      },
+      {
+        "item": "밤의 끝자락",
+        "games": 7,
+        "avgPlace": 3.14,
+        "top4Rate": 85.7,
+        "delta": -0.586
       },
       {
         "item": "피바라기",
-        "games": 15,
-        "avgPlace": 3.6,
-        "top4Rate": 73.3,
-        "delta": -0.396
+        "games": 16,
+        "avgPlace": 3.56,
+        "top4Rate": 75,
+        "delta": -0.446
+      },
+      {
+        "item": "무한의 대검",
+        "games": 7,
+        "avgPlace": 3.43,
+        "top4Rate": 85.7,
+        "delta": -0.42
+      },
+      {
+        "item": "크라켄의 분노",
+        "games": 8,
+        "avgPlace": 3.5,
+        "top4Rate": 75,
+        "delta": -0.399
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 100,
+        "avgPlace": 3.75,
+        "top4Rate": 64,
+        "delta": -0.379
       }
     ],
     "그라가스": [
       {
-        "item": "덤불 조끼",
-        "games": 12,
-        "avgPlace": 2.92,
-        "top4Rate": 75,
-        "delta": -0.825
-      },
-      {
         "item": "굳건한 심장",
-        "games": 13,
-        "avgPlace": 3.23,
-        "top4Rate": 76.9,
-        "delta": -0.618
+        "games": 15,
+        "avgPlace": 3.2,
+        "top4Rate": 73.3,
+        "delta": -0.629
       },
       {
-        "item": "적응형 투구",
-        "games": 14,
-        "avgPlace": 3.64,
-        "top4Rate": 64.3,
-        "delta": -0.327
+        "item": "덤불 조끼",
+        "games": 17,
+        "avgPlace": 3.29,
+        "top4Rate": 70.6,
+        "delta": -0.575
       },
       {
-        "item": "태양불꽃 망토",
-        "games": 56,
-        "avgPlace": 3.75,
-        "top4Rate": 67.9,
-        "delta": -0.309
+        "item": "공허의 지팡이",
+        "games": 2,
+        "avgPlace": 2.5,
+        "top4Rate": 100,
+        "delta": -0.44
       },
       {
         "item": "수호자의 맹세",
-        "games": 18,
-        "avgPlace": 3.72,
-        "top4Rate": 77.8,
-        "delta": -0.285
-      },
-      {
-        "item": "용의 발톱",
-        "games": 19,
-        "avgPlace": 3.79,
-        "top4Rate": 68.4,
-        "delta": -0.235
+        "games": 21,
+        "avgPlace": 3.62,
+        "top4Rate": 81,
+        "delta": -0.339
       },
       {
         "item": "이온 충격기",
-        "games": 38,
-        "avgPlace": 3.87,
-        "top4Rate": 63.2,
-        "delta": -0.192
+        "games": 48,
+        "avgPlace": 3.73,
+        "top4Rate": 64.6,
+        "delta": -0.28
       },
       {
-        "item": "피바라기",
-        "games": 3,
-        "avgPlace": 3.67,
-        "top4Rate": 100,
-        "delta": -0.157
+        "item": "도적의 장갑",
+        "games": 24,
+        "avgPlace": 3.71,
+        "top4Rate": 70.8,
+        "delta": -0.273
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 76,
+        "avgPlace": 3.8,
+        "top4Rate": 65.8,
+        "delta": -0.221
+      },
+      {
+        "item": "적응형 투구",
+        "games": 16,
+        "avgPlace": 3.75,
+        "top4Rate": 62.5,
+        "delta": -0.22
       }
     ],
     "나서스": [
       {
-        "item": "수호자의 맹세",
-        "games": 22,
-        "avgPlace": 3.59,
-        "top4Rate": 59.1,
-        "delta": -0.556
+        "item": "죽음의 검",
+        "games": 2,
+        "avgPlace": 2.5,
+        "top4Rate": 100,
+        "delta": -0.484
       },
       {
         "item": "정령의 형상",
-        "games": 130,
-        "avgPlace": 3.9,
-        "top4Rate": 63.1,
-        "delta": -0.359
+        "games": 166,
+        "avgPlace": 3.75,
+        "top4Rate": 64.5,
+        "delta": -0.429
       },
       {
-        "item": "거인의 결의",
-        "games": 22,
-        "avgPlace": 4.05,
-        "top4Rate": 59.1,
-        "delta": -0.185
-      },
-      {
-        "item": "가고일 돌갑옷",
-        "games": 100,
-        "avgPlace": 4.11,
-        "top4Rate": 54,
-        "delta": -0.155
-      },
-      {
-        "item": "크라운가드",
-        "games": 110,
-        "avgPlace": 4.12,
+        "item": "수호자의 맹세",
+        "games": 30,
+        "avgPlace": 3.7,
         "top4Rate": 60,
-        "delta": -0.148
-      },
-      {
-        "item": "굳건한 심장",
-        "games": 64,
-        "avgPlace": 4.13,
-        "top4Rate": 60.9,
-        "delta": -0.137
+        "delta": -0.425
       },
       {
         "item": "덤불 조끼",
-        "games": 24,
-        "avgPlace": 4.13,
-        "top4Rate": 54.2,
-        "delta": -0.123
+        "games": 29,
+        "avgPlace": 3.86,
+        "top4Rate": 62.1,
+        "delta": -0.284
       },
       {
         "item": "용의 발톱",
-        "games": 28,
-        "avgPlace": 4.18,
-        "top4Rate": 57.1,
-        "delta": -0.08
+        "games": 36,
+        "avgPlace": 3.92,
+        "top4Rate": 63.9,
+        "delta": -0.245
+      },
+      {
+        "item": "크라운가드",
+        "games": 138,
+        "avgPlace": 4.04,
+        "top4Rate": 60.9,
+        "delta": -0.153
+      },
+      {
+        "item": "굳건한 심장",
+        "games": 77,
+        "avgPlace": 4.04,
+        "top4Rate": 61,
+        "delta": -0.147
+      },
+      {
+        "item": "거인의 결의",
+        "games": 29,
+        "avgPlace": 4.03,
+        "top4Rate": 58.6,
+        "delta": -0.137
       }
     ],
     "렐": [
       {
-        "item": "거인의 결의",
-        "games": 7,
-        "avgPlace": 2.43,
-        "top4Rate": 100,
-        "delta": -0.676
-      },
-      {
-        "item": "타격대의 철퇴",
-        "games": 2,
-        "avgPlace": 1.5,
-        "top4Rate": 100,
-        "delta": -0.596
+        "item": "스테락의 도전",
+        "games": 12,
+        "avgPlace": 2.75,
+        "top4Rate": 91.7,
+        "delta": -0.67
       },
       {
         "item": "푸른 파수꾼",
         "games": 3,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.595
+        "delta": -0.637
       },
       {
-        "item": "스테락의 도전",
+        "item": "거인의 결의",
         "games": 9,
         "avgPlace": 2.78,
         "top4Rate": 88.9,
-        "delta": -0.52
+        "delta": -0.592
       },
       {
-        "item": "적응형 투구",
-        "games": 16,
-        "avgPlace": 3.13,
-        "top4Rate": 87.5,
-        "delta": -0.352
+        "item": "크라켄의 분노",
+        "games": 6,
+        "avgPlace": 3,
+        "top4Rate": 83.3,
+        "delta": -0.381
       },
       {
-        "item": "구인수의 격노검",
-        "games": 2,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
+        "item": "무한의 대검",
+        "games": 4,
+        "avgPlace": 3,
+        "top4Rate": 75,
+        "delta": -0.311
+      },
+      {
+        "item": "정의의 손길",
+        "games": 4,
+        "avgPlace": 3,
+        "top4Rate": 75,
         "delta": -0.311
       },
       {
         "item": "태양불꽃 망토",
-        "games": 20,
-        "avgPlace": 3.2,
-        "top4Rate": 65,
-        "delta": -0.309
+        "games": 23,
+        "avgPlace": 3.39,
+        "top4Rate": 60.9,
+        "delta": -0.253
       },
       {
-        "item": "크라켄의 분노",
-        "games": 5,
-        "avgPlace": 3,
-        "top4Rate": 80,
-        "delta": -0.293
+        "item": "도적의 장갑",
+        "games": 36,
+        "avgPlace": 3.5,
+        "top4Rate": 72.2,
+        "delta": -0.175
       }
     ],
     "누누와 윌럼프": [
-      {
-        "item": "최후의 속삭임",
-        "games": 4,
-        "avgPlace": 1.75,
-        "top4Rate": 100,
-        "delta": -0.766
-      },
       {
         "item": "거인 학살자",
         "games": 9,
         "avgPlace": 2.33,
         "top4Rate": 77.8,
-        "delta": -0.733
-      },
-      {
-        "item": "마법공학 총검",
-        "games": 11,
-        "avgPlace": 2.55,
-        "top4Rate": 81.8,
-        "delta": -0.638
-      },
-      {
-        "item": "구인수의 격노검",
-        "games": 3,
-        "avgPlace": 2,
-        "top4Rate": 100,
-        "delta": -0.553
+        "delta": -0.757
       },
       {
         "item": "대천사의 지팡이",
-        "games": 8,
-        "avgPlace": 2.63,
-        "top4Rate": 87.5,
-        "delta": -0.522
+        "games": 12,
+        "avgPlace": 2.5,
+        "top4Rate": 91.7,
+        "delta": -0.713
+      },
+      {
+        "item": "최후의 속삭임",
+        "games": 5,
+        "avgPlace": 2.4,
+        "top4Rate": 80,
+        "delta": -0.555
+      },
+      {
+        "item": "구인수의 격노검",
+        "games": 5,
+        "avgPlace": 2.4,
+        "top4Rate": 100,
+        "delta": -0.555
+      },
+      {
+        "item": "마법공학 총검",
+        "games": 12,
+        "avgPlace": 2.83,
+        "top4Rate": 75,
+        "delta": -0.478
+      },
+      {
+        "item": "정의의 손길",
+        "games": 9,
+        "avgPlace": 2.78,
+        "top4Rate": 88.9,
+        "delta": -0.471
       },
       {
         "item": "타격대의 철퇴",
         "games": 4,
         "avgPlace": 2.5,
         "top4Rate": 75,
-        "delta": -0.433
+        "delta": -0.449
       },
       {
-        "item": "공허의 지팡이",
-        "games": 13,
-        "avgPlace": 2.92,
-        "top4Rate": 76.9,
-        "delta": -0.397
-      },
-      {
-        "item": "정의의 손길",
-        "games": 7,
-        "avgPlace": 2.86,
-        "top4Rate": 85.7,
-        "delta": -0.359
+        "item": "수호자의 맹세",
+        "games": 19,
+        "avgPlace": 3,
+        "top4Rate": 73.7,
+        "delta": -0.404
       }
     ],
     "라칸": [
       {
-        "item": "밤의 끝자락",
-        "games": 20,
-        "avgPlace": 1.6,
+        "item": "용의 발톱",
+        "games": 5,
+        "avgPlace": 1.4,
         "top4Rate": 100,
-        "delta": -0.355
+        "delta": -0.318
+      },
+      {
+        "item": "라바돈의 죽음모자",
+        "games": 17,
+        "avgPlace": 1.65,
+        "top4Rate": 100,
+        "delta": -0.3
       },
       {
         "item": "구인수의 격노검",
         "games": 2,
         "avgPlace": 1,
         "top4Rate": 100,
-        "delta": -0.298
+        "delta": -0.296
       },
       {
-        "item": "보석 건틀릿",
+        "item": "수호자의 맹세",
         "games": 16,
         "avgPlace": 1.69,
-        "top4Rate": 93.8,
-        "delta": -0.271
+        "top4Rate": 100,
+        "delta": -0.265
       },
       {
-        "item": "용의 발톱",
-        "games": 4,
-        "avgPlace": 1.5,
+        "item": "밤의 끝자락",
+        "games": 24,
+        "avgPlace": 1.75,
         "top4Rate": 100,
-        "delta": -0.242
-      },
-      {
-        "item": "굳건한 심장",
-        "games": 5,
-        "avgPlace": 1.6,
-        "top4Rate": 100,
-        "delta": -0.222
+        "delta": -0.236
       },
       {
         "item": "정의의 손길",
         "games": 11,
         "avgPlace": 1.73,
         "top4Rate": 90.9,
-        "delta": -0.217
+        "delta": -0.212
       },
       {
-        "item": "수호자의 맹세",
-        "games": 8,
-        "avgPlace": 1.75,
-        "top4Rate": 100,
-        "delta": -0.181
+        "item": "태양불꽃 망토",
+        "games": 25,
+        "avgPlace": 1.8,
+        "top4Rate": 96,
+        "delta": -0.196
       },
       {
-        "item": "피바라기",
+        "item": "푸른 파수꾼",
         "games": 10,
         "avgPlace": 1.8,
-        "top4Rate": 100,
-        "delta": -0.162
+        "top4Rate": 90,
+        "delta": -0.157
       }
     ],
     "케일": [
       {
         "item": "수은",
-        "games": 2,
-        "avgPlace": 2,
-        "top4Rate": 100,
-        "delta": -0.652
+        "games": 5,
+        "avgPlace": 3,
+        "top4Rate": 80,
+        "delta": -0.663
       },
       {
-        "item": "쇼진의 창",
-        "games": 5,
-        "avgPlace": 3.6,
-        "top4Rate": 60,
-        "delta": -0.34
+        "item": "라바돈의 죽음모자",
+        "games": 56,
+        "avgPlace": 3.96,
+        "top4Rate": 58.9,
+        "delta": -0.333
       },
       {
         "item": "정의의 손길",
-        "games": 4,
-        "avgPlace": 3.75,
-        "top4Rate": 50,
-        "delta": -0.236
+        "games": 5,
+        "avgPlace": 3.8,
+        "top4Rate": 60,
+        "delta": -0.263
       },
       {
         "item": "이온 충격기",
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 50,
-        "delta": -0.223
+        "delta": -0.236
       },
       {
-        "item": "라바돈의 죽음모자",
-        "games": 42,
-        "avgPlace": 4.05,
-        "top4Rate": 61.9,
-        "delta": -0.208
-      },
-      {
-        "item": "타격대의 철퇴",
-        "games": 110,
-        "avgPlace": 4.07,
-        "top4Rate": 60.9,
-        "delta": -0.199
+        "item": "태양불꽃 망토",
+        "games": 50,
+        "avgPlace": 4.12,
+        "top4Rate": 62,
+        "delta": -0.188
       },
       {
         "item": "대천사의 지팡이",
-        "games": 16,
-        "avgPlace": 4.06,
-        "top4Rate": 62.5,
-        "delta": -0.166
+        "games": 18,
+        "avgPlace": 4.11,
+        "top4Rate": 61.1,
+        "delta": -0.169
       },
       {
-        "item": "보석 건틀릿",
-        "games": 209,
-        "avgPlace": 4.18,
-        "top4Rate": 56.9,
-        "delta": -0.096
+        "item": "밤의 끝자락",
+        "games": 3,
+        "avgPlace": 4,
+        "top4Rate": 66.7,
+        "delta": -0.123
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 142,
+        "avgPlace": 4.21,
+        "top4Rate": 58.5,
+        "delta": -0.112
       }
     ],
     "로크": [
       {
+        "item": "내셔의 이빨",
+        "games": 13,
+        "avgPlace": 3.23,
+        "top4Rate": 76.9,
+        "delta": -0.616
+      },
+      {
         "item": "구인수의 격노검",
-        "games": 8,
-        "avgPlace": 3,
-        "top4Rate": 87.5,
-        "delta": -0.706
+        "games": 10,
+        "avgPlace": 3.2,
+        "top4Rate": 80,
+        "delta": -0.589
       },
       {
         "item": "무한의 대검",
-        "games": 7,
-        "avgPlace": 3,
-        "top4Rate": 71.4,
-        "delta": -0.669
+        "games": 10,
+        "avgPlace": 3.2,
+        "top4Rate": 80,
+        "delta": -0.589
       },
       {
-        "item": "내셔의 이빨",
-        "games": 9,
-        "avgPlace": 3.22,
-        "top4Rate": 77.8,
-        "delta": -0.594
-      },
-      {
-        "item": "정령의 형상",
-        "games": 6,
-        "avgPlace": 3.33,
-        "top4Rate": 66.7,
-        "delta": -0.444
+        "item": "정의의 손길",
+        "games": 54,
+        "avgPlace": 3.61,
+        "top4Rate": 72.2,
+        "delta": -0.433
       },
       {
         "item": "죽음의 검",
-        "games": 4,
-        "avgPlace": 3.25,
-        "top4Rate": 75,
-        "delta": -0.398
+        "games": 6,
+        "avgPlace": 3.33,
+        "top4Rate": 66.7,
+        "delta": -0.409
       },
       {
-        "item": "적응형 투구",
-        "games": 5,
-        "avgPlace": 3.4,
-        "top4Rate": 80,
-        "delta": -0.373
+        "item": "워모그의 갑옷",
+        "games": 3,
+        "avgPlace": 3,
+        "top4Rate": 100,
+        "delta": -0.406
+      },
+      {
+        "item": "태양불꽃 망토",
+        "games": 12,
+        "avgPlace": 3.58,
+        "top4Rate": 75,
+        "delta": -0.353
       },
       {
         "item": "덤불 조끼",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.328
-      },
-      {
-        "item": "정의의 손길",
-        "games": 47,
-        "avgPlace": 3.79,
-        "top4Rate": 70.2,
-        "delta": -0.325
+        "delta": -0.31
       }
     ],
     "케넨": [
@@ -5579,114 +5579,114 @@ window.TFT_LIVE_META = {
         "games": 13,
         "avgPlace": 3,
         "top4Rate": 76.9,
-        "delta": -1.036
+        "delta": -1.126
       },
       {
         "item": "마법공학 총검",
-        "games": 4,
-        "avgPlace": 2.5,
+        "games": 5,
+        "avgPlace": 2.4,
         "top4Rate": 100,
-        "delta": -0.86
+        "delta": -1.079
+      },
+      {
+        "item": "라바돈의 죽음모자",
+        "games": 4,
+        "avgPlace": 2.25,
+        "top4Rate": 100,
+        "delta": -1.026
       },
       {
         "item": "구인수의 격노검",
         "games": 2,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.839
-      },
-      {
-        "item": "라바돈의 죽음모자",
-        "games": 3,
-        "avgPlace": 2.33,
-        "top4Rate": 100,
-        "delta": -0.788
+        "delta": -0.874
       },
       {
         "item": "저녁갑주",
         "games": 7,
         "avgPlace": 3.43,
         "top4Rate": 71.4,
-        "delta": -0.587
+        "delta": -0.659
       },
       {
-        "item": "피바라기",
-        "games": 4,
-        "avgPlace": 3.5,
-        "top4Rate": 75,
-        "delta": -0.416
+        "item": "용의 발톱",
+        "games": 3,
+        "avgPlace": 3,
+        "top4Rate": 66.7,
+        "delta": -0.584
       },
       {
         "item": "푸른 파수꾼",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 50,
-        "delta": -0.41
+        "delta": -0.445
       },
       {
-        "item": "크라운가드",
-        "games": 9,
-        "avgPlace": 3.89,
-        "top4Rate": 55.6,
-        "delta": -0.351
+        "item": "크라켄의 분노",
+        "games": 7,
+        "avgPlace": 3.86,
+        "top4Rate": 71.4,
+        "delta": -0.409
       }
     ],
     "바이": [
       {
         "item": "크라켄의 분노",
-        "games": 8,
-        "avgPlace": 1.88,
+        "games": 9,
+        "avgPlace": 1.89,
         "top4Rate": 100,
-        "delta": -0.842
+        "delta": -0.825
       },
       {
         "item": "보석 건틀릿",
         "games": 7,
         "avgPlace": 2,
         "top4Rate": 85.7,
-        "delta": -0.725
-      },
-      {
-        "item": "밤의 끝자락",
-        "games": 26,
-        "avgPlace": 2.54,
-        "top4Rate": 88.5,
-        "delta": -0.591
+        "delta": -0.684
       },
       {
         "item": "정의의 손길",
-        "games": 29,
-        "avgPlace": 2.59,
-        "top4Rate": 82.8,
-        "delta": -0.56
+        "games": 41,
+        "avgPlace": 2.46,
+        "top4Rate": 82.9,
+        "delta": -0.632
       },
       {
         "item": "모렐로노미콘",
         "games": 2,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.498
-      },
-      {
-        "item": "무한의 대검",
-        "games": 16,
-        "avgPlace": 2.75,
-        "top4Rate": 87.5,
-        "delta": -0.375
+        "delta": -0.478
       },
       {
         "item": "적응형 투구",
-        "games": 9,
-        "avgPlace": 2.89,
-        "top4Rate": 77.8,
-        "delta": -0.227
+        "games": 12,
+        "avgPlace": 2.5,
+        "top4Rate": 83.3,
+        "delta": -0.475
       },
       {
-        "item": "대천사의 지팡이",
-        "games": 6,
-        "avgPlace": 2.83,
+        "item": "밤의 끝자락",
+        "games": 35,
+        "avgPlace": 2.86,
+        "top4Rate": 80,
+        "delta": -0.276
+      },
+      {
+        "item": "무한의 대검",
+        "games": 24,
+        "avgPlace": 2.88,
         "top4Rate": 83.3,
-        "delta": -0.223
+        "delta": -0.247
+      },
+      {
+        "item": "덤불 조끼",
+        "games": 2,
+        "avgPlace": 2.5,
+        "top4Rate": 100,
+        "delta": -0.192
       }
     ],
     "니달리": [
@@ -5695,694 +5695,694 @@ window.TFT_LIVE_META = {
         "games": 3,
         "avgPlace": 1.33,
         "top4Rate": 100,
-        "delta": -0.682
+        "delta": -0.68
       },
       {
         "item": "저녁갑주",
         "games": 2,
         "avgPlace": 1,
         "top4Rate": 100,
-        "delta": -0.615
-      },
-      {
-        "item": "도적의 장갑",
-        "games": 22,
-        "avgPlace": 2.45,
-        "top4Rate": 95.5,
-        "delta": -0.569
-      },
-      {
-        "item": "크라켄의 분노",
-        "games": 6,
-        "avgPlace": 2.5,
-        "top4Rate": 83.3,
-        "delta": -0.356
-      },
-      {
-        "item": "내셔의 이빨",
-        "games": 17,
-        "avgPlace": 2.71,
-        "top4Rate": 82.4,
-        "delta": -0.345
-      },
-      {
-        "item": "정의의 손길",
-        "games": 21,
-        "avgPlace": 2.76,
-        "top4Rate": 85.7,
-        "delta": -0.316
+        "delta": -0.613
       },
       {
         "item": "대천사의 지팡이",
-        "games": 7,
-        "avgPlace": 2.71,
-        "top4Rate": 71.4,
-        "delta": -0.256
+        "games": 12,
+        "avgPlace": 2.5,
+        "top4Rate": 83.3,
+        "delta": -0.456
       },
       {
-        "item": "공허의 지팡이",
-        "games": 20,
-        "avgPlace": 2.9,
-        "top4Rate": 80,
-        "delta": -0.202
+        "item": "도적의 장갑",
+        "games": 30,
+        "avgPlace": 2.7,
+        "top4Rate": 90,
+        "delta": -0.382
+      },
+      {
+        "item": "정의의 손길",
+        "games": 24,
+        "avgPlace": 2.75,
+        "top4Rate": 83.3,
+        "delta": -0.328
+      },
+      {
+        "item": "크라켄의 분노",
+        "games": 7,
+        "avgPlace": 2.71,
+        "top4Rate": 85.7,
+        "delta": -0.252
+      },
+      {
+        "item": "적응형 투구",
+        "games": 8,
+        "avgPlace": 2.88,
+        "top4Rate": 75,
+        "delta": -0.167
+      },
+      {
+        "item": "밤의 끝자락",
+        "games": 12,
+        "avgPlace": 2.92,
+        "top4Rate": 66.7,
+        "delta": -0.162
       }
     ],
     "파이크": [
       {
+        "item": "적응형 투구",
+        "games": 3,
+        "avgPlace": 1.67,
+        "top4Rate": 100,
+        "delta": -0.732
+      },
+      {
         "item": "거인의 결의",
-        "games": 22,
-        "avgPlace": 2.64,
-        "top4Rate": 81.8,
-        "delta": -0.84
+        "games": 26,
+        "avgPlace": 2.85,
+        "top4Rate": 73.1,
+        "delta": -0.648
+      },
+      {
+        "item": "라바돈의 죽음모자",
+        "games": 3,
+        "avgPlace": 2.33,
+        "top4Rate": 66.7,
+        "delta": -0.482
       },
       {
         "item": "내셔의 이빨",
-        "games": 5,
-        "avgPlace": 2.4,
-        "top4Rate": 100,
-        "delta": -0.634
-      },
-      {
-        "item": "쇼진의 창",
-        "games": 5,
-        "avgPlace": 2.6,
-        "top4Rate": 80,
-        "delta": -0.534
-      },
-      {
-        "item": "정의의 손길",
-        "games": 58,
-        "avgPlace": 3.22,
-        "top4Rate": 77.6,
-        "delta": -0.408
-      },
-      {
-        "item": "용의 발톱",
-        "games": 4,
-        "avgPlace": 2.75,
-        "top4Rate": 100,
-        "delta": -0.408
-      },
-      {
-        "item": "스테락의 도전",
-        "games": 51,
-        "avgPlace": 3.35,
-        "top4Rate": 68.6,
-        "delta": -0.286
+        "games": 6,
+        "avgPlace": 2.83,
+        "top4Rate": 83.3,
+        "delta": -0.428
       },
       {
         "item": "거인 학살자",
-        "games": 21,
-        "avgPlace": 3.33,
-        "top4Rate": 71.4,
-        "delta": -0.27
+        "games": 26,
+        "avgPlace": 3.12,
+        "top4Rate": 76.9,
+        "delta": -0.422
       },
       {
-        "item": "푸른 파수꾼",
-        "games": 10,
-        "avgPlace": 3.3,
-        "top4Rate": 80,
-        "delta": -0.245
+        "item": "용의 발톱",
+        "games": 5,
+        "avgPlace": 2.8,
+        "top4Rate": 100,
+        "delta": -0.409
+      },
+      {
+        "item": "크라운가드",
+        "games": 4,
+        "avgPlace": 2.75,
+        "top4Rate": 100,
+        "delta": -0.386
+      },
+      {
+        "item": "정의의 손길",
+        "games": 74,
+        "avgPlace": 3.26,
+        "top4Rate": 77,
+        "delta": -0.339
       }
     ],
     "알리스타": [
       {
-        "item": "도적의 장갑",
-        "games": 2,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
-        "delta": -0.598
-      },
-      {
         "item": "크라운가드",
-        "games": 2,
-        "avgPlace": 3.5,
-        "top4Rate": 50,
-        "delta": -0.313
-      },
-      {
-        "item": "적응형 투구",
-        "games": 9,
-        "avgPlace": 4.22,
+        "games": 3,
+        "avgPlace": 3.33,
         "top4Rate": 66.7,
-        "delta": -0.239
-      },
-      {
-        "item": "수호자의 맹세",
-        "games": 170,
-        "avgPlace": 4.54,
-        "top4Rate": 53.5,
-        "delta": -0.058
-      },
-      {
-        "item": "워모그의 갑옷",
-        "games": 17,
-        "avgPlace": 4.53,
-        "top4Rate": 52.9,
-        "delta": -0.05
-      },
-      {
-        "item": "용의 발톱",
-        "games": 4,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": -0.042
+        "delta": -0.491
       },
       {
         "item": "이온 충격기",
-        "games": 11,
-        "avgPlace": 4.55,
-        "top4Rate": 45.5,
-        "delta": -0.034
+        "games": 13,
+        "avgPlace": 4.31,
+        "top4Rate": 53.8,
+        "delta": -0.243
+      },
+      {
+        "item": "적응형 투구",
+        "games": 12,
+        "avgPlace": 4.42,
+        "top4Rate": 58.3,
+        "delta": -0.16
       },
       {
         "item": "굳건한 심장",
-        "games": 3,
-        "avgPlace": 4.67,
-        "top4Rate": 33.3,
-        "delta": 0.027
+        "games": 5,
+        "avgPlace": 4.4,
+        "top4Rate": 40,
+        "delta": -0.122
+      },
+      {
+        "item": "정령의 형상",
+        "games": 17,
+        "avgPlace": 4.53,
+        "top4Rate": 52.9,
+        "delta": -0.088
+      },
+      {
+        "item": "수호자의 맹세",
+        "games": 213,
+        "avgPlace": 4.58,
+        "top4Rate": 54,
+        "delta": -0.065
+      },
+      {
+        "item": "워모그의 갑옷",
+        "games": 18,
+        "avgPlace": 4.61,
+        "top4Rate": 50,
+        "delta": -0.026
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 4,
+        "avgPlace": 4.75,
+        "top4Rate": 50,
+        "delta": 0.047
       }
     ],
     "세트": [
+      {
+        "item": "용의 발톱",
+        "games": 3,
+        "avgPlace": 3.33,
+        "top4Rate": 100,
+        "delta": -0.759
+      },
       {
         "item": "스테락의 도전",
         "games": 3,
         "avgPlace": 3.33,
         "top4Rate": 66.7,
-        "delta": -0.722
+        "delta": -0.759
       },
       {
-        "item": "도적의 장갑",
-        "games": 3,
-        "avgPlace": 3.67,
-        "top4Rate": 66.7,
-        "delta": -0.597
+        "item": "정령의 형상",
+        "games": 6,
+        "avgPlace": 4.33,
+        "top4Rate": 50,
+        "delta": -0.558
       },
       {
         "item": "피바라기",
-        "games": 3,
-        "avgPlace": 3.67,
-        "top4Rate": 66.7,
-        "delta": -0.597
+        "games": 4,
+        "avgPlace": 4.25,
+        "top4Rate": 50,
+        "delta": -0.492
       },
       {
         "item": "무한의 대검",
-        "games": 4,
-        "avgPlace": 4.25,
-        "top4Rate": 75,
-        "delta": -0.448
+        "games": 5,
+        "avgPlace": 4.4,
+        "top4Rate": 60,
+        "delta": -0.479
       },
       {
         "item": "이온 충격기",
         "games": 4,
         "avgPlace": 4.5,
         "top4Rate": 50,
-        "delta": -0.337
+        "delta": -0.381
       },
       {
-        "item": "정령의 형상",
+        "item": "도적의 장갑",
         "games": 4,
         "avgPlace": 4.5,
         "top4Rate": 50,
-        "delta": -0.337
+        "delta": -0.381
       },
       {
-        "item": "정의의 손길",
-        "games": 4,
-        "avgPlace": 4.75,
-        "top4Rate": 50,
-        "delta": -0.226
-      },
-      {
-        "item": "거인의 결의",
+        "item": "밤의 끝자락",
         "games": 2,
-        "avgPlace": 5.5,
-        "top4Rate": 0,
-        "delta": 0.069
+        "avgPlace": 4.5,
+        "top4Rate": 50,
+        "delta": -0.245
       }
     ],
     "미스 포츈": [
       {
-        "item": "도적의 장갑",
-        "games": 14,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
-        "delta": -0.47
-      },
-      {
-        "item": "모렐로노미콘",
-        "games": 11,
-        "avgPlace": 2.45,
-        "top4Rate": 81.8,
-        "delta": -0.47
-      },
-      {
         "item": "내셔의 이빨",
-        "games": 2,
+        "games": 4,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.468
+        "delta": -0.768
+      },
+      {
+        "item": "저녁갑주",
+        "games": 2,
+        "avgPlace": 1,
+        "top4Rate": 100,
+        "delta": -0.636
+      },
+      {
+        "item": "밤의 끝자락",
+        "games": 2,
+        "avgPlace": 1,
+        "top4Rate": 100,
+        "delta": -0.636
       },
       {
         "item": "거인 학살자",
-        "games": 14,
-        "avgPlace": 2.57,
-        "top4Rate": 78.6,
-        "delta": -0.418
+        "games": 16,
+        "avgPlace": 2.63,
+        "top4Rate": 81.3,
+        "delta": -0.459
       },
       {
-        "item": "크라켄의 분노",
-        "games": 5,
-        "avgPlace": 2.4,
-        "top4Rate": 80,
-        "delta": -0.369
+        "item": "죽음의 검",
+        "games": 27,
+        "avgPlace": 2.7,
+        "top4Rate": 81.5,
+        "delta": -0.442
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 18,
+        "avgPlace": 2.72,
+        "top4Rate": 94.4,
+        "delta": -0.395
       },
       {
         "item": "크라운가드",
         "games": 2,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.325
+        "delta": -0.351
       },
       {
-        "item": "죽음의 검",
-        "games": 26,
+        "item": "모렐로노미콘",
+        "games": 13,
         "avgPlace": 2.77,
-        "top4Rate": 80.8,
-        "delta": -0.31
-      },
-      {
-        "item": "구인수의 격노검",
-        "games": 17,
-        "avgPlace": 3.06,
-        "top4Rate": 76.5,
-        "delta": -0.061
+        "top4Rate": 76.9,
+        "delta": -0.331
       }
     ],
     "엘리스": [
       {
         "item": "이온 충격기",
-        "games": 2,
-        "avgPlace": 2,
+        "games": 3,
+        "avgPlace": 1.67,
         "top4Rate": 100,
-        "delta": -0.968
+        "delta": -1.278
+      },
+      {
+        "item": "저녁갑주",
+        "games": 7,
+        "avgPlace": 3.71,
+        "top4Rate": 71.4,
+        "delta": -0.794
       },
       {
         "item": "밤의 끝자락",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.825
+        "delta": -0.736
       },
       {
-        "item": "워모그의 갑옷",
-        "games": 6,
-        "avgPlace": 4.5,
-        "top4Rate": 33.3,
-        "delta": -0.484
-      },
-      {
-        "item": "저녁갑주",
-        "games": 4,
-        "avgPlace": 4.5,
+        "item": "덤불 조끼",
+        "games": 2,
+        "avgPlace": 3,
         "top4Rate": 50,
-        "delta": -0.394
+        "delta": -0.593
       },
       {
         "item": "굳건한 심장",
-        "games": 4,
-        "avgPlace": 4.75,
-        "top4Rate": 50,
-        "delta": -0.283
-      },
-      {
-        "item": "수호자의 맹세",
-        "games": 3,
-        "avgPlace": 5,
-        "top4Rate": 33.3,
-        "delta": -0.145
-      },
-      {
-        "item": "라바돈의 죽음모자",
-        "games": 2,
-        "avgPlace": 5,
-        "top4Rate": 50,
-        "delta": -0.111
+        "games": 5,
+        "avgPlace": 4.4,
+        "top4Rate": 60,
+        "delta": -0.337
       },
       {
         "item": "보석 건틀릿",
-        "games": 2,
+        "games": 3,
+        "avgPlace": 4.33,
+        "top4Rate": 66.7,
+        "delta": -0.278
+      },
+      {
+        "item": "수호자의 맹세",
+        "games": 5,
+        "avgPlace": 4.6,
+        "top4Rate": 40,
+        "delta": -0.238
+      },
+      {
+        "item": "워모그의 갑옷",
+        "games": 8,
         "avgPlace": 5,
-        "top4Rate": 50,
-        "delta": -0.111
+        "top4Rate": 25,
+        "delta": -0.046
       }
     ],
     "자야": [
       {
         "item": "타격대의 철퇴",
-        "games": 14,
-        "avgPlace": 3.57,
-        "top4Rate": 64.3,
-        "delta": -0.872
+        "games": 21,
+        "avgPlace": 3.86,
+        "top4Rate": 57.1,
+        "delta": -0.776
+      },
+      {
+        "item": "푸른 파수꾼",
+        "games": 13,
+        "avgPlace": 4.08,
+        "top4Rate": 53.8,
+        "delta": -0.535
       },
       {
         "item": "모렐로노미콘",
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 100,
-        "delta": -0.359
-      },
-      {
-        "item": "죽음의 검",
-        "games": 29,
-        "avgPlace": 4.38,
-        "top4Rate": 51.7,
-        "delta": -0.32
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 10,
-        "avgPlace": 4.3,
-        "top4Rate": 40,
-        "delta": -0.303
+        "delta": -0.376
       },
       {
         "item": "마법공학 총검",
         "games": 5,
         "avgPlace": 4.2,
         "top4Rate": 60,
-        "delta": -0.277
+        "delta": -0.309
+      },
+      {
+        "item": "죽음의 검",
+        "games": 33,
+        "avgPlace": 4.52,
+        "top4Rate": 48.5,
+        "delta": -0.263
       },
       {
         "item": "도적의 장갑",
         "games": 4,
         "avgPlace": 4.25,
         "top4Rate": 50,
-        "delta": -0.224
+        "delta": -0.252
       },
       {
         "item": "쇼진의 창",
-        "games": 111,
-        "avgPlace": 4.58,
-        "top4Rate": 49.5,
-        "delta": -0.171
+        "games": 132,
+        "avgPlace": 4.68,
+        "top4Rate": 47,
+        "delta": -0.131
       },
       {
-        "item": "거인 학살자",
-        "games": 17,
-        "avgPlace": 4.71,
-        "top4Rate": 41.2,
-        "delta": -0.038
+        "item": "최후의 속삭임",
+        "games": 94,
+        "avgPlace": 4.87,
+        "top4Rate": 42.6,
+        "delta": 0.052
       }
     ],
     "오공": [
       {
         "item": "스테락의 도전",
-        "games": 8,
-        "avgPlace": 3.13,
-        "top4Rate": 62.5,
-        "delta": -0.865
-      },
-      {
-        "item": "도적의 장갑",
-        "games": 5,
-        "avgPlace": 3,
-        "top4Rate": 80,
-        "delta": -0.765
+        "games": 9,
+        "avgPlace": 3.11,
+        "top4Rate": 66.7,
+        "delta": -0.955
       },
       {
         "item": "굳건한 심장",
         "games": 7,
         "avgPlace": 3.43,
         "top4Rate": 71.4,
-        "delta": -0.643
+        "delta": -0.681
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 6,
+        "avgPlace": 3.67,
+        "top4Rate": 66.7,
+        "delta": -0.507
       },
       {
         "item": "수호자의 맹세",
-        "games": 24,
-        "avgPlace": 4.08,
-        "top4Rate": 58.3,
-        "delta": -0.37
-      },
-      {
-        "item": "거인의 결의",
-        "games": 3,
-        "avgPlace": 3.67,
-        "top4Rate": 33.3,
-        "delta": -0.324
+        "games": 26,
+        "avgPlace": 4.27,
+        "top4Rate": 53.8,
+        "delta": -0.275
       },
       {
         "item": "용의 발톱",
-        "games": 12,
-        "avgPlace": 4.08,
-        "top4Rate": 58.3,
-        "delta": -0.316
+        "games": 13,
+        "avgPlace": 4.23,
+        "top4Rate": 53.8,
+        "delta": -0.264
       },
       {
         "item": "워모그의 갑옷",
-        "games": 59,
-        "avgPlace": 4.32,
-        "top4Rate": 52.5,
-        "delta": -0.192
+        "games": 71,
+        "avgPlace": 4.37,
+        "top4Rate": 52.1,
+        "delta": -0.215
       },
       {
-        "item": "태양불꽃 망토",
-        "games": 15,
-        "avgPlace": 4.6,
-        "top4Rate": 46.7,
-        "delta": 0.052
+        "item": "덤불 조끼",
+        "games": 13,
+        "avgPlace": 4.62,
+        "top4Rate": 46.2,
+        "delta": 0.014
+      },
+      {
+        "item": "저녁갑주",
+        "games": 17,
+        "avgPlace": 4.65,
+        "top4Rate": 47.1,
+        "delta": 0.039
       }
     ],
     "루시안": [
       {
-        "item": "최후의 속삭임",
-        "games": 9,
-        "avgPlace": 4.33,
-        "top4Rate": 66.7,
-        "delta": -0.591
+        "item": "구인수의 격노검",
+        "games": 8,
+        "avgPlace": 4.5,
+        "top4Rate": 50,
+        "delta": -0.48
       },
       {
         "item": "크라켄의 분노",
         "games": 4,
         "avgPlace": 4.25,
         "top4Rate": 75,
-        "delta": -0.446
+        "delta": -0.458
       },
       {
-        "item": "구인수의 격노검",
-        "games": 7,
-        "avgPlace": 4.71,
-        "top4Rate": 42.9,
-        "delta": -0.314
+        "item": "최후의 속삭임",
+        "games": 14,
+        "avgPlace": 4.93,
+        "top4Rate": 50,
+        "delta": -0.259
       },
       {
         "item": "타격대의 철퇴",
         "games": 5,
         "avgPlace": 4.8,
         "top4Rate": 40,
-        "delta": -0.226
-      },
-      {
-        "item": "죽음의 검",
-        "games": 5,
-        "avgPlace": 4.8,
-        "top4Rate": 20,
-        "delta": -0.226
+        "delta": -0.24
       },
       {
         "item": "모렐로노미콘",
         "games": 2,
         "avgPlace": 4.5,
         "top4Rate": 50,
-        "delta": -0.215
-      },
-      {
-        "item": "쇼진의 창",
-        "games": 11,
-        "avgPlace": 5,
-        "top4Rate": 45.5,
-        "delta": -0.174
+        "delta": -0.223
       },
       {
         "item": "태양불꽃 망토",
+        "games": 15,
+        "avgPlace": 5.07,
+        "top4Rate": 33.3,
+        "delta": -0.16
+      },
+      {
+        "item": "공허의 지팡이",
+        "games": 6,
+        "avgPlace": 5,
+        "top4Rate": 33.3,
+        "delta": -0.153
+      },
+      {
+        "item": "쇼진의 창",
         "games": 13,
-        "avgPlace": 5.15,
-        "top4Rate": 30.8,
-        "delta": -0.071
+        "avgPlace": 5.31,
+        "top4Rate": 38.5,
+        "delta": 0.02
       }
     ],
     "이즈리얼": [
       {
-        "item": "푸른 파수꾼",
-        "games": 5,
-        "avgPlace": 4.8,
-        "top4Rate": 40,
-        "delta": -0.587
+        "item": "모렐로노미콘",
+        "games": 2,
+        "avgPlace": 3.5,
+        "top4Rate": 100,
+        "delta": -0.654
       },
       {
-        "item": "타격대의 철퇴",
-        "games": 5,
-        "avgPlace": 5.2,
-        "top4Rate": 20,
-        "delta": -0.387
-      },
-      {
-        "item": "무한의 대검",
-        "games": 15,
-        "avgPlace": 5.6,
-        "top4Rate": 20,
-        "delta": -0.28
+        "item": "거인 학살자",
+        "games": 2,
+        "avgPlace": 4.5,
+        "top4Rate": 50,
+        "delta": -0.369
       },
       {
         "item": "최후의 속삭임",
+        "games": 12,
+        "avgPlace": 5.42,
+        "top4Rate": 33.3,
+        "delta": -0.264
+      },
+      {
+        "item": "푸른 파수꾼",
+        "games": 6,
+        "avgPlace": 5.33,
+        "top4Rate": 33.3,
+        "delta": -0.249
+      },
+      {
+        "item": "타격대의 철퇴",
         "games": 9,
-        "avgPlace": 5.89,
-        "top4Rate": 22.2,
-        "delta": -0.055
+        "avgPlace": 5.67,
+        "top4Rate": 11.1,
+        "delta": -0.079
+      },
+      {
+        "item": "무한의 대검",
+        "games": 20,
+        "avgPlace": 5.75,
+        "top4Rate": 15,
+        "delta": -0.032
       },
       {
         "item": "공허의 지팡이",
         "games": 2,
         "avgPlace": 6,
         "top4Rate": 0,
-        "delta": 0.008
-      },
-      {
-        "item": "크라켄의 분노",
-        "games": 3,
-        "avgPlace": 6.33,
-        "top4Rate": 33.3,
-        "delta": 0.135
+        "delta": 0.06
       },
       {
         "item": "쇼진의 창",
-        "games": 13,
-        "avgPlace": 6.23,
-        "top4Rate": 15.4,
-        "delta": 0.186
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 4,
-        "avgPlace": 6.5,
-        "top4Rate": 0,
-        "delta": 0.234
+        "games": 17,
+        "avgPlace": 5.94,
+        "top4Rate": 23.5,
+        "delta": 0.117
       }
     ],
     "레나타 글라스크": [
       {
+        "item": "푸른 파수꾼",
+        "games": 14,
+        "avgPlace": 3.71,
+        "top4Rate": 71.4,
+        "delta": -0.616
+      },
+      {
         "item": "태양불꽃 망토",
-        "games": 11,
-        "avgPlace": 3.55,
-        "top4Rate": 72.7,
-        "delta": -0.663
+        "games": 12,
+        "avgPlace": 3.92,
+        "top4Rate": 66.7,
+        "delta": -0.447
       },
       {
         "item": "정의의 손길",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.431
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 11,
-        "avgPlace": 4,
-        "top4Rate": 63.6,
-        "delta": -0.35
+        "delta": -0.443
       },
       {
         "item": "대천사의 지팡이",
-        "games": 50,
-        "avgPlace": 4.16,
-        "top4Rate": 58,
-        "delta": -0.318
+        "games": 61,
+        "avgPlace": 4.2,
+        "top4Rate": 59,
+        "delta": -0.327
       },
       {
         "item": "쇼진의 창",
         "games": 13,
         "avgPlace": 4.31,
         "top4Rate": 53.8,
-        "delta": -0.146
+        "delta": -0.175
       },
       {
         "item": "타격대의 철퇴",
         "games": 2,
         "avgPlace": 4,
         "top4Rate": 50,
-        "delta": -0.146
+        "delta": -0.157
       },
       {
         "item": "마법공학 총검",
-        "games": 58,
-        "avgPlace": 4.36,
-        "top4Rate": 53.4,
-        "delta": -0.136
+        "games": 65,
+        "avgPlace": 4.4,
+        "top4Rate": 52.3,
+        "delta": -0.14
       },
       {
-        "item": "보석 건틀릿",
-        "games": 4,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": -0.004
+        "item": "거인 학살자",
+        "games": 5,
+        "avgPlace": 4.8,
+        "top4Rate": 40,
+        "delta": 0.125
       }
     ],
     "애니": [
       {
         "item": "수호자의 맹세",
-        "games": 11,
-        "avgPlace": 3,
-        "top4Rate": 72.7,
-        "delta": -0.93
+        "games": 12,
+        "avgPlace": 3.17,
+        "top4Rate": 66.7,
+        "delta": -0.88
       },
       {
         "item": "덤불 조끼",
-        "games": 12,
-        "avgPlace": 3.67,
-        "top4Rate": 66.7,
-        "delta": -0.484
-      },
-      {
-        "item": "타격대의 철퇴",
         "games": 13,
-        "avgPlace": 3.69,
-        "top4Rate": 61.5,
-        "delta": -0.477
+        "avgPlace": 3.62,
+        "top4Rate": 69.2,
+        "delta": -0.577
       },
       {
-        "item": "용의 발톱",
-        "games": 7,
-        "avgPlace": 3.57,
-        "top4Rate": 71.4,
-        "delta": -0.455
-      },
-      {
-        "item": "적응형 투구",
-        "games": 4,
-        "avgPlace": 3.5,
-        "top4Rate": 75,
-        "delta": -0.379
-      },
-      {
-        "item": "굳건한 심장",
-        "games": 8,
-        "avgPlace": 3.75,
-        "top4Rate": 62.5,
-        "delta": -0.371
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 7,
-        "avgPlace": 3.86,
-        "top4Rate": 57.1,
-        "delta": -0.289
+        "item": "스테락의 도전",
+        "games": 3,
+        "avgPlace": 3,
+        "top4Rate": 66.7,
+        "delta": -0.53
       },
       {
         "item": "공허의 지팡이",
-        "games": 4,
+        "games": 5,
+        "avgPlace": 3.4,
+        "top4Rate": 60,
+        "delta": -0.507
+      },
+      {
+        "item": "굳건한 심장",
+        "games": 11,
+        "avgPlace": 3.82,
+        "top4Rate": 63.6,
+        "delta": -0.409
+      },
+      {
+        "item": "용의 발톱",
+        "games": 8,
         "avgPlace": 3.75,
-        "top4Rate": 50,
-        "delta": -0.268
+        "top4Rate": 62.5,
+        "delta": -0.408
+      },
+      {
+        "item": "적응형 투구",
+        "games": 6,
+        "avgPlace": 3.67,
+        "top4Rate": 83.3,
+        "delta": -0.407
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 15,
+        "avgPlace": 3.93,
+        "top4Rate": 53.3,
+        "delta": -0.36
       }
     ],
     "타릭": [
@@ -6391,56 +6391,56 @@ window.TFT_LIVE_META = {
         "games": 2,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.769
-      },
-      {
-        "item": "도적의 장갑",
-        "games": 11,
-        "avgPlace": 3.64,
-        "top4Rate": 63.6,
-        "delta": -0.38
+        "delta": -0.821
       },
       {
         "item": "크라운가드",
         "games": 7,
         "avgPlace": 3.57,
         "top4Rate": 57.1,
-        "delta": -0.361
+        "delta": -0.467
       },
       {
         "item": "용의 발톱",
         "games": 10,
         "avgPlace": 3.7,
         "top4Rate": 70,
-        "delta": -0.327
+        "delta": -0.449
       },
       {
         "item": "태양불꽃 망토",
-        "games": 14,
-        "avgPlace": 3.79,
-        "top4Rate": 64.3,
-        "delta": -0.298
+        "games": 17,
+        "avgPlace": 3.88,
+        "top4Rate": 64.7,
+        "delta": -0.379
       },
       {
-        "item": "수호자의 맹세",
-        "games": 6,
+        "item": "마법공학 총검",
+        "games": 2,
+        "avgPlace": 3.5,
+        "top4Rate": 100,
+        "delta": -0.249
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 16,
+        "avgPlace": 4.06,
+        "top4Rate": 56.3,
+        "delta": -0.236
+      },
+      {
+        "item": "라바돈의 죽음모자",
+        "games": 3,
         "avgPlace": 4,
         "top4Rate": 66.7,
-        "delta": -0.104
+        "delta": -0.14
       },
       {
         "item": "피바라기",
         "games": 3,
         "avgPlace": 4,
         "top4Rate": 66.7,
-        "delta": -0.071
-      },
-      {
-        "item": "라바돈의 죽음모자",
-        "games": 2,
-        "avgPlace": 4,
-        "top4Rate": 50,
-        "delta": -0.054
+        "delta": -0.14
       }
     ],
     "룰루": [
@@ -6449,114 +6449,114 @@ window.TFT_LIVE_META = {
         "games": 6,
         "avgPlace": 2.17,
         "top4Rate": 83.3,
-        "delta": -0.872
-      },
-      {
-        "item": "내셔의 이빨",
-        "games": 5,
-        "avgPlace": 3,
-        "top4Rate": 80,
-        "delta": -0.383
+        "delta": -0.908
       },
       {
         "item": "수은",
         "games": 4,
         "avgPlace": 3,
         "top4Rate": 75,
-        "delta": -0.341
-      },
-      {
-        "item": "적응형 투구",
-        "games": 26,
-        "avgPlace": 3.62,
-        "top4Rate": 61.5,
-        "delta": -0.126
-      },
-      {
-        "item": "쇼진의 창",
-        "games": 62,
-        "avgPlace": 3.66,
-        "top4Rate": 62.9,
-        "delta": -0.097
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 39,
-        "avgPlace": 3.67,
-        "top4Rate": 61.5,
-        "delta": -0.088
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 2,
-        "avgPlace": 3.5,
-        "top4Rate": 50,
-        "delta": -0.076
+        "delta": -0.369
       },
       {
         "item": "대천사의 지팡이",
-        "games": 38,
-        "avgPlace": 3.68,
-        "top4Rate": 65.8,
-        "delta": -0.072
+        "games": 52,
+        "avgPlace": 3.52,
+        "top4Rate": 71.2,
+        "delta": -0.284
+      },
+      {
+        "item": "적응형 투구",
+        "games": 33,
+        "avgPlace": 3.52,
+        "top4Rate": 66.7,
+        "delta": -0.274
+      },
+      {
+        "item": "쇼진의 창",
+        "games": 74,
+        "avgPlace": 3.65,
+        "top4Rate": 66.2,
+        "delta": -0.171
+      },
+      {
+        "item": "라바돈의 죽음모자",
+        "games": 23,
+        "avgPlace": 3.7,
+        "top4Rate": 73.9,
+        "delta": -0.111
+      },
+      {
+        "item": "내셔의 이빨",
+        "games": 7,
+        "avgPlace": 3.71,
+        "top4Rate": 71.4,
+        "delta": -0.068
+      },
+      {
+        "item": "푸른 파수꾼",
+        "games": 48,
+        "avgPlace": 3.83,
+        "top4Rate": 60.4,
+        "delta": 0.002
       }
     ],
     "애쉬": [
       {
-        "item": "크라켄의 분노",
-        "games": 21,
-        "avgPlace": 4.05,
-        "top4Rate": 57.1,
-        "delta": -0.288
-      },
-      {
         "item": "타격대의 철퇴",
-        "games": 11,
-        "avgPlace": 4,
-        "top4Rate": 63.6,
-        "delta": -0.278
+        "games": 15,
+        "avgPlace": 3.93,
+        "top4Rate": 60,
+        "delta": -0.404
       },
       {
-        "item": "최후의 속삭임",
-        "games": 78,
-        "avgPlace": 4.28,
-        "top4Rate": 51.3,
-        "delta": -0.115
+        "item": "크라켄의 분노",
+        "games": 25,
+        "avgPlace": 4.08,
+        "top4Rate": 60,
+        "delta": -0.327
       },
       {
         "item": "죽음의 검",
-        "games": 56,
-        "avgPlace": 4.29,
-        "top4Rate": 50,
-        "delta": -0.109
+        "games": 72,
+        "avgPlace": 4.35,
+        "top4Rate": 52.8,
+        "delta": -0.117
       },
       {
         "item": "마법공학 총검",
         "games": 4,
         "avgPlace": 4.25,
         "top4Rate": 50,
-        "delta": -0.069
+        "delta": -0.099
+      },
+      {
+        "item": "최후의 속삭임",
+        "games": 98,
+        "avgPlace": 4.44,
+        "top4Rate": 50,
+        "delta": -0.032
       },
       {
         "item": "무한의 대검",
-        "games": 82,
-        "avgPlace": 4.34,
-        "top4Rate": 50,
-        "delta": -0.059
+        "games": 107,
+        "avgPlace": 4.45,
+        "top4Rate": 50.5,
+        "delta": -0.022
       },
       {
         "item": "태양불꽃 망토",
-        "games": 10,
-        "avgPlace": 4.4,
-        "top4Rate": 50,
-        "delta": -0.003
+        "games": 11,
+        "avgPlace": 4.45,
+        "top4Rate": 45.5,
+        "delta": -0.012
       },
       {
-        "item": "쇼진의 창",
-        "games": 2,
-        "avgPlace": 5,
-        "top4Rate": 50,
-        "delta": 0.17
+        "item": "거인 학살자",
+        "games": 17,
+        "avgPlace": 4.47,
+        "top4Rate": 52.9,
+        "delta": -0.001
       }
     ],
     "릴리아": [
@@ -6565,578 +6565,578 @@ window.TFT_LIVE_META = {
         "games": 6,
         "avgPlace": 3.17,
         "top4Rate": 83.3,
-        "delta": -0.786
-      },
-      {
-        "item": "피바라기",
-        "games": 9,
-        "avgPlace": 3.44,
-        "top4Rate": 66.7,
-        "delta": -0.748
+        "delta": -0.744
       },
       {
         "item": "푸른 파수꾼",
         "games": 3,
         "avgPlace": 2.67,
         "top4Rate": 66.7,
-        "delta": -0.728
+        "delta": -0.699
+      },
+      {
+        "item": "피바라기",
+        "games": 10,
+        "avgPlace": 3.5,
+        "top4Rate": 70,
+        "delta": -0.687
       },
       {
         "item": "대천사의 지팡이",
-        "games": 9,
-        "avgPlace": 3.56,
-        "top4Rate": 66.7,
+        "games": 11,
+        "avgPlace": 3.55,
+        "top4Rate": 72.7,
         "delta": -0.677
+      },
+      {
+        "item": "덤불 조끼",
+        "games": 8,
+        "avgPlace": 3.5,
+        "top4Rate": 50,
+        "delta": -0.634
+      },
+      {
+        "item": "죽음의 검",
+        "games": 2,
+        "avgPlace": 2.5,
+        "top4Rate": 100,
+        "delta": -0.58
       },
       {
         "item": "크라켄의 분노",
         "games": 5,
         "avgPlace": 3.4,
         "top4Rate": 60,
-        "delta": -0.604
+        "delta": -0.565
       },
       {
-        "item": "죽음의 검",
-        "games": 2,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
-        "delta": -0.602
-      },
-      {
-        "item": "정의의 손길",
+        "item": "최후의 속삭임",
         "games": 2,
         "avgPlace": 3,
-        "top4Rate": 50,
-        "delta": -0.46
-      },
-      {
-        "item": "덤불 조끼",
-        "games": 7,
-        "avgPlace": 3.86,
-        "top4Rate": 42.9,
-        "delta": -0.438
+        "top4Rate": 100,
+        "delta": -0.437
       }
     ],
     "말자하": [
       {
         "item": "내셔의 이빨",
-        "games": 7,
-        "avgPlace": 3.57,
-        "top4Rate": 71.4,
-        "delta": -0.591
+        "games": 9,
+        "avgPlace": 3.33,
+        "top4Rate": 77.8,
+        "delta": -0.716
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 41,
+        "avgPlace": 3.93,
+        "top4Rate": 63.4,
+        "delta": -0.464
       },
       {
         "item": "도적의 장갑",
         "games": 4,
         "avgPlace": 3.5,
         "top4Rate": 75,
-        "delta": -0.482
-      },
-      {
-        "item": "타격대의 철퇴",
-        "games": 34,
-        "avgPlace": 4.12,
-        "top4Rate": 58.8,
-        "delta": -0.407
-      },
-      {
-        "item": "마법공학 총검",
-        "games": 30,
-        "avgPlace": 4.23,
-        "top4Rate": 56.7,
-        "delta": -0.301
-      },
-      {
-        "item": "라바돈의 죽음모자",
-        "games": 27,
-        "avgPlace": 4.44,
-        "top4Rate": 48.1,
-        "delta": -0.118
-      },
-      {
-        "item": "보석 건틀릿",
-        "games": 68,
-        "avgPlace": 4.49,
-        "top4Rate": 50,
-        "delta": -0.093
+        "delta": -0.421
       },
       {
         "item": "모렐로노미콘",
-        "games": 8,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": -0.052
+        "games": 9,
+        "avgPlace": 4.11,
+        "top4Rate": 55.6,
+        "delta": -0.216
+      },
+      {
+        "item": "라바돈의 죽음모자",
+        "games": 40,
+        "avgPlace": 4.28,
+        "top4Rate": 52.5,
+        "delta": -0.153
+      },
+      {
+        "item": "보석 건틀릿",
+        "games": 85,
+        "avgPlace": 4.34,
+        "top4Rate": 52.9,
+        "delta": -0.1
+      },
+      {
+        "item": "마법공학 총검",
+        "games": 35,
+        "avgPlace": 4.34,
+        "top4Rate": 54.3,
+        "delta": -0.091
       },
       {
         "item": "적응형 투구",
         "games": 6,
         "avgPlace": 4.5,
         "top4Rate": 50,
-        "delta": -0.046
+        "delta": 0.029
       }
     ],
     "모데카이저": [
+      {
+        "item": "타격대의 철퇴",
+        "games": 2,
+        "avgPlace": 1,
+        "top4Rate": 100,
+        "delta": -0.872
+      },
+      {
+        "item": "보석 건틀릿",
+        "games": 13,
+        "avgPlace": 3,
+        "top4Rate": 84.6,
+        "delta": -0.76
+      },
       {
         "item": "크라운가드",
         "games": 2,
         "avgPlace": 1.5,
         "top4Rate": 100,
-        "delta": -0.744
-      },
-      {
-        "item": "보석 건틀릿",
-        "games": 10,
-        "avgPlace": 3.3,
-        "top4Rate": 80,
-        "delta": -0.536
-      },
-      {
-        "item": "거인의 결의",
-        "games": 12,
-        "avgPlace": 3.42,
-        "top4Rate": 75,
-        "delta": -0.485
+        "delta": -0.729
       },
       {
         "item": "내셔의 이빨",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.458
+        "delta": -0.444
+      },
+      {
+        "item": "거인의 결의",
+        "games": 14,
+        "avgPlace": 3.5,
+        "top4Rate": 71.4,
+        "delta": -0.407
+      },
+      {
+        "item": "거인 학살자",
+        "games": 6,
+        "avgPlace": 3.33,
+        "top4Rate": 66.7,
+        "delta": -0.392
       },
       {
         "item": "정의의 손길",
-        "games": 18,
-        "avgPlace": 3.78,
-        "top4Rate": 72.2,
-        "delta": -0.256
+        "games": 20,
+        "avgPlace": 3.7,
+        "top4Rate": 70,
+        "delta": -0.282
       },
       {
         "item": "대천사의 지팡이",
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 50,
-        "delta": -0.173
-      },
-      {
-        "item": "거인 학살자",
-        "games": 4,
-        "avgPlace": 4,
-        "top4Rate": 50,
-        "delta": -0.046
-      },
-      {
-        "item": "마법공학 총검",
-        "games": 3,
-        "avgPlace": 4,
-        "top4Rate": 66.7,
-        "delta": -0.039
+        "delta": -0.158
       }
     ],
     "제리": [
       {
         "item": "도적의 장갑",
-        "games": 7,
-        "avgPlace": 2.14,
-        "top4Rate": 85.7,
-        "delta": -1.143
+        "games": 9,
+        "avgPlace": 2.11,
+        "top4Rate": 88.9,
+        "delta": -1.293
+      },
+      {
+        "item": "마법공학 총검",
+        "games": 3,
+        "avgPlace": 1.33,
+        "top4Rate": 100,
+        "delta": -1.046
       },
       {
         "item": "밤의 끝자락",
         "games": 3,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.788
-      },
-      {
-        "item": "마법공학 총검",
-        "games": 2,
-        "avgPlace": 1.5,
-        "top4Rate": 100,
-        "delta": -0.743
+        "delta": -0.796
       },
       {
         "item": "정령의 형상",
-        "games": 2,
-        "avgPlace": 2,
+        "games": 3,
+        "avgPlace": 2.33,
         "top4Rate": 100,
-        "delta": -0.6
+        "delta": -0.671
       },
       {
         "item": "수은",
         "games": 3,
         "avgPlace": 2.67,
         "top4Rate": 100,
-        "delta": -0.538
+        "delta": -0.546
       },
       {
         "item": "거인 학살자",
         "games": 8,
         "avgPlace": 3.25,
         "top4Rate": 75,
-        "delta": -0.524
-      },
-      {
-        "item": "내셔의 이빨",
-        "games": 3,
-        "avgPlace": 3.33,
-        "top4Rate": 66.7,
-        "delta": -0.288
+        "delta": -0.537
       },
       {
         "item": "크라켄의 분노",
-        "games": 7,
-        "avgPlace": 3.86,
-        "top4Rate": 71.4,
-        "delta": -0.143
+        "games": 8,
+        "avgPlace": 3.5,
+        "top4Rate": 75,
+        "delta": -0.383
+      },
+      {
+        "item": "죽음의 검",
+        "games": 17,
+        "avgPlace": 3.82,
+        "top4Rate": 58.8,
+        "delta": -0.231
       }
     ],
     "잔나": [
       {
         "item": "태양불꽃 망토",
-        "games": 10,
-        "avgPlace": 3.2,
-        "top4Rate": 80,
-        "delta": -0.5
+        "games": 13,
+        "avgPlace": 3.31,
+        "top4Rate": 76.9,
+        "delta": -0.576
       },
       {
         "item": "구인수의 격노검",
         "games": 3,
         "avgPlace": 2.67,
         "top4Rate": 66.7,
-        "delta": -0.481
+        "delta": -0.54
       },
       {
-        "item": "거인 학살자",
-        "games": 3,
-        "avgPlace": 2.67,
-        "top4Rate": 100,
-        "delta": -0.481
+        "item": "푸른 파수꾼",
+        "games": 9,
+        "avgPlace": 3.33,
+        "top4Rate": 66.7,
+        "delta": -0.496
       },
       {
         "item": "최후의 속삭임",
         "games": 3,
         "avgPlace": 3,
         "top4Rate": 66.7,
-        "delta": -0.356
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 8,
-        "avgPlace": 3.5,
-        "top4Rate": 62.5,
-        "delta": -0.277
+        "delta": -0.415
       },
       {
         "item": "적응형 투구",
-        "games": 16,
-        "avgPlace": 3.69,
-        "top4Rate": 62.5,
-        "delta": -0.2
+        "games": 20,
+        "avgPlace": 3.75,
+        "top4Rate": 60,
+        "delta": -0.284
       },
       {
-        "item": "모렐로노미콘",
-        "games": 28,
-        "avgPlace": 3.75,
-        "top4Rate": 57.1,
-        "delta": -0.169
+        "item": "거인 학살자",
+        "games": 5,
+        "avgPlace": 3.8,
+        "top4Rate": 80,
+        "delta": -0.153
       },
       {
         "item": "마법공학 총검",
         "games": 5,
         "avgPlace": 3.8,
         "top4Rate": 60,
-        "delta": -0.075
+        "delta": -0.153
+      },
+      {
+        "item": "내셔의 이빨",
+        "games": 7,
+        "avgPlace": 3.86,
+        "top4Rate": 57.1,
+        "delta": -0.145
       }
     ],
     "직스": [
       {
         "item": "마법공학 총검",
-        "games": 8,
-        "avgPlace": 2,
-        "top4Rate": 87.5,
-        "delta": -1.463
+        "games": 10,
+        "avgPlace": 2.2,
+        "top4Rate": 90,
+        "delta": -1.425
       },
       {
         "item": "라바돈의 죽음모자",
-        "games": 8,
-        "avgPlace": 2.5,
-        "top4Rate": 87.5,
-        "delta": -1.155
+        "games": 12,
+        "avgPlace": 2.92,
+        "top4Rate": 75,
+        "delta": -1.003
+      },
+      {
+        "item": "내셔의 이빨",
+        "games": 3,
+        "avgPlace": 1.67,
+        "top4Rate": 100,
+        "delta": -1.002
       },
       {
         "item": "쇼진의 창",
-        "games": 4,
-        "avgPlace": 3,
-        "top4Rate": 75,
-        "delta": -0.612
+        "games": 7,
+        "avgPlace": 3.29,
+        "top4Rate": 71.4,
+        "delta": -0.614
+      },
+      {
+        "item": "푸른 파수꾼",
+        "games": 2,
+        "avgPlace": 2.5,
+        "top4Rate": 100,
+        "delta": -0.525
       },
       {
         "item": "거인 학살자",
-        "games": 14,
-        "avgPlace": 3.64,
-        "top4Rate": 71.4,
-        "delta": -0.541
+        "games": 18,
+        "avgPlace": 3.72,
+        "top4Rate": 72.2,
+        "delta": -0.482
       },
       {
         "item": "최후의 속삭임",
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 50,
-        "delta": -0.251
-      },
-      {
-        "item": "구인수의 격노검",
-        "games": 87,
-        "avgPlace": 4.22,
-        "top4Rate": 54,
-        "delta": -0.15
+        "delta": -0.239
       },
       {
         "item": "태양불꽃 망토",
         "games": 3,
         "avgPlace": 4,
         "top4Rate": 66.7,
-        "delta": -0.142
-      },
-      {
-        "item": "적응형 투구",
-        "games": 2,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": 0.035
+        "delta": -0.127
       }
     ],
     "코부코": [
       {
         "item": "용의 발톱",
-        "games": 9,
-        "avgPlace": 3.78,
-        "top4Rate": 55.6,
-        "delta": -0.258
+        "games": 11,
+        "avgPlace": 3.64,
+        "top4Rate": 54.5,
+        "delta": -0.349
       },
       {
         "item": "정령의 형상",
-        "games": 49,
-        "avgPlace": 3.9,
-        "top4Rate": 61.2,
-        "delta": -0.255
-      },
-      {
-        "item": "수호자의 맹세",
-        "games": 6,
-        "avgPlace": 3.83,
-        "top4Rate": 66.7,
-        "delta": -0.189
+        "games": 64,
+        "avgPlace": 3.88,
+        "top4Rate": 62.5,
+        "delta": -0.25
       },
       {
         "item": "크라운가드",
-        "games": 13,
-        "avgPlace": 3.92,
-        "top4Rate": 61.5,
-        "delta": -0.185
+        "games": 14,
+        "avgPlace": 3.93,
+        "top4Rate": 64.3,
+        "delta": -0.159
+      },
+      {
+        "item": "가고일 돌갑옷",
+        "games": 178,
+        "avgPlace": 4.06,
+        "top4Rate": 57.3,
+        "delta": -0.085
       },
       {
         "item": "굳건한 심장",
         "games": 4,
         "avgPlace": 4,
         "top4Rate": 50,
-        "delta": -0.08
+        "delta": -0.064
       },
       {
-        "item": "가고일 돌갑옷",
-        "games": 145,
-        "avgPlace": 4.12,
-        "top4Rate": 55.9,
-        "delta": -0.06
-      },
-      {
-        "item": "워모그의 갑옷",
-        "games": 29,
-        "avgPlace": 4.14,
-        "top4Rate": 58.6,
-        "delta": -0.035
+        "item": "덤불 조끼",
+        "games": 4,
+        "avgPlace": 4.25,
+        "top4Rate": 75,
+        "delta": 0.047
       },
       {
         "item": "태양불꽃 망토",
-        "games": 11,
-        "avgPlace": 4.18,
-        "top4Rate": 45.5,
-        "delta": 0.002
+        "games": 14,
+        "avgPlace": 4.21,
+        "top4Rate": 42.9,
+        "delta": 0.052
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 2,
+        "avgPlace": 4.5,
+        "top4Rate": 50,
+        "delta": 0.102
       }
     ],
     "티모": [
       {
         "item": "라바돈의 죽음모자",
-        "games": 13,
-        "avgPlace": 1.85,
-        "top4Rate": 92.3,
-        "delta": -0.875
+        "games": 16,
+        "avgPlace": 2.13,
+        "top4Rate": 87.5,
+        "delta": -0.722
       },
       {
         "item": "타격대의 철퇴",
-        "games": 15,
-        "avgPlace": 2.27,
-        "top4Rate": 86.7,
-        "delta": -0.593
+        "games": 21,
+        "avgPlace": 2.57,
+        "top4Rate": 81,
+        "delta": -0.405
       },
       {
         "item": "대천사의 지팡이",
         "games": 5,
         "avgPlace": 2.6,
         "top4Rate": 80,
-        "delta": -0.229
+        "delta": -0.236
       },
       {
         "item": "쇼진의 창",
-        "games": 36,
-        "avgPlace": 2.83,
-        "top4Rate": 80.6,
-        "delta": -0.197
+        "games": 45,
+        "avgPlace": 2.84,
+        "top4Rate": 80,
+        "delta": -0.205
+      },
+      {
+        "item": "적응형 투구",
+        "games": 3,
+        "avgPlace": 2.67,
+        "top4Rate": 100,
+        "delta": -0.152
       },
       {
         "item": "푸른 파수꾼",
         "games": 10,
         "avgPlace": 2.9,
         "top4Rate": 80,
-        "delta": -0.105
+        "delta": -0.115
       },
       {
         "item": "보석 건틀릿",
-        "games": 46,
-        "avgPlace": 3.02,
-        "top4Rate": 76.1,
-        "delta": -0.032
+        "games": 59,
+        "avgPlace": 3.03,
+        "top4Rate": 78,
+        "delta": -0.035
       },
       {
         "item": "도적의 장갑",
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 100,
-        "delta": 0.127
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 3,
-        "avgPlace": 3.67,
-        "top4Rate": 66.7,
-        "delta": 0.229
+        "delta": 0.122
       }
     ],
     "비에고": [
       {
         "item": "무한의 대검",
-        "games": 41,
-        "avgPlace": 4.15,
-        "top4Rate": 58.5,
-        "delta": -0.704
+        "games": 49,
+        "avgPlace": 4.29,
+        "top4Rate": 57.1,
+        "delta": -0.639
       },
       {
         "item": "타격대의 철퇴",
-        "games": 6,
-        "avgPlace": 3.83,
+        "games": 9,
+        "avgPlace": 4,
         "top4Rate": 66.7,
-        "delta": -0.602
+        "delta": -0.636
+      },
+      {
+        "item": "내셔의 이빨",
+        "games": 2,
+        "avgPlace": 3.5,
+        "top4Rate": 50,
+        "delta": -0.426
       },
       {
         "item": "죽음의 검",
-        "games": 6,
-        "avgPlace": 4.17,
-        "top4Rate": 66.7,
-        "delta": -0.42
-      },
-      {
-        "item": "정의의 손길",
-        "games": 37,
-        "avgPlace": 4.49,
-        "top4Rate": 48.6,
-        "delta": -0.396
+        "games": 8,
+        "avgPlace": 4.38,
+        "top4Rate": 62.5,
+        "delta": -0.378
       },
       {
         "item": "마법공학 총검",
         "games": 3,
         "avgPlace": 4,
         "top4Rate": 66.7,
-        "delta": -0.351
+        "delta": -0.371
+      },
+      {
+        "item": "정의의 손길",
+        "games": 46,
+        "avgPlace": 4.59,
+        "top4Rate": 50,
+        "delta": -0.363
       },
       {
         "item": "밤의 끝자락",
-        "games": 42,
-        "avgPlace": 4.6,
-        "top4Rate": 47.6,
-        "delta": -0.305
+        "games": 48,
+        "avgPlace": 4.71,
+        "top4Rate": 47.9,
+        "delta": -0.255
       },
       {
         "item": "크라켄의 분노",
-        "games": 2,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": -0.125
-      },
-      {
-        "item": "최후의 속삭임",
-        "games": 4,
-        "avgPlace": 4.75,
-        "top4Rate": 50,
-        "delta": -0.083
+        "games": 3,
+        "avgPlace": 4.33,
+        "top4Rate": 66.7,
+        "delta": -0.246
       }
     ],
     "브라이어": [
       {
+        "item": "저녁갑주",
+        "games": 3,
+        "avgPlace": 2.33,
+        "top4Rate": 100,
+        "delta": -0.706
+      },
+      {
         "item": "죽음의 검",
-        "games": 13,
-        "avgPlace": 3.62,
-        "top4Rate": 69.2,
-        "delta": -0.404
+        "games": 15,
+        "avgPlace": 3.53,
+        "top4Rate": 73.3,
+        "delta": -0.511
       },
       {
         "item": "타격대의 철퇴",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.335
+        "delta": -0.347
+      },
+      {
+        "item": "굳건한 심장",
+        "games": 2,
+        "avgPlace": 3,
+        "top4Rate": 100,
+        "delta": -0.347
       },
       {
         "item": "정의의 손길",
-        "games": 15,
-        "avgPlace": 3.87,
-        "top4Rate": 73.3,
-        "delta": -0.231
-      },
-      {
-        "item": "밤의 끝자락",
-        "games": 16,
-        "avgPlace": 4,
-        "top4Rate": 56.3,
-        "delta": -0.133
-      },
-      {
-        "item": "거인의 결의",
-        "games": 23,
-        "avgPlace": 4.04,
-        "top4Rate": 52.2,
-        "delta": -0.107
-      },
-      {
-        "item": "스테락의 도전",
-        "games": 14,
-        "avgPlace": 4.07,
-        "top4Rate": 57.1,
-        "delta": -0.076
-      },
-      {
-        "item": "수은",
-        "games": 2,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": 0.093
+        "games": 17,
+        "avgPlace": 3.88,
+        "top4Rate": 70.6,
+        "delta": -0.257
       },
       {
         "item": "이온 충격기",
-        "games": 2,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": 0.093
+        "games": 3,
+        "avgPlace": 3.67,
+        "top4Rate": 66.7,
+        "delta": -0.206
+      },
+      {
+        "item": "밤의 끝자락",
+        "games": 17,
+        "avgPlace": 4.06,
+        "top4Rate": 52.9,
+        "delta": -0.121
+      },
+      {
+        "item": "거인의 결의",
+        "games": 31,
+        "avgPlace": 4.1,
+        "top4Rate": 54.8,
+        "delta": -0.102
       }
     ],
     "케인": [
@@ -7145,56 +7145,56 @@ window.TFT_LIVE_META = {
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 50,
-        "delta": -0.61
+        "delta": -0.582
       },
       {
         "item": "도적의 장갑",
-        "games": 5,
-        "avgPlace": 5.2,
-        "top4Rate": 40,
-        "delta": -0.218
+        "games": 6,
+        "avgPlace": 5.17,
+        "top4Rate": 33.3,
+        "delta": -0.202
+      },
+      {
+        "item": "덤불 조끼",
+        "games": 2,
+        "avgPlace": 5,
+        "top4Rate": 50,
+        "delta": -0.153
       },
       {
         "item": "밤의 끝자락",
         "games": 3,
         "avgPlace": 5.33,
         "top4Rate": 33.3,
-        "delta": -0.114
+        "delta": -0.076
       },
       {
         "item": "무한의 대검",
         "games": 3,
         "avgPlace": 5.67,
         "top4Rate": 33.3,
-        "delta": 0.011
+        "delta": 0.049
       },
       {
         "item": "피바라기",
-        "games": 4,
-        "avgPlace": 6,
+        "games": 5,
+        "avgPlace": 5.8,
         "top4Rate": 0,
-        "delta": 0.162
+        "delta": 0.132
       },
       {
         "item": "거인의 결의",
-        "games": 4,
-        "avgPlace": 6,
-        "top4Rate": 25,
-        "delta": 0.162
+        "games": 5,
+        "avgPlace": 5.8,
+        "top4Rate": 20,
+        "delta": 0.132
       },
       {
-        "item": "정의의 손길",
+        "item": "스테락의 도전",
         "games": 2,
-        "avgPlace": 6.5,
+        "avgPlace": 6,
         "top4Rate": 0,
-        "delta": 0.247
-      },
-      {
-        "item": "마법공학 총검",
-        "games": 1,
-        "avgPlace": 4,
-        "top4Rate": 100,
-        "delta": -0.273
+        "delta": 0.132
       }
     ],
     "트리스타나": [
@@ -7203,56 +7203,56 @@ window.TFT_LIVE_META = {
         "games": 3,
         "avgPlace": 2.67,
         "top4Rate": 66.7,
-        "delta": -0.467
-      },
-      {
-        "item": "크라켄의 분노",
-        "games": 3,
-        "avgPlace": 2.67,
-        "top4Rate": 66.7,
-        "delta": -0.467
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 5,
-        "avgPlace": 3,
-        "top4Rate": 80,
-        "delta": -0.456
+        "delta": -0.474
       },
       {
         "item": "쇼진의 창",
         "games": 5,
         "avgPlace": 3.2,
         "top4Rate": 60,
-        "delta": -0.356
+        "delta": -0.365
       },
       {
         "item": "도적의 장갑",
         "games": 3,
         "avgPlace": 3,
         "top4Rate": 66.7,
-        "delta": -0.342
+        "delta": -0.349
       },
       {
-        "item": "무한의 대검",
-        "games": 5,
-        "avgPlace": 3.6,
-        "top4Rate": 60,
-        "delta": -0.156
+        "item": "태양불꽃 망토",
+        "games": 7,
+        "avgPlace": 3.43,
+        "top4Rate": 71.4,
+        "delta": -0.292
+      },
+      {
+        "item": "크라켄의 분노",
+        "games": 4,
+        "avgPlace": 3.5,
+        "top4Rate": 50,
+        "delta": -0.191
       },
       {
         "item": "스테락의 도전",
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 50,
-        "delta": -0.117
+        "delta": -0.123
       },
       {
-        "item": "거인 학살자",
-        "games": 4,
-        "avgPlace": 4.25,
+        "item": "무한의 대검",
+        "games": 8,
+        "avgPlace": 3.88,
         "top4Rate": 50,
-        "delta": 0.151
+        "delta": -0.034
+      },
+      {
+        "item": "구인수의 격노검",
+        "games": 11,
+        "avgPlace": 4.09,
+        "top4Rate": 45.5,
+        "delta": 0.111
       }
     ],
     "럭스": [
@@ -7261,172 +7261,172 @@ window.TFT_LIVE_META = {
         "games": 4,
         "avgPlace": 3,
         "top4Rate": 75,
-        "delta": -0.738
-      },
-      {
-        "item": "대천사의 지팡이",
-        "games": 2,
-        "avgPlace": 4,
-        "top4Rate": 50,
-        "delta": -0.189
-      },
-      {
-        "item": "쇼진의 창",
-        "games": 8,
-        "avgPlace": 4.38,
-        "top4Rate": 50,
-        "delta": -0.176
+        "delta": -0.856
       },
       {
         "item": "보석 건틀릿",
         "games": 10,
         "avgPlace": 4.4,
         "top4Rate": 50,
-        "delta": -0.174
+        "delta": -0.35
+      },
+      {
+        "item": "대천사의 지팡이",
+        "games": 3,
+        "avgPlace": 4.33,
+        "top4Rate": 33.3,
+        "delta": -0.222
       },
       {
         "item": "모렐로노미콘",
         "games": 4,
         "avgPlace": 4.75,
         "top4Rate": 25,
-        "delta": 0.04
+        "delta": -0.078
       },
       {
         "item": "타격대의 철퇴",
         "games": 2,
         "avgPlace": 5,
         "top4Rate": 50,
-        "delta": 0.097
+        "delta": 0.021
       },
       {
         "item": "적응형 투구",
         "games": 2,
         "avgPlace": 5,
         "top4Rate": 50,
-        "delta": 0.097
+        "delta": 0.021
       },
       {
-        "item": "도적의 장갑",
-        "games": 2,
-        "avgPlace": 5.5,
-        "top4Rate": 50,
-        "delta": 0.24
+        "item": "쇼진의 창",
+        "games": 10,
+        "avgPlace": 5,
+        "top4Rate": 40,
+        "delta": 0.05
+      },
+      {
+        "item": "거인 학살자",
+        "games": 4,
+        "avgPlace": 5.25,
+        "top4Rate": 25,
+        "delta": 0.144
       }
     ],
     "탈리야": [
       {
-        "item": "도적의 장갑",
-        "games": 2,
-        "avgPlace": 2,
-        "top4Rate": 100,
-        "delta": -0.557
+        "item": "라바돈의 죽음모자",
+        "games": 22,
+        "avgPlace": 3.41,
+        "top4Rate": 77.3,
+        "delta": -0.602
+      },
+      {
+        "item": "대천사의 지팡이",
+        "games": 9,
+        "avgPlace": 3.44,
+        "top4Rate": 88.9,
+        "delta": -0.452
       },
       {
         "item": "푸른 파수꾼",
-        "games": 12,
-        "avgPlace": 3.17,
-        "top4Rate": 83.3,
-        "delta": -0.553
+        "games": 13,
+        "avgPlace": 3.54,
+        "top4Rate": 76.9,
+        "delta": -0.44
       },
       {
         "item": "모렐로노미콘",
-        "games": 9,
-        "avgPlace": 3.11,
-        "top4Rate": 88.9,
-        "delta": -0.539
-      },
-      {
-        "item": "라바돈의 죽음모자",
-        "games": 21,
-        "avgPlace": 3.38,
-        "top4Rate": 76.2,
-        "delta": -0.46
-      },
-      {
-        "item": "공허의 지팡이",
-        "games": 14,
+        "games": 10,
         "avgPlace": 3.5,
-        "top4Rate": 71.4,
-        "delta": -0.332
-      },
-      {
-        "item": "대천사의 지팡이",
-        "games": 8,
-        "avgPlace": 3.63,
-        "top4Rate": 87.5,
-        "delta": -0.2
+        "top4Rate": 80,
+        "delta": -0.432
       },
       {
         "item": "거인 학살자",
-        "games": 3,
-        "avgPlace": 3.67,
+        "games": 4,
+        "avgPlace": 3.25,
         "top4Rate": 100,
-        "delta": -0.106
+        "delta": -0.399
       },
       {
-        "item": "내셔의 이빨",
-        "games": 4,
+        "item": "태양불꽃 망토",
+        "games": 10,
+        "avgPlace": 3.8,
+        "top4Rate": 70,
+        "delta": -0.232
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 3,
+        "avgPlace": 3.67,
+        "top4Rate": 66.7,
+        "delta": -0.18
+      },
+      {
+        "item": "공허의 지팡이",
+        "games": 18,
         "avgPlace": 4,
-        "top4Rate": 75,
-        "delta": 0.022
+        "top4Rate": 61.1,
+        "delta": -0.116
       }
     ],
     "카서스": [
-      {
-        "item": "대천사의 지팡이",
-        "games": 4,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
-        "delta": -1.054
-      },
       {
         "item": "내셔의 이빨",
         "games": 7,
         "avgPlace": 3.57,
         "top4Rate": 71.4,
-        "delta": -0.758
+        "delta": -0.805
       },
       {
-        "item": "거인 학살자",
-        "games": 3,
-        "avgPlace": 3.67,
-        "top4Rate": 66.7,
-        "delta": -0.452
+        "item": "대천사의 지팡이",
+        "games": 6,
+        "avgPlace": 3.5,
+        "top4Rate": 83.3,
+        "delta": -0.792
       },
       {
         "item": "도적의 장갑",
         "games": 3,
         "avgPlace": 3.67,
         "top4Rate": 66.7,
-        "delta": -0.452
+        "delta": -0.482
+      },
+      {
+        "item": "거인 학살자",
+        "games": 4,
+        "avgPlace": 4,
+        "top4Rate": 50,
+        "delta": -0.423
+      },
+      {
+        "item": "푸른 파수꾼",
+        "games": 8,
+        "avgPlace": 4.38,
+        "top4Rate": 62.5,
+        "delta": -0.355
       },
       {
         "item": "라바돈의 죽음모자",
         "games": 7,
         "avgPlace": 4.43,
         "top4Rate": 57.1,
-        "delta": -0.258
-      },
-      {
-        "item": "푸른 파수꾼",
-        "games": 7,
-        "avgPlace": 4.71,
-        "top4Rate": 57.1,
-        "delta": -0.091
+        "delta": -0.305
       },
       {
         "item": "공허의 지팡이",
         "games": 9,
         "avgPlace": 4.89,
         "top4Rate": 44.4,
-        "delta": 0.012
+        "delta": -0.041
       },
       {
-        "item": "타격대의 철퇴",
-        "games": 4,
-        "avgPlace": 5.25,
-        "top4Rate": 25,
-        "delta": 0.168
+        "item": "적응형 투구",
+        "games": 3,
+        "avgPlace": 5.33,
+        "top4Rate": 33.3,
+        "delta": 0.143
       }
     ],
     "아칼리 (True Damage)": [
@@ -7435,230 +7435,230 @@ window.TFT_LIVE_META = {
         "games": 9,
         "avgPlace": 2.56,
         "top4Rate": 88.9,
-        "delta": -0.705
+        "delta": -0.717
       },
       {
-        "item": "타격대의 철퇴",
-        "games": 7,
-        "avgPlace": 2.57,
-        "top4Rate": 85.7,
-        "delta": -0.63
+        "item": "크라운가드",
+        "games": 3,
+        "avgPlace": 2,
+        "top4Rate": 100,
+        "delta": -0.627
       },
       {
-        "item": "태양불꽃 망토",
-        "games": 8,
-        "avgPlace": 2.88,
-        "top4Rate": 87.5,
-        "delta": -0.478
+        "item": "피바라기",
+        "games": 12,
+        "avgPlace": 2.83,
+        "top4Rate": 66.7,
+        "delta": -0.592
       },
       {
         "item": "수호자의 맹세",
         "games": 2,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.472
-      },
-      {
-        "item": "피바라기",
-        "games": 7,
-        "avgPlace": 2.86,
-        "top4Rate": 57.1,
-        "delta": -0.463
-      },
-      {
-        "item": "크라운가드",
-        "games": 2,
-        "avgPlace": 2.5,
-        "top4Rate": 100,
-        "delta": -0.329
-      },
-      {
-        "item": "도적의 장갑",
-        "games": 6,
-        "avgPlace": 3.17,
-        "top4Rate": 66.7,
-        "delta": -0.265
+        "delta": -0.478
       },
       {
         "item": "라바돈의 죽음모자",
+        "games": 11,
+        "avgPlace": 3.09,
+        "top4Rate": 81.8,
+        "delta": -0.399
+      },
+      {
+        "item": "밤의 끝자락",
+        "games": 21,
+        "avgPlace": 3.24,
+        "top4Rate": 66.7,
+        "delta": -0.35
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 8,
+        "avgPlace": 3.13,
+        "top4Rate": 75,
+        "delta": -0.336
+      },
+      {
+        "item": "태양불꽃 망토",
         "games": 10,
-        "avgPlace": 3.3,
+        "avgPlace": 3.2,
         "top4Rate": 80,
-        "delta": -0.234
+        "delta": -0.314
       }
     ],
     "내셔 남작": [
       {
-        "item": "모렐로노미콘",
-        "games": 3,
-        "avgPlace": 1.33,
+        "item": "수은",
+        "games": 4,
+        "avgPlace": 1.75,
         "top4Rate": 100,
-        "delta": -0.667
-      },
-      {
-        "item": "쇼진의 창",
-        "games": 2,
-        "avgPlace": 1,
-        "top4Rate": 100,
-        "delta": -0.603
+        "delta": -0.569
       },
       {
         "item": "내셔의 이빨",
         "games": 3,
         "avgPlace": 1.67,
         "top4Rate": 100,
-        "delta": -0.542
+        "delta": -0.512
+      },
+      {
+        "item": "쇼진의 창",
+        "games": 3,
+        "avgPlace": 1.67,
+        "top4Rate": 100,
+        "delta": -0.512
+      },
+      {
+        "item": "모렐로노미콘",
+        "games": 4,
+        "avgPlace": 2.25,
+        "top4Rate": 75,
+        "delta": -0.347
       },
       {
         "item": "적응형 투구",
         "games": 5,
         "avgPlace": 2.4,
         "top4Rate": 80,
-        "delta": -0.356
+        "delta": -0.315
       },
       {
-        "item": "수은",
+        "item": "죽음의 검",
         "games": 2,
         "avgPlace": 2,
         "top4Rate": 100,
-        "delta": -0.317
+        "delta": -0.295
       },
       {
-        "item": "보석 건틀릿",
-        "games": 6,
-        "avgPlace": 2.67,
-        "top4Rate": 66.7,
-        "delta": -0.242
-      },
-      {
-        "item": "타격대의 철퇴",
-        "games": 4,
-        "avgPlace": 3,
-        "top4Rate": 50,
-        "delta": -0.049
+        "item": "거인의 결의",
+        "games": 7,
+        "avgPlace": 2.71,
+        "top4Rate": 100,
+        "delta": -0.185
       },
       {
         "item": "스테락의 도전",
-        "games": 6,
-        "avgPlace": 3.17,
-        "top4Rate": 66.7,
-        "delta": 0.03
+        "games": 8,
+        "avgPlace": 2.75,
+        "top4Rate": 75,
+        "delta": -0.173
       }
     ],
     "카밀": [
       {
         "item": "밤의 끝자락",
-        "games": 3,
+        "games": 4,
         "avgPlace": 4,
-        "top4Rate": 66.7,
-        "delta": -0.352
+        "top4Rate": 75,
+        "delta": -0.586
       },
       {
         "item": "굳건한 심장",
         "games": 2,
         "avgPlace": 4,
         "top4Rate": 50,
-        "delta": -0.268
+        "delta": -0.377
       },
       {
-        "item": "거인 학살자",
-        "games": 3,
-        "avgPlace": 4.33,
-        "top4Rate": 33.3,
-        "delta": -0.227
+        "item": "도적의 장갑",
+        "games": 2,
+        "avgPlace": 4,
+        "top4Rate": 50,
+        "delta": -0.377
       },
       {
         "item": "무한의 대검",
-        "games": 2,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": -0.126
+        "games": 3,
+        "avgPlace": 4.33,
+        "top4Rate": 66.7,
+        "delta": -0.37
       },
       {
-        "item": "거인의 결의",
+        "item": "거인 학살자",
         "games": 5,
         "avgPlace": 5,
-        "top4Rate": 40,
-        "delta": 0.03
+        "top4Rate": 20,
+        "delta": -0.16
       },
       {
         "item": "정의의 손길",
-        "games": 3,
-        "avgPlace": 5.67,
+        "games": 4,
+        "avgPlace": 5.25,
+        "top4Rate": 50,
+        "delta": -0.031
+      },
+      {
+        "item": "거인의 결의",
+        "games": 6,
+        "avgPlace": 5.5,
         "top4Rate": 33.3,
-        "delta": 0.273
+        "delta": 0.099
       },
       {
         "item": "스테락의 도전",
         "games": 2,
         "avgPlace": 6,
         "top4Rate": 0,
-        "delta": 0.303
-      },
-      {
-        "item": "피바라기",
-        "games": 2,
-        "avgPlace": 6,
-        "top4Rate": 0,
-        "delta": 0.303
+        "delta": 0.195
       }
     ],
     "올라프": [
+      {
+        "item": "태양불꽃 망토",
+        "games": 16,
+        "avgPlace": 3.94,
+        "top4Rate": 56.3,
+        "delta": -0.762
+      },
       {
         "item": "저녁갑주",
         "games": 5,
         "avgPlace": 3.6,
         "top4Rate": 60,
-        "delta": -0.649
-      },
-      {
-        "item": "태양불꽃 망토",
-        "games": 13,
-        "avgPlace": 4,
-        "top4Rate": 53.8,
-        "delta": -0.648
+        "delta": -0.669
       },
       {
         "item": "이온 충격기",
         "games": 3,
         "avgPlace": 3.33,
         "top4Rate": 66.7,
-        "delta": -0.586
+        "delta": -0.601
+      },
+      {
+        "item": "용의 발톱",
+        "games": 2,
+        "avgPlace": 3,
+        "top4Rate": 100,
+        "delta": -0.553
       },
       {
         "item": "마법공학 총검",
         "games": 3,
         "avgPlace": 3.67,
         "top4Rate": 66.7,
-        "delta": -0.461
+        "delta": -0.476
       },
       {
         "item": "적응형 투구",
         "games": 5,
         "avgPlace": 4,
         "top4Rate": 60,
+        "delta": -0.469
+      },
+      {
+        "item": "도적의 장갑",
+        "games": 21,
+        "avgPlace": 4.38,
+        "top4Rate": 66.7,
         "delta": -0.449
       },
       {
-        "item": "구인수의 격노검",
-        "games": 7,
-        "avgPlace": 4.29,
-        "top4Rate": 42.9,
-        "delta": -0.357
-      },
-      {
-        "item": "덤불 조끼",
-        "games": 2,
-        "avgPlace": 4,
-        "top4Rate": 50,
-        "delta": -0.256
-      },
-      {
         "item": "무한의 대검",
-        "games": 5,
-        "avgPlace": 4.4,
-        "top4Rate": 40,
-        "delta": -0.249
+        "games": 6,
+        "avgPlace": 4.17,
+        "top4Rate": 50,
+        "delta": -0.42
       }
     ],
     "나르": [
@@ -7667,65 +7667,65 @@ window.TFT_LIVE_META = {
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 100,
-        "delta": -0.522
+        "delta": -0.497
       },
       {
         "item": "마법공학 총검",
         "games": 2,
         "avgPlace": 3.5,
         "top4Rate": 100,
-        "delta": -0.522
+        "delta": -0.497
       },
       {
         "item": "무한의 대검",
-        "games": 4,
+        "games": 6,
         "avgPlace": 4.5,
         "top4Rate": 50,
-        "delta": -0.367
+        "delta": -0.403
       },
       {
         "item": "거인 학살자",
-        "games": 2,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": -0.236
+        "games": 3,
+        "avgPlace": 4.33,
+        "top4Rate": 66.7,
+        "delta": -0.339
       },
       {
         "item": "크라켄의 분노",
+        "games": 4,
+        "avgPlace": 4.75,
+        "top4Rate": 50,
+        "delta": -0.217
+      },
+      {
+        "item": "죽음의 검",
         "games": 2,
         "avgPlace": 4.5,
         "top4Rate": 50,
-        "delta": -0.236
+        "delta": -0.211
       },
       {
         "item": "태양불꽃 망토",
-        "games": 4,
+        "games": 5,
+        "avgPlace": 5,
+        "top4Rate": 40,
+        "delta": -0.119
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 2,
         "avgPlace": 5,
         "top4Rate": 50,
-        "delta": -0.145
-      },
-      {
-        "item": "구인수의 격노검",
-        "games": 9,
-        "avgPlace": 5.44,
-        "top4Rate": 44.4,
-        "delta": 0.076
-      },
-      {
-        "item": "모렐로노미콘",
-        "games": 3,
-        "avgPlace": 6,
-        "top4Rate": 0,
-        "delta": 0.253
+        "delta": -0.068
       }
     ],
     "니코": [
       {
         "item": "타격대의 철퇴",
-        "games": 18,
-        "avgPlace": 3.39,
-        "top4Rate": 77.8,
-        "delta": -0.726
+        "games": 20,
+        "avgPlace": 3.25,
+        "top4Rate": 80,
+        "delta": -0.853
       },
       {
         "item": "마법공학 총검",
@@ -7742,25 +7742,25 @@ window.TFT_LIVE_META = {
         "delta": -0.519
       },
       {
-        "item": "쇼진의 창",
-        "games": 28,
-        "avgPlace": 3.75,
-        "top4Rate": 67.9,
-        "delta": -0.48
+        "item": "라바돈의 죽음모자",
+        "games": 4,
+        "avgPlace": 3.25,
+        "top4Rate": 75,
+        "delta": -0.474
       },
       {
-        "item": "라바돈의 죽음모자",
-        "games": 3,
-        "avgPlace": 3.33,
-        "top4Rate": 66.7,
-        "delta": -0.369
+        "item": "쇼진의 창",
+        "games": 33,
+        "avgPlace": 3.85,
+        "top4Rate": 63.6,
+        "delta": -0.406
       },
       {
         "item": "보석 건틀릿",
-        "games": 32,
-        "avgPlace": 4.5,
-        "top4Rate": 53.1,
-        "delta": 0.159
+        "games": 38,
+        "avgPlace": 4.45,
+        "top4Rate": 52.6,
+        "delta": 0.116
       },
       {
         "item": "대천사의 지팡이",
@@ -7770,11 +7770,11 @@ window.TFT_LIVE_META = {
         "delta": 0.193
       },
       {
-        "item": "거인 학살자",
-        "games": 2,
-        "avgPlace": 5,
-        "top4Rate": 50,
-        "delta": 0.195
+        "item": "내셔의 이빨",
+        "games": 7,
+        "avgPlace": 5.14,
+        "top4Rate": 42.9,
+        "delta": 0.482
       }
     ],
     "아칼리 (K/DA)": [
@@ -7783,56 +7783,56 @@ window.TFT_LIVE_META = {
         "games": 8,
         "avgPlace": 2.25,
         "top4Rate": 100,
-        "delta": -0.802
+        "delta": -0.857
       },
       {
         "item": "구인수의 격노검",
         "games": 3,
         "avgPlace": 2.67,
         "top4Rate": 100,
-        "delta": -0.332
+        "delta": -0.366
       },
       {
         "item": "라바돈의 죽음모자",
         "games": 2,
         "avgPlace": 2.5,
         "top4Rate": 100,
-        "delta": -0.301
+        "delta": -0.327
       },
       {
-        "item": "정의의 손길",
-        "games": 9,
-        "avgPlace": 3.11,
-        "top4Rate": 77.8,
-        "delta": -0.284
+        "item": "무한의 대검",
+        "games": 5,
+        "avgPlace": 3,
+        "top4Rate": 60,
+        "delta": -0.321
+      },
+      {
+        "item": "거인 학살자",
+        "games": 8,
+        "avgPlace": 3.25,
+        "top4Rate": 87.5,
+        "delta": -0.242
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 2,
+        "avgPlace": 3,
+        "top4Rate": 50,
+        "delta": -0.184
       },
       {
         "item": "태양불꽃 망토",
         "games": 4,
         "avgPlace": 3.25,
         "top4Rate": 75,
-        "delta": -0.135
+        "delta": -0.175
       },
       {
-        "item": "스테락의 도전",
-        "games": 5,
-        "avgPlace": 3.4,
-        "top4Rate": 60,
-        "delta": -0.076
-      },
-      {
-        "item": "거인의 결의",
-        "games": 7,
-        "avgPlace": 3.43,
-        "top4Rate": 71.4,
-        "delta": -0.073
-      },
-      {
-        "item": "무한의 대검",
-        "games": 4,
+        "item": "정의의 손길",
+        "games": 10,
         "avgPlace": 3.5,
-        "top4Rate": 50,
-        "delta": -0.024
+        "top4Rate": 70,
+        "delta": -0.095
       }
     ],
     "사미라": [
@@ -7841,172 +7841,172 @@ window.TFT_LIVE_META = {
         "games": 3,
         "avgPlace": 3.33,
         "top4Rate": 66.7,
-        "delta": -0.886
+        "delta": -1.088
       },
       {
         "item": "최후의 속삭임",
-        "games": 2,
-        "avgPlace": 4.5,
-        "top4Rate": 50,
-        "delta": -0.342
+        "games": 3,
+        "avgPlace": 5,
+        "top4Rate": 33.3,
+        "delta": -0.463
       },
       {
         "item": "죽음의 검",
-        "games": 4,
-        "avgPlace": 5.5,
-        "top4Rate": 50,
-        "delta": -0.087
-      },
-      {
-        "item": "쇼진의 창",
-        "games": 2,
-        "avgPlace": 6,
-        "top4Rate": 50,
-        "delta": 0.087
-      },
-      {
-        "item": "무한의 대검",
-        "games": 3,
-        "avgPlace": 6.33,
-        "top4Rate": 0,
-        "delta": 0.239
+        "games": 5,
+        "avgPlace": 5.6,
+        "top4Rate": 40,
+        "delta": -0.318
       },
       {
         "item": "구인수의 격노검",
         "games": 3,
         "avgPlace": 6.33,
         "top4Rate": 0,
-        "delta": 0.239
+        "delta": 0.037
+      },
+      {
+        "item": "쇼진의 창",
+        "games": 3,
+        "avgPlace": 6.67,
+        "top4Rate": 33.3,
+        "delta": 0.162
+      },
+      {
+        "item": "무한의 대검",
+        "games": 5,
+        "avgPlace": 6.6,
+        "top4Rate": 0,
+        "delta": 0.182
+      },
+      {
+        "item": "공허의 지팡이",
+        "games": 2,
+        "avgPlace": 7.5,
+        "top4Rate": 0,
+        "delta": 0.361
       },
       {
         "item": "타격대의 철퇴",
         "games": 1,
         "avgPlace": 4,
         "top4Rate": 100,
-        "delta": -0.283
-      },
-      {
-        "item": "정의의 손길",
-        "games": 1,
-        "avgPlace": 5,
-        "top4Rate": 0,
-        "delta": -0.116
+        "delta": -0.373
       }
     ],
     "카타리나": [
       {
         "item": "정의의 손길",
-        "games": 5,
-        "avgPlace": 4.6,
-        "top4Rate": 40,
-        "delta": -0.367
-      },
-      {
-        "item": "피바라기",
-        "games": 4,
-        "avgPlace": 5,
-        "top4Rate": 50,
-        "delta": -0.148
-      },
-      {
-        "item": "거인의 결의",
-        "games": 4,
-        "avgPlace": 5.25,
-        "top4Rate": 25,
-        "delta": -0.037
+        "games": 8,
+        "avgPlace": 4.88,
+        "top4Rate": 37.5,
+        "delta": -0.422
       },
       {
         "item": "구인수의 격노검",
-        "games": 3,
-        "avgPlace": 5.33,
+        "games": 4,
+        "avgPlace": 5.5,
+        "top4Rate": 25,
+        "delta": -0.027
+      },
+      {
+        "item": "거인의 결의",
+        "games": 6,
+        "avgPlace": 5.67,
+        "top4Rate": 16.7,
+        "delta": 0.058
+      },
+      {
+        "item": "피바라기",
+        "games": 6,
+        "avgPlace": 6,
         "top4Rate": 33.3,
-        "delta": 0
+        "delta": 0.239
       },
       {
         "item": "도적의 장갑",
         "games": 2,
         "avgPlace": 6.5,
         "top4Rate": 0,
-        "delta": 0.333
+        "delta": 0.268
       },
       {
         "item": "보석 건틀릿",
-        "games": 3,
-        "avgPlace": 6.67,
+        "games": 4,
+        "avgPlace": 7,
         "top4Rate": 0,
-        "delta": 0.5
+        "delta": 0.64
       },
       {
         "item": "대천사의 지팡이",
         "games": 1,
         "avgPlace": 1,
         "top4Rate": 100,
-        "delta": -0.722
+        "delta": -0.76
       },
       {
         "item": "라바돈의 죽음모자",
         "games": 1,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.389
+        "delta": -0.427
       }
     ],
     "조이": [
       {
         "item": "푸른 파수꾼",
-        "games": 2,
-        "avgPlace": 4,
+        "games": 4,
+        "avgPlace": 4.75,
         "top4Rate": 50,
-        "delta": -0.468
+        "delta": -0.355
       },
       {
         "item": "라바돈의 죽음모자",
         "games": 2,
         "avgPlace": 5,
         "top4Rate": 50,
-        "delta": -0.182
+        "delta": -0.157
+      },
+      {
+        "item": "보석 건틀릿",
+        "games": 2,
+        "avgPlace": 5,
+        "top4Rate": 50,
+        "delta": -0.157
       },
       {
         "item": "마법공학 총검",
         "games": 2,
         "avgPlace": 5,
         "top4Rate": 50,
-        "delta": -0.182
+        "delta": -0.157
       },
       {
         "item": "쇼진의 창",
-        "games": 5,
-        "avgPlace": 6.4,
+        "games": 6,
+        "avgPlace": 6.17,
         "top4Rate": 0,
-        "delta": 0.382
+        "delta": 0.337
       },
       {
         "item": "대천사의 지팡이",
-        "games": 3,
-        "avgPlace": 7,
+        "games": 4,
+        "avgPlace": 6.5,
         "top4Rate": 0,
-        "delta": 0.511
+        "delta": 0.423
       },
       {
-        "item": "보석 건틀릿",
-        "games": 1,
-        "avgPlace": 2,
-        "top4Rate": 100,
-        "delta": -0.606
-      },
-      {
-        "item": "공허의 지팡이",
-        "games": 1,
-        "avgPlace": 4,
-        "top4Rate": 100,
-        "delta": -0.273
-      },
-      {
-        "item": "구인수의 격노검",
-        "games": 1,
-        "avgPlace": 5,
+        "item": "정의의 손길",
+        "games": 2,
+        "avgPlace": 7.5,
         "top4Rate": 0,
-        "delta": -0.106
+        "delta": 0.558
+      },
+      {
+        "item": "모렐로노미콘",
+        "games": 1,
+        "avgPlace": 3,
+        "top4Rate": 100,
+        "delta": -0.425
       }
     ],
     "바루스": [
@@ -8015,114 +8015,114 @@ window.TFT_LIVE_META = {
         "games": 4,
         "avgPlace": 3.5,
         "top4Rate": 75,
-        "delta": -0.533
+        "delta": -0.505
       },
       {
         "item": "죽음의 검",
         "games": 2,
         "avgPlace": 3,
         "top4Rate": 100,
-        "delta": -0.486
+        "delta": -0.468
       },
       {
         "item": "태양불꽃 망토",
         "games": 7,
         "avgPlace": 4.29,
         "top4Rate": 57.1,
-        "delta": -0.242
+        "delta": -0.205
       },
       {
         "item": "구인수의 격노검",
         "games": 4,
         "avgPlace": 4.5,
         "top4Rate": 50,
-        "delta": -0.089
+        "delta": -0.061
       },
       {
         "item": "크라켄의 분노",
         "games": 2,
         "avgPlace": 5.5,
         "top4Rate": 50,
-        "delta": 0.229
+        "delta": 0.247
       },
       {
         "item": "거인 학살자",
         "games": 3,
         "avgPlace": 5.33,
         "top4Rate": 33.3,
-        "delta": 0.237
+        "delta": 0.261
       },
       {
         "item": "무한의 대검",
         "games": 3,
         "avgPlace": 6,
         "top4Rate": 0,
-        "delta": 0.487
+        "delta": 0.511
       },
       {
         "item": "최후의 속삭임",
         "games": 3,
         "avgPlace": 6.33,
         "top4Rate": 0,
-        "delta": 0.612
+        "delta": 0.636
       }
     ],
     "유나라": [
       {
         "item": "구인수의 격노검",
-        "games": 7,
-        "avgPlace": 5.29,
-        "top4Rate": 42.9,
-        "delta": -0.281
-      },
-      {
-        "item": "죽음의 검",
-        "games": 4,
-        "avgPlace": 5.25,
-        "top4Rate": 25,
-        "delta": -0.23
+        "games": 9,
+        "avgPlace": 5,
+        "top4Rate": 44.4,
+        "delta": -0.496
       },
       {
         "item": "푸른 파수꾼",
         "games": 2,
         "avgPlace": 5,
         "top4Rate": 50,
-        "delta": -0.219
+        "delta": -0.22
       },
       {
-        "item": "타격대의 철퇴",
-        "games": 2,
-        "avgPlace": 5.5,
-        "top4Rate": 50,
-        "delta": -0.076
+        "item": "죽음의 검",
+        "games": 6,
+        "avgPlace": 5.67,
+        "top4Rate": 16.7,
+        "delta": -0.057
       },
       {
         "item": "최후의 속삭임",
         "games": 3,
         "avgPlace": 6.33,
         "top4Rate": 33.3,
-        "delta": 0.212
+        "delta": 0.211
+      },
+      {
+        "item": "타격대의 철퇴",
+        "games": 3,
+        "avgPlace": 6.33,
+        "top4Rate": 33.3,
+        "delta": 0.211
       },
       {
         "item": "크라켄의 분노",
         "games": 2,
         "avgPlace": 7,
         "top4Rate": 0,
-        "delta": 0.352
+        "delta": 0.351
       },
       {
         "item": "무한의 대검",
         "games": 3,
         "avgPlace": 7,
         "top4Rate": 0,
-        "delta": 0.463
+        "delta": 0.461
       },
       {
         "item": "마법공학 총검",
         "games": 1,
         "avgPlace": 4,
         "top4Rate": 100,
-        "delta": -0.294
+        "delta": -0.295
       }
     ]
   },
@@ -8139,7 +8139,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 285보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 317보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "아펠리오스",
@@ -8170,7 +8170,7 @@ window.TFT_LIVE_META = {
           "items": [
             "가고일 돌갑옷",
             "크라운가드",
-            "SpiritVisage"
+            "HEARTSTEEL 상징"
           ],
           "alt": ""
         }
@@ -8179,63 +8179,63 @@ window.TFT_LIVE_META = {
       "byTier": {
         "GOLD": {
           "top4Count": 10,
-          "games": 20,
+          "games": 21,
           "winCount": 2,
-          "sumPlace": 87
+          "sumPlace": 92
         },
         "SILVER": {
-          "top4Count": 8,
-          "games": 19,
+          "top4Count": 10,
+          "games": 21,
           "winCount": 2,
-          "sumPlace": 82
+          "sumPlace": 89
         },
         "GRANDMASTER": {
           "top4Count": 16,
-          "games": 39,
+          "games": 40,
           "winCount": 3,
-          "sumPlace": 184
+          "sumPlace": 191
         },
         "EMERALD": {
-          "top4Count": 23,
-          "games": 37,
-          "winCount": 2,
-          "sumPlace": 157
-        },
-        "CHALLENGER": {
-          "top4Count": 19,
-          "games": 43,
-          "winCount": 2,
-          "sumPlace": 213
-        },
-        "IRON": {
-          "top4Count": 8,
-          "games": 12,
-          "winCount": 1,
-          "sumPlace": 46
-        },
-        "MASTER": {
-          "top4Count": 14,
-          "games": 29,
-          "winCount": 2,
-          "sumPlace": 128
-        },
-        "DIAMOND": {
-          "top4Count": 11,
-          "games": 33,
+          "top4Count": 24,
+          "games": 40,
           "winCount": 3,
           "sumPlace": 171
         },
-        "BRONZE": {
+        "CHALLENGER": {
+          "top4Count": 21,
+          "games": 47,
+          "winCount": 2,
+          "sumPlace": 234
+        },
+        "IRON": {
           "top4Count": 9,
-          "games": 11,
+          "games": 14,
+          "winCount": 1,
+          "sumPlace": 54
+        },
+        "MASTER": {
+          "top4Count": 17,
+          "games": 35,
+          "winCount": 3,
+          "sumPlace": 151
+        },
+        "DIAMOND": {
+          "top4Count": 12,
+          "games": 39,
           "winCount": 4,
-          "sumPlace": 31
+          "sumPlace": 204
+        },
+        "BRONZE": {
+          "top4Count": 11,
+          "games": 14,
+          "winCount": 5,
+          "sumPlace": 39
         },
         "PLATINUM": {
-          "top4Count": 22,
-          "games": 42,
+          "top4Count": 24,
+          "games": 46,
           "winCount": 7,
-          "sumPlace": 179
+          "sumPlace": 201
         }
       }
     },
@@ -8251,7 +8251,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 261보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 291보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "블라디미르",
@@ -8290,52 +8290,52 @@ window.TFT_LIVE_META = {
       "board": [],
       "byTier": {
         "GOLD": {
-          "top4Count": 19,
-          "games": 35,
-          "winCount": 4,
-          "sumPlace": 155
+          "top4Count": 21,
+          "games": 39,
+          "winCount": 5,
+          "sumPlace": 173
         },
         "SILVER": {
-          "top4Count": 18,
-          "games": 29,
-          "winCount": 9,
-          "sumPlace": 102
+          "top4Count": 20,
+          "games": 31,
+          "winCount": 10,
+          "sumPlace": 105
         },
         "GRANDMASTER": {
-          "top4Count": 12,
-          "games": 20,
-          "winCount": 4,
-          "sumPlace": 72
+          "top4Count": 17,
+          "games": 27,
+          "winCount": 7,
+          "sumPlace": 97
         },
         "EMERALD": {
-          "top4Count": 20,
-          "games": 36,
+          "top4Count": 21,
+          "games": 38,
           "winCount": 4,
-          "sumPlace": 149
+          "sumPlace": 157
         },
         "CHALLENGER": {
-          "top4Count": 9,
-          "games": 23,
+          "top4Count": 10,
+          "games": 25,
           "winCount": 2,
-          "sumPlace": 108
+          "sumPlace": 117
         },
         "IRON": {
-          "top4Count": 10,
-          "games": 18,
+          "top4Count": 13,
+          "games": 23,
           "winCount": 3,
-          "sumPlace": 76
+          "sumPlace": 94
         },
         "MASTER": {
-          "top4Count": 13,
-          "games": 18,
+          "top4Count": 14,
+          "games": 20,
           "winCount": 1,
-          "sumPlace": 71
+          "sumPlace": 81
         },
         "DIAMOND": {
           "top4Count": 9,
-          "games": 19,
+          "games": 20,
           "winCount": 2,
-          "sumPlace": 90
+          "sumPlace": 98
         },
         "BRONZE": {
           "top4Count": 18,
@@ -8344,10 +8344,10 @@ window.TFT_LIVE_META = {
           "sumPlace": 118
         },
         "PLATINUM": {
-          "top4Count": 21,
-          "games": 33,
-          "winCount": 6,
-          "sumPlace": 120
+          "top4Count": 26,
+          "games": 38,
+          "winCount": 7,
+          "sumPlace": 133
         }
       }
     },
@@ -8363,7 +8363,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 223보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 257보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "그웬",
@@ -8394,7 +8394,7 @@ window.TFT_LIVE_META = {
           "items": [
             "가고일 돌갑옷",
             "워모그의 갑옷",
-            "크라운가드"
+            "정령의 형상"
           ],
           "alt": ""
         }
@@ -8402,64 +8402,64 @@ window.TFT_LIVE_META = {
       "board": [],
       "byTier": {
         "GOLD": {
-          "top4Count": 15,
-          "games": 28,
+          "top4Count": 16,
+          "games": 31,
           "winCount": 5,
-          "sumPlace": 121
+          "sumPlace": 136
         },
         "GRANDMASTER": {
-          "top4Count": 11,
-          "games": 15,
+          "top4Count": 14,
+          "games": 19,
           "winCount": 2,
-          "sumPlace": 53
+          "sumPlace": 67
         },
         "MASTER": {
-          "top4Count": 18,
-          "games": 23,
+          "top4Count": 21,
+          "games": 28,
           "winCount": 2,
-          "sumPlace": 82
+          "sumPlace": 103
         },
         "EMERALD": {
-          "top4Count": 17,
-          "games": 23,
-          "winCount": 2,
-          "sumPlace": 85
+          "top4Count": 21,
+          "games": 27,
+          "winCount": 3,
+          "sumPlace": 96
         },
         "CHALLENGER": {
-          "top4Count": 18,
-          "games": 30,
+          "top4Count": 20,
+          "games": 34,
           "winCount": 4,
-          "sumPlace": 115
+          "sumPlace": 133
         },
         "IRON": {
           "top4Count": 9,
-          "games": 16,
+          "games": 17,
           "winCount": 0,
-          "sumPlace": 63
+          "sumPlace": 69
         },
         "SILVER": {
-          "top4Count": 19,
-          "games": 25,
+          "top4Count": 20,
+          "games": 28,
           "winCount": 6,
-          "sumPlace": 82
+          "sumPlace": 97
         },
         "DIAMOND": {
-          "top4Count": 12,
-          "games": 20,
-          "winCount": 5,
-          "sumPlace": 80
+          "top4Count": 15,
+          "games": 24,
+          "winCount": 6,
+          "sumPlace": 94
         },
         "BRONZE": {
-          "top4Count": 17,
-          "games": 22,
-          "winCount": 6,
-          "sumPlace": 66
+          "top4Count": 20,
+          "games": 26,
+          "winCount": 8,
+          "sumPlace": 75
         },
         "PLATINUM": {
-          "top4Count": 14,
-          "games": 21,
-          "winCount": 6,
-          "sumPlace": 69
+          "top4Count": 16,
+          "games": 23,
+          "winCount": 7,
+          "sumPlace": 72
         }
       }
     },
@@ -8475,7 +8475,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 197보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 214보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "모데카이저",
@@ -8515,15 +8515,15 @@ window.TFT_LIVE_META = {
       "byTier": {
         "GOLD": {
           "top4Count": 12,
-          "games": 20,
+          "games": 21,
           "winCount": 3,
-          "sumPlace": 81
+          "sumPlace": 88
         },
         "SILVER": {
-          "top4Count": 10,
-          "games": 25,
-          "winCount": 1,
-          "sumPlace": 116
+          "top4Count": 13,
+          "games": 30,
+          "winCount": 2,
+          "sumPlace": 135
         },
         "GRANDMASTER": {
           "top4Count": 9,
@@ -8532,40 +8532,40 @@ window.TFT_LIVE_META = {
           "sumPlace": 75
         },
         "EMERALD": {
-          "top4Count": 4,
-          "games": 19,
-          "winCount": 0,
-          "sumPlace": 103
+          "top4Count": 6,
+          "games": 22,
+          "winCount": 1,
+          "sumPlace": 111
         },
         "BRONZE": {
-          "top4Count": 12,
-          "games": 20,
+          "top4Count": 13,
+          "games": 21,
           "winCount": 6,
-          "sumPlace": 72
+          "sumPlace": 75
         },
         "IRON": {
-          "top4Count": 15,
-          "games": 22,
-          "winCount": 4,
-          "sumPlace": 78
+          "top4Count": 17,
+          "games": 24,
+          "winCount": 5,
+          "sumPlace": 83
         },
         "MASTER": {
           "top4Count": 10,
-          "games": 24,
+          "games": 26,
           "winCount": 2,
-          "sumPlace": 120
+          "sumPlace": 131
         },
         "DIAMOND": {
           "top4Count": 3,
-          "games": 6,
+          "games": 7,
           "winCount": 0,
-          "sumPlace": 24
+          "sumPlace": 29
         },
         "CHALLENGER": {
-          "top4Count": 8,
-          "games": 14,
-          "winCount": 1,
-          "sumPlace": 62
+          "top4Count": 10,
+          "games": 16,
+          "winCount": 2,
+          "sumPlace": 65
         },
         "PLATINUM": {
           "top4Count": 17,
@@ -8587,7 +8587,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 178보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 202보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "이블린",
@@ -8606,8 +8606,8 @@ window.TFT_LIVE_META = {
           "role": "서브 핵심",
           "items": [
             "정의의 손길",
-            "HandOfJustice",
-            "밤의 끝자락"
+            "밤의 끝자락",
+            "HandOfJustice"
           ],
           "alt": ""
         },
@@ -8626,28 +8626,28 @@ window.TFT_LIVE_META = {
       "board": [],
       "byTier": {
         "GOLD": {
-          "top4Count": 10,
-          "games": 17,
+          "top4Count": 11,
+          "games": 19,
           "winCount": 2,
-          "sumPlace": 68
+          "sumPlace": 76
         },
         "GRANDMASTER": {
-          "top4Count": 9,
-          "games": 20,
-          "winCount": 2,
-          "sumPlace": 96
+          "top4Count": 11,
+          "games": 25,
+          "winCount": 3,
+          "sumPlace": 116
         },
         "MASTER": {
-          "top4Count": 7,
-          "games": 22,
+          "top4Count": 8,
+          "games": 23,
           "winCount": 1,
-          "sumPlace": 113
+          "sumPlace": 117
         },
         "EMERALD": {
-          "top4Count": 14,
-          "games": 28,
+          "top4Count": 15,
+          "games": 34,
           "winCount": 2,
-          "sumPlace": 127
+          "sumPlace": 162
         },
         "CHALLENGER": {
           "top4Count": 9,
@@ -8657,21 +8657,21 @@ window.TFT_LIVE_META = {
         },
         "IRON": {
           "top4Count": 7,
-          "games": 10,
+          "games": 12,
           "winCount": 0,
-          "sumPlace": 42
+          "sumPlace": 54
         },
         "SILVER": {
           "top4Count": 3,
-          "games": 9,
+          "games": 10,
           "winCount": 2,
-          "sumPlace": 42
+          "sumPlace": 47
         },
         "DIAMOND": {
-          "top4Count": 16,
-          "games": 28,
+          "top4Count": 18,
+          "games": 31,
           "winCount": 2,
-          "sumPlace": 119
+          "sumPlace": 129
         },
         "BRONZE": {
           "top4Count": 3,
@@ -8680,10 +8680,10 @@ window.TFT_LIVE_META = {
           "sumPlace": 20
         },
         "PLATINUM": {
-          "top4Count": 7,
-          "games": 19,
-          "winCount": 1,
-          "sumPlace": 101
+          "top4Count": 10,
+          "games": 23,
+          "winCount": 2,
+          "sumPlace": 112
         }
       }
     },
@@ -8699,7 +8699,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 127보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 150보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "케일",
@@ -8739,45 +8739,45 @@ window.TFT_LIVE_META = {
       "byTier": {
         "GOLD": {
           "top4Count": 4,
-          "games": 12,
+          "games": 13,
           "winCount": 0,
-          "sumPlace": 58
+          "sumPlace": 65
         },
         "SILVER": {
           "top4Count": 2,
-          "games": 7,
-          "winCount": 0,
-          "sumPlace": 39
-        },
-        "GRANDMASTER": {
-          "top4Count": 5,
-          "games": 20,
-          "winCount": 0,
-          "sumPlace": 111
-        },
-        "EMERALD": {
-          "top4Count": 5,
-          "games": 12,
+          "games": 10,
           "winCount": 0,
           "sumPlace": 59
         },
-        "CHALLENGER": {
-          "top4Count": 3,
-          "games": 12,
+        "GRANDMASTER": {
+          "top4Count": 7,
+          "games": 24,
           "winCount": 0,
-          "sumPlace": 71
+          "sumPlace": 130
         },
-        "IRON": {
+        "EMERALD": {
           "top4Count": 6,
-          "games": 9,
-          "winCount": 3,
-          "sumPlace": 33
-        },
-        "MASTER": {
-          "top4Count": 10,
           "games": 17,
           "winCount": 0,
-          "sumPlace": 80
+          "sumPlace": 88
+        },
+        "CHALLENGER": {
+          "top4Count": 3,
+          "games": 14,
+          "winCount": 0,
+          "sumPlace": 84
+        },
+        "IRON": {
+          "top4Count": 7,
+          "games": 10,
+          "winCount": 3,
+          "sumPlace": 35
+        },
+        "MASTER": {
+          "top4Count": 12,
+          "games": 20,
+          "winCount": 0,
+          "sumPlace": 92
         },
         "DIAMOND": {
           "top4Count": 8,
@@ -8787,15 +8787,15 @@ window.TFT_LIVE_META = {
         },
         "BRONZE": {
           "top4Count": 2,
-          "games": 8,
+          "games": 10,
           "winCount": 0,
-          "sumPlace": 46
+          "sumPlace": 61
         },
         "PLATINUM": {
-          "top4Count": 6,
-          "games": 13,
+          "top4Count": 7,
+          "games": 15,
           "winCount": 0,
-          "sumPlace": 66
+          "sumPlace": 77
         }
       }
     },
@@ -8811,7 +8811,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 105보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 123보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "잭스",
@@ -8850,10 +8850,10 @@ window.TFT_LIVE_META = {
       "board": [],
       "byTier": {
         "GRANDMASTER": {
-          "top4Count": 4,
-          "games": 16,
+          "top4Count": 5,
+          "games": 20,
           "winCount": 0,
-          "sumPlace": 95
+          "sumPlace": 113
         },
         "EMERALD": {
           "top4Count": 5,
@@ -8863,49 +8863,49 @@ window.TFT_LIVE_META = {
         },
         "CHALLENGER": {
           "top4Count": 7,
-          "games": 11,
+          "games": 12,
           "winCount": 2,
-          "sumPlace": 43
+          "sumPlace": 48
         },
         "IRON": {
           "top4Count": 1,
-          "games": 3,
+          "games": 4,
           "winCount": 0,
-          "sumPlace": 18
+          "sumPlace": 23
         },
         "MASTER": {
-          "top4Count": 7,
-          "games": 19,
-          "winCount": 1,
-          "sumPlace": 92
+          "top4Count": 9,
+          "games": 23,
+          "winCount": 2,
+          "sumPlace": 111
         },
         "DIAMOND": {
-          "top4Count": 9,
-          "games": 17,
-          "winCount": 6,
-          "sumPlace": 71
+          "top4Count": 10,
+          "games": 18,
+          "winCount": 7,
+          "sumPlace": 72
         },
         "BRONZE": {
-          "top4Count": 3,
-          "games": 8,
+          "top4Count": 4,
+          "games": 11,
           "winCount": 0,
-          "sumPlace": 47
+          "sumPlace": 65
         },
         "PLATINUM": {
-          "top4Count": 4,
-          "games": 7,
+          "top4Count": 5,
+          "games": 8,
           "winCount": 0,
-          "sumPlace": 30
+          "sumPlace": 32
         },
         "GOLD": {
-          "games": 7,
-          "sumPlace": 29,
-          "top4Count": 5,
+          "games": 8,
+          "sumPlace": 33,
+          "top4Count": 6,
           "winCount": 1
         },
         "SILVER": {
-          "games": 7,
-          "sumPlace": 29,
+          "games": 9,
+          "sumPlace": 44,
           "top4Count": 4,
           "winCount": 1
         }
@@ -8913,6 +8913,118 @@ window.TFT_LIVE_META = {
     },
     {
       "id": "kr_live_8",
+      "name": "재주꾼 베인",
+      "enName": "",
+      "style": "실시간 집계",
+      "difficulty": "보통",
+      "traits": [
+        "재주꾼",
+        "일비트"
+      ],
+      "levelTiming": "한국 서버 누적 통계 기반",
+      "augments": [],
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 119보드에서 집계된 조합입니다.",
+      "carries": [
+        {
+          "name": "베인",
+          "cost": 4,
+          "role": "메인 캐리",
+          "items": [
+            "구인수의 격노검",
+            "크라켄의 분노",
+            "무한의 대검"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "자크",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷",
+            "정령의 형상"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "드레이븐",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "무한의 대검",
+            "쇼진의 창",
+            "최후의 속삭임"
+          ],
+          "alt": ""
+        }
+      ],
+      "board": [],
+      "byTier": {
+        "GOLD": {
+          "top4Count": 5,
+          "games": 8,
+          "winCount": 1,
+          "sumPlace": 36
+        },
+        "GRANDMASTER": {
+          "top4Count": 8,
+          "games": 20,
+          "winCount": 1,
+          "sumPlace": 100
+        },
+        "EMERALD": {
+          "top4Count": 6,
+          "games": 15,
+          "winCount": 1,
+          "sumPlace": 78
+        },
+        "CHALLENGER": {
+          "top4Count": 5,
+          "games": 15,
+          "winCount": 1,
+          "sumPlace": 76
+        },
+        "IRON": {
+          "top4Count": 0,
+          "games": 2,
+          "winCount": 0,
+          "sumPlace": 11
+        },
+        "MASTER": {
+          "top4Count": 9,
+          "games": 18,
+          "winCount": 4,
+          "sumPlace": 87
+        },
+        "DIAMOND": {
+          "top4Count": 5,
+          "games": 21,
+          "winCount": 0,
+          "sumPlace": 121
+        },
+        "BRONZE": {
+          "top4Count": 1,
+          "games": 5,
+          "winCount": 0,
+          "sumPlace": 30
+        },
+        "PLATINUM": {
+          "top4Count": 3,
+          "games": 14,
+          "winCount": 0,
+          "sumPlace": 81
+        },
+        "SILVER": {
+          "games": 1,
+          "sumPlace": 5,
+          "top4Count": 0,
+          "winCount": 0
+        }
+      }
+    },
+    {
+      "id": "kr_live_9",
       "name": "GlitterBomb 티모",
       "enName": "",
       "style": "실시간 집계",
@@ -8923,7 +9035,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 104보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 118보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "티모",
@@ -8962,10 +9074,10 @@ window.TFT_LIVE_META = {
       "board": [],
       "byTier": {
         "GOLD": {
-          "top4Count": 15,
-          "games": 18,
+          "top4Count": 16,
+          "games": 19,
           "winCount": 5,
-          "sumPlace": 52
+          "sumPlace": 56
         },
         "GRANDMASTER": {
           "top4Count": 2,
@@ -8974,34 +9086,34 @@ window.TFT_LIVE_META = {
           "sumPlace": 16
         },
         "MASTER": {
-          "top4Count": 3,
-          "games": 6,
-          "winCount": 2,
-          "sumPlace": 23
+          "top4Count": 5,
+          "games": 8,
+          "winCount": 3,
+          "sumPlace": 26
         },
         "EMERALD": {
-          "top4Count": 10,
-          "games": 13,
+          "top4Count": 12,
+          "games": 15,
           "winCount": 4,
-          "sumPlace": 35
+          "sumPlace": 41
         },
         "BRONZE": {
-          "top4Count": 9,
-          "games": 12,
+          "top4Count": 10,
+          "games": 13,
           "winCount": 6,
-          "sumPlace": 33
+          "sumPlace": 35
         },
         "IRON": {
-          "top4Count": 7,
-          "games": 11,
+          "top4Count": 8,
+          "games": 12,
           "winCount": 2,
-          "sumPlace": 36
+          "sumPlace": 40
         },
         "SILVER": {
-          "top4Count": 14,
-          "games": 16,
+          "top4Count": 17,
+          "games": 19,
           "winCount": 6,
-          "sumPlace": 37
+          "sumPlace": 48
         },
         "DIAMOND": {
           "top4Count": 8,
@@ -9010,128 +9122,16 @@ window.TFT_LIVE_META = {
           "sumPlace": 29
         },
         "PLATINUM": {
-          "top4Count": 11,
-          "games": 13,
-          "winCount": 5,
-          "sumPlace": 33
-        },
-        "CHALLENGER": {
-          "games": 2,
-          "sumPlace": 14,
-          "top4Count": 0,
-          "winCount": 0
-        }
-      }
-    },
-    {
-      "id": "kr_live_9",
-      "name": "재즈 스미치",
-      "enName": "",
-      "style": "실시간 집계",
-      "difficulty": "보통",
-      "traits": [
-        "재즈",
-        "K/DA"
-      ],
-      "levelTiming": "한국 서버 누적 통계 기반",
-      "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 103보드에서 집계된 조합입니다.",
-      "carries": [
-        {
-          "name": "스미치",
-          "cost": 4,
-          "role": "메인 캐리",
-          "items": [
-            "스테락의 도전",
-            "도적의 장갑",
-            "거인의 결의"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "유미",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "모렐로노미콘",
-            "태양불꽃 망토",
-            "보석 건틀릿"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "가렌",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "스테락의 도전",
-            "가고일 돌갑옷",
-            "SpiritVisage"
-          ],
-          "alt": ""
-        }
-      ],
-      "board": [],
-      "byTier": {
-        "GOLD": {
-          "top4Count": 4,
-          "games": 7,
-          "winCount": 1,
-          "sumPlace": 28
-        },
-        "GRANDMASTER": {
-          "top4Count": 11,
-          "games": 13,
-          "winCount": 4,
+          "top4Count": 13,
+          "games": 15,
+          "winCount": 7,
           "sumPlace": 35
         },
-        "MASTER": {
-          "top4Count": 12,
-          "games": 17,
-          "winCount": 4,
-          "sumPlace": 51
-        },
-        "EMERALD": {
-          "top4Count": 11,
-          "games": 13,
-          "winCount": 3,
-          "sumPlace": 32
-        },
         "CHALLENGER": {
-          "top4Count": 10,
-          "games": 12,
-          "winCount": 5,
-          "sumPlace": 29
-        },
-        "IRON": {
-          "top4Count": 7,
-          "games": 8,
-          "winCount": 3,
-          "sumPlace": 21
-        },
-        "SILVER": {
-          "top4Count": 7,
-          "games": 7,
-          "winCount": 2,
-          "sumPlace": 19
-        },
-        "DIAMOND": {
-          "top4Count": 12,
-          "games": 13,
-          "winCount": 3,
-          "sumPlace": 38
-        },
-        "BRONZE": {
-          "top4Count": 3,
-          "games": 3,
-          "winCount": 2,
-          "sumPlace": 4
-        },
-        "PLATINUM": {
-          "top4Count": 8,
-          "games": 10,
-          "winCount": 1,
-          "sumPlace": 34
+          "games": 4,
+          "sumPlace": 21,
+          "top4Count": 1,
+          "winCount": 0
         }
       }
     },
@@ -9147,7 +9147,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 103보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 117보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "징크스",
@@ -9176,9 +9176,9 @@ window.TFT_LIVE_META = {
           "cost": 4,
           "role": "서브 핵심",
           "items": [
+            "모렐로노미콘",
             "태양불꽃 망토",
-            "보석 건틀릿",
-            "모렐로노미콘"
+            "쇼진의 창"
           ],
           "alt": ""
         }
@@ -9193,15 +9193,15 @@ window.TFT_LIVE_META = {
         },
         "GRANDMASTER": {
           "top4Count": 2,
-          "games": 10,
+          "games": 13,
           "winCount": 0,
-          "sumPlace": 59
+          "sumPlace": 79
         },
         "EMERALD": {
           "top4Count": 4,
-          "games": 14,
+          "games": 16,
           "winCount": 0,
-          "sumPlace": 76
+          "sumPlace": 88
         },
         "BRONZE": {
           "top4Count": 4,
@@ -9216,32 +9216,32 @@ window.TFT_LIVE_META = {
           "sumPlace": 41
         },
         "MASTER": {
-          "top4Count": 3,
-          "games": 16,
+          "top4Count": 4,
+          "games": 18,
           "winCount": 0,
-          "sumPlace": 92
+          "sumPlace": 101
         },
         "DIAMOND": {
           "top4Count": 3,
-          "games": 15,
+          "games": 17,
           "winCount": 0,
-          "sumPlace": 86
+          "sumPlace": 97
         },
         "CHALLENGER": {
-          "top4Count": 3,
-          "games": 11,
+          "top4Count": 4,
+          "games": 12,
           "winCount": 0,
-          "sumPlace": 55
+          "sumPlace": 58
         },
         "PLATINUM": {
           "top4Count": 2,
-          "games": 8,
+          "games": 10,
           "winCount": 0,
-          "sumPlace": 44
+          "sumPlace": 56
         },
         "GOLD": {
-          "games": 4,
-          "sumPlace": 23,
+          "games": 6,
+          "sumPlace": 34,
           "top4Count": 0,
           "winCount": 0
         }
@@ -9249,356 +9249,26 @@ window.TFT_LIVE_META = {
     },
     {
       "id": "kr_live_11",
-      "name": "재주꾼 베인",
+      "name": "재즈 스미치",
       "enName": "",
       "style": "실시간 집계",
       "difficulty": "보통",
       "traits": [
-        "재주꾼",
-        "일비트"
+        "재즈",
+        "K/DA"
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 102보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 115보드에서 집계된 조합입니다.",
       "carries": [
         {
-          "name": "베인",
+          "name": "스미치",
           "cost": 4,
           "role": "메인 캐리",
-          "items": [
-            "구인수의 격노검",
-            "크라켄의 분노",
-            "최후의 속삭임"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "자크",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "가고일 돌갑옷",
-            "워모그의 갑옷",
-            "크라운가드"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "드레이븐",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "무한의 대검",
-            "쇼진의 창",
-            "최후의 속삭임"
-          ],
-          "alt": ""
-        }
-      ],
-      "board": [],
-      "byTier": {
-        "GOLD": {
-          "top4Count": 4,
-          "games": 7,
-          "winCount": 1,
-          "sumPlace": 32
-        },
-        "GRANDMASTER": {
-          "top4Count": 6,
-          "games": 16,
-          "winCount": 1,
-          "sumPlace": 81
-        },
-        "EMERALD": {
-          "top4Count": 5,
-          "games": 12,
-          "winCount": 1,
-          "sumPlace": 60
-        },
-        "CHALLENGER": {
-          "top4Count": 5,
-          "games": 15,
-          "winCount": 1,
-          "sumPlace": 76
-        },
-        "IRON": {
-          "top4Count": 0,
-          "games": 1,
-          "winCount": 0,
-          "sumPlace": 5
-        },
-        "MASTER": {
-          "top4Count": 8,
-          "games": 15,
-          "winCount": 4,
-          "sumPlace": 69
-        },
-        "DIAMOND": {
-          "top4Count": 5,
-          "games": 19,
-          "winCount": 0,
-          "sumPlace": 106
-        },
-        "BRONZE": {
-          "top4Count": 1,
-          "games": 5,
-          "winCount": 0,
-          "sumPlace": 30
-        },
-        "PLATINUM": {
-          "top4Count": 2,
-          "games": 12,
-          "winCount": 0,
-          "sumPlace": 72
-        }
-      }
-    },
-    {
-      "id": "kr_live_12",
-      "name": "전쟁기계 베인",
-      "enName": "",
-      "style": "실시간 집계",
-      "difficulty": "보통",
-      "traits": [
-        "전쟁기계",
-        "무법자"
-      ],
-      "levelTiming": "한국 서버 누적 통계 기반",
-      "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 93보드에서 집계된 조합입니다.",
-      "carries": [
-        {
-          "name": "베인",
-          "cost": 4,
-          "role": "메인 캐리",
-          "items": [
-            "구인수의 격노검",
-            "최후의 속삭임",
-            "무한의 대검"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "자크",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "가고일 돌갑옷",
-            "워모그의 갑옷",
-            "크라운가드"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "그레이브즈",
-          "cost": 4,
-          "role": "서브 핵심",
           "items": [
             "스테락의 도전",
-            "정의의 손길",
-            "HandOfJustice"
-          ],
-          "alt": ""
-        }
-      ],
-      "board": [],
-      "byTier": {
-        "GOLD": {
-          "top4Count": 7,
-          "games": 12,
-          "winCount": 2,
-          "sumPlace": 50
-        },
-        "GRANDMASTER": {
-          "top4Count": 3,
-          "games": 10,
-          "winCount": 0,
-          "sumPlace": 56
-        },
-        "EMERALD": {
-          "top4Count": 3,
-          "games": 8,
-          "winCount": 0,
-          "sumPlace": 44
-        },
-        "CHALLENGER": {
-          "top4Count": 5,
-          "games": 9,
-          "winCount": 0,
-          "sumPlace": 42
-        },
-        "IRON": {
-          "top4Count": 2,
-          "games": 10,
-          "winCount": 1,
-          "sumPlace": 63
-        },
-        "MASTER": {
-          "top4Count": 7,
-          "games": 20,
-          "winCount": 3,
-          "sumPlace": 99
-        },
-        "DIAMOND": {
-          "top4Count": 2,
-          "games": 10,
-          "winCount": 1,
-          "sumPlace": 58
-        },
-        "BRONZE": {
-          "top4Count": 2,
-          "games": 7,
-          "winCount": 1,
-          "sumPlace": 34
-        },
-        "PLATINUM": {
-          "top4Count": 1,
-          "games": 5,
-          "winCount": 0,
-          "sumPlace": 33
-        },
-        "SILVER": {
-          "games": 2,
-          "sumPlace": 8,
-          "top4Count": 1,
-          "winCount": 0
-        }
-      }
-    },
-    {
-      "id": "kr_live_13",
-      "name": "전쟁기계 파이크",
-      "enName": "",
-      "style": "실시간 집계",
-      "difficulty": "보통",
-      "traits": [
-        "전쟁기계",
-        "재주꾼"
-      ],
-      "levelTiming": "한국 서버 누적 통계 기반",
-      "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 90보드에서 집계된 조합입니다.",
-      "carries": [
-        {
-          "name": "파이크",
-          "cost": 4,
-          "role": "메인 캐리",
-          "items": [
             "도적의 장갑",
-            "스테락의 도전",
-            "HandOfJustice"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "자크",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "가고일 돌갑옷",
-            "워모그의 갑옷",
-            "크라운가드"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "베인",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "구인수의 격노검",
-            "최후의 속삭임",
-            "크라켄의 분노"
-          ],
-          "alt": ""
-        }
-      ],
-      "board": [],
-      "byTier": {
-        "GOLD": {
-          "top4Count": 4,
-          "games": 6,
-          "winCount": 0,
-          "sumPlace": 22
-        },
-        "GRANDMASTER": {
-          "top4Count": 7,
-          "games": 12,
-          "winCount": 1,
-          "sumPlace": 49
-        },
-        "MASTER": {
-          "top4Count": 9,
-          "games": 11,
-          "winCount": 5,
-          "sumPlace": 26
-        },
-        "EMERALD": {
-          "top4Count": 14,
-          "games": 14,
-          "winCount": 3,
-          "sumPlace": 33
-        },
-        "CHALLENGER": {
-          "top4Count": 9,
-          "games": 14,
-          "winCount": 0,
-          "sumPlace": 52
-        },
-        "SILVER": {
-          "top4Count": 7,
-          "games": 9,
-          "winCount": 1,
-          "sumPlace": 30
-        },
-        "DIAMOND": {
-          "top4Count": 7,
-          "games": 11,
-          "winCount": 1,
-          "sumPlace": 41
-        },
-        "BRONZE": {
-          "top4Count": 1,
-          "games": 3,
-          "winCount": 0,
-          "sumPlace": 13
-        },
-        "PLATINUM": {
-          "top4Count": 3,
-          "games": 7,
-          "winCount": 1,
-          "sumPlace": 30
-        },
-        "IRON": {
-          "games": 3,
-          "sumPlace": 9,
-          "top4Count": 2,
-          "winCount": 1
-        }
-      }
-    },
-    {
-      "id": "kr_live_14",
-      "name": "K/DA 아리",
-      "enName": "",
-      "style": "실시간 집계",
-      "difficulty": "보통",
-      "traits": [
-        "K/DA",
-        "일비트"
-      ],
-      "levelTiming": "한국 서버 누적 통계 기반",
-      "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 89보드에서 집계된 조합입니다.",
-      "carries": [
-        {
-          "name": "아리",
-          "cost": 4,
-          "role": "메인 캐리",
-          "items": [
-            "보석 건틀릿",
-            "쇼진의 창",
-            "내셔의 이빨"
+            "피바라기"
           ],
           "alt": ""
         },
@@ -9608,19 +9278,19 @@ window.TFT_LIVE_META = {
           "role": "서브 핵심",
           "items": [
             "모렐로노미콘",
-            "VoidStaff",
+            "태양불꽃 망토",
             "공허의 지팡이"
           ],
           "alt": ""
         },
         {
-          "name": "가렌",
+          "name": "징크스",
           "cost": 4,
           "role": "서브 핵심",
           "items": [
-            "스테락의 도전",
-            "가고일 돌갑옷",
-            "크라운가드"
+            "구인수의 격노검",
+            "무한의 대검",
+            "최후의 속삭임"
           ],
           "alt": ""
         }
@@ -9628,69 +9298,69 @@ window.TFT_LIVE_META = {
       "board": [],
       "byTier": {
         "GOLD": {
-          "top4Count": 4,
-          "games": 7,
-          "winCount": 0,
-          "sumPlace": 31
-        },
-        "SILVER": {
-          "top4Count": 1,
-          "games": 7,
+          "top4Count": 5,
+          "games": 8,
           "winCount": 1,
-          "sumPlace": 41
+          "sumPlace": 32
         },
         "GRANDMASTER": {
-          "top4Count": 2,
-          "games": 18,
-          "winCount": 0,
-          "sumPlace": 119
-        },
-        "CHALLENGER": {
-          "top4Count": 1,
-          "games": 9,
-          "winCount": 0,
-          "sumPlace": 62
-        },
-        "IRON": {
-          "top4Count": 3,
-          "games": 9,
-          "winCount": 0,
-          "sumPlace": 51
+          "top4Count": 11,
+          "games": 14,
+          "winCount": 4,
+          "sumPlace": 41
         },
         "MASTER": {
-          "top4Count": 3,
-          "games": 18,
-          "winCount": 1,
-          "sumPlace": 102
-        },
-        "DIAMOND": {
-          "top4Count": 1,
-          "games": 11,
-          "winCount": 0,
-          "sumPlace": 72
-        },
-        "PLATINUM": {
-          "top4Count": 2,
-          "games": 6,
-          "winCount": 0,
-          "sumPlace": 35
-        },
-        "BRONZE": {
-          "games": 2,
-          "sumPlace": 12,
-          "top4Count": 1,
-          "winCount": 0
+          "top4Count": 13,
+          "games": 19,
+          "winCount": 5,
+          "sumPlace": 59
         },
         "EMERALD": {
-          "games": 2,
-          "sumPlace": 15,
-          "top4Count": 0,
-          "winCount": 0
+          "top4Count": 13,
+          "games": 15,
+          "winCount": 3,
+          "sumPlace": 40
+        },
+        "CHALLENGER": {
+          "top4Count": 12,
+          "games": 14,
+          "winCount": 6,
+          "sumPlace": 33
+        },
+        "IRON": {
+          "top4Count": 8,
+          "games": 10,
+          "winCount": 4,
+          "sumPlace": 29
+        },
+        "SILVER": {
+          "top4Count": 7,
+          "games": 7,
+          "winCount": 2,
+          "sumPlace": 19
+        },
+        "DIAMOND": {
+          "top4Count": 14,
+          "games": 15,
+          "winCount": 3,
+          "sumPlace": 43
+        },
+        "BRONZE": {
+          "top4Count": 3,
+          "games": 3,
+          "winCount": 2,
+          "sumPlace": 4
+        },
+        "PLATINUM": {
+          "top4Count": 8,
+          "games": 10,
+          "winCount": 1,
+          "sumPlace": 34
         }
       }
     },
     {
-      "id": "kr_live_15",
+      "id": "kr_live_12",
       "name": "경호대 바이",
       "enName": "",
       "style": "실시간 집계",
@@ -9701,7 +9371,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 88보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 102보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "바이",
@@ -9709,8 +9379,8 @@ window.TFT_LIVE_META = {
           "role": "메인 캐리",
           "items": [
             "도적의 장갑",
-            "피바라기",
-            "거인의 결의"
+            "스테락의 도전",
+            "피바라기"
           ],
           "alt": ""
         },
@@ -9720,8 +9390,8 @@ window.TFT_LIVE_META = {
           "role": "서브 핵심",
           "items": [
             "거인의 결의",
-            "피바라기",
-            "쇼진의 창"
+            "쇼진의 창",
+            "피바라기"
           ],
           "alt": ""
         },
@@ -9740,64 +9410,400 @@ window.TFT_LIVE_META = {
       "board": [],
       "byTier": {
         "GOLD": {
-          "top4Count": 15,
-          "games": 15,
+          "top4Count": 16,
+          "games": 16,
           "winCount": 3,
-          "sumPlace": 34
+          "sumPlace": 36
         },
         "SILVER": {
-          "top4Count": 6,
-          "games": 6,
-          "winCount": 2,
-          "sumPlace": 15
-        },
-        "GRANDMASTER": {
-          "top4Count": 8,
-          "games": 8,
-          "winCount": 6,
-          "sumPlace": 12
-        },
-        "EMERALD": {
           "top4Count": 7,
-          "games": 8,
-          "winCount": 2,
-          "sumPlace": 20
-        },
-        "BRONZE": {
-          "top4Count": 10,
-          "games": 10,
-          "winCount": 2,
-          "sumPlace": 19
-        },
-        "IRON": {
-          "top4Count": 10,
-          "games": 11,
-          "winCount": 6,
-          "sumPlace": 23
-        },
-        "MASTER": {
-          "top4Count": 5,
-          "games": 6,
+          "games": 7,
           "winCount": 3,
           "sumPlace": 16
         },
-        "DIAMOND": {
-          "top4Count": 6,
-          "games": 8,
-          "winCount": 3,
-          "sumPlace": 25
+        "GRANDMASTER": {
+          "top4Count": 9,
+          "games": 9,
+          "winCount": 7,
+          "sumPlace": 13
         },
-        "CHALLENGER": {
+        "EMERALD": {
+          "top4Count": 10,
+          "games": 11,
+          "winCount": 3,
+          "sumPlace": 26
+        },
+        "BRONZE": {
+          "top4Count": 11,
+          "games": 11,
+          "winCount": 3,
+          "sumPlace": 20
+        },
+        "IRON": {
+          "top4Count": 12,
+          "games": 13,
+          "winCount": 7,
+          "sumPlace": 26
+        },
+        "MASTER": {
           "top4Count": 7,
           "games": 8,
+          "winCount": 5,
+          "sumPlace": 18
+        },
+        "DIAMOND": {
+          "top4Count": 7,
+          "games": 9,
+          "winCount": 3,
+          "sumPlace": 28
+        },
+        "CHALLENGER": {
+          "top4Count": 8,
+          "games": 9,
           "winCount": 4,
-          "sumPlace": 19
+          "sumPlace": 21
         },
         "PLATINUM": {
-          "top4Count": 8,
-          "games": 8,
+          "top4Count": 9,
+          "games": 9,
           "winCount": 3,
-          "sumPlace": 14
+          "sumPlace": 16
+        }
+      }
+    },
+    {
+      "id": "kr_live_13",
+      "name": "전쟁기계 파이크",
+      "enName": "",
+      "style": "실시간 집계",
+      "difficulty": "보통",
+      "traits": [
+        "전쟁기계",
+        "재주꾼"
+      ],
+      "levelTiming": "한국 서버 누적 통계 기반",
+      "augments": [],
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 102보드에서 집계된 조합입니다.",
+      "carries": [
+        {
+          "name": "파이크",
+          "cost": 4,
+          "role": "메인 캐리",
+          "items": [
+            "도적의 장갑",
+            "스테락의 도전",
+            "정의의 손길"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "베인",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "구인수의 격노검",
+            "크라켄의 분노",
+            "최후의 속삭임"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "자크",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷",
+            "크라운가드"
+          ],
+          "alt": ""
+        }
+      ],
+      "board": [],
+      "byTier": {
+        "GOLD": {
+          "top4Count": 4,
+          "games": 6,
+          "winCount": 0,
+          "sumPlace": 22
+        },
+        "GRANDMASTER": {
+          "top4Count": 11,
+          "games": 16,
+          "winCount": 2,
+          "sumPlace": 57
+        },
+        "MASTER": {
+          "top4Count": 9,
+          "games": 11,
+          "winCount": 5,
+          "sumPlace": 26
+        },
+        "EMERALD": {
+          "top4Count": 17,
+          "games": 18,
+          "winCount": 3,
+          "sumPlace": 45
+        },
+        "CHALLENGER": {
+          "top4Count": 11,
+          "games": 16,
+          "winCount": 0,
+          "sumPlace": 58
+        },
+        "SILVER": {
+          "top4Count": 8,
+          "games": 10,
+          "winCount": 2,
+          "sumPlace": 31
+        },
+        "DIAMOND": {
+          "top4Count": 7,
+          "games": 11,
+          "winCount": 1,
+          "sumPlace": 41
+        },
+        "BRONZE": {
+          "top4Count": 2,
+          "games": 4,
+          "winCount": 0,
+          "sumPlace": 16
+        },
+        "PLATINUM": {
+          "top4Count": 3,
+          "games": 7,
+          "winCount": 1,
+          "sumPlace": 30
+        },
+        "IRON": {
+          "games": 3,
+          "sumPlace": 9,
+          "top4Count": 2,
+          "winCount": 1
+        }
+      }
+    },
+    {
+      "id": "kr_live_14",
+      "name": "전쟁기계 베인",
+      "enName": "",
+      "style": "실시간 집계",
+      "difficulty": "보통",
+      "traits": [
+        "전쟁기계",
+        "무법자"
+      ],
+      "levelTiming": "한국 서버 누적 통계 기반",
+      "augments": [],
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 102보드에서 집계된 조합입니다.",
+      "carries": [
+        {
+          "name": "베인",
+          "cost": 4,
+          "role": "메인 캐리",
+          "items": [
+            "구인수의 격노검",
+            "최후의 속삭임",
+            "크라켄의 분노"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "자크",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷",
+            "정령의 형상"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "그레이브즈",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "스테락의 도전",
+            "정의의 손길",
+            "HandOfJustice"
+          ],
+          "alt": ""
+        }
+      ],
+      "board": [],
+      "byTier": {
+        "GOLD": {
+          "top4Count": 8,
+          "games": 13,
+          "winCount": 2,
+          "sumPlace": 54
+        },
+        "GRANDMASTER": {
+          "top4Count": 3,
+          "games": 10,
+          "winCount": 0,
+          "sumPlace": 56
+        },
+        "EMERALD": {
+          "top4Count": 4,
+          "games": 9,
+          "winCount": 1,
+          "sumPlace": 45
+        },
+        "CHALLENGER": {
+          "top4Count": 5,
+          "games": 10,
+          "winCount": 0,
+          "sumPlace": 47
+        },
+        "IRON": {
+          "top4Count": 2,
+          "games": 11,
+          "winCount": 1,
+          "sumPlace": 71
+        },
+        "MASTER": {
+          "top4Count": 7,
+          "games": 20,
+          "winCount": 3,
+          "sumPlace": 99
+        },
+        "DIAMOND": {
+          "top4Count": 4,
+          "games": 12,
+          "winCount": 2,
+          "sumPlace": 62
+        },
+        "BRONZE": {
+          "top4Count": 2,
+          "games": 7,
+          "winCount": 1,
+          "sumPlace": 34
+        },
+        "PLATINUM": {
+          "top4Count": 2,
+          "games": 8,
+          "winCount": 0,
+          "sumPlace": 45
+        },
+        "SILVER": {
+          "games": 2,
+          "sumPlace": 8,
+          "top4Count": 1,
+          "winCount": 0
+        }
+      }
+    },
+    {
+      "id": "kr_live_15",
+      "name": "K/DA 아리",
+      "enName": "",
+      "style": "실시간 집계",
+      "difficulty": "보통",
+      "traits": [
+        "K/DA",
+        "일비트"
+      ],
+      "levelTiming": "한국 서버 누적 통계 기반",
+      "augments": [],
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 99보드에서 집계된 조합입니다.",
+      "carries": [
+        {
+          "name": "아리",
+          "cost": 4,
+          "role": "메인 캐리",
+          "items": [
+            "보석 건틀릿",
+            "쇼진의 창",
+            "라바돈의 죽음모자"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "유미",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "모렐로노미콘",
+            "공허의 지팡이",
+            "VoidStaff"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "가렌",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "스테락의 도전",
+            "가고일 돌갑옷",
+            "크라운가드"
+          ],
+          "alt": ""
+        }
+      ],
+      "board": [],
+      "byTier": {
+        "GOLD": {
+          "top4Count": 5,
+          "games": 8,
+          "winCount": 0,
+          "sumPlace": 34
+        },
+        "SILVER": {
+          "top4Count": 1,
+          "games": 8,
+          "winCount": 1,
+          "sumPlace": 48
+        },
+        "GRANDMASTER": {
+          "top4Count": 2,
+          "games": 18,
+          "winCount": 0,
+          "sumPlace": 119
+        },
+        "CHALLENGER": {
+          "top4Count": 1,
+          "games": 14,
+          "winCount": 0,
+          "sumPlace": 92
+        },
+        "IRON": {
+          "top4Count": 3,
+          "games": 9,
+          "winCount": 0,
+          "sumPlace": 51
+        },
+        "MASTER": {
+          "top4Count": 3,
+          "games": 18,
+          "winCount": 1,
+          "sumPlace": 102
+        },
+        "DIAMOND": {
+          "top4Count": 1,
+          "games": 12,
+          "winCount": 0,
+          "sumPlace": 78
+        },
+        "PLATINUM": {
+          "top4Count": 2,
+          "games": 7,
+          "winCount": 0,
+          "sumPlace": 41
+        },
+        "BRONZE": {
+          "games": 2,
+          "sumPlace": 12,
+          "top4Count": 1,
+          "winCount": 0
+        },
+        "EMERALD": {
+          "games": 3,
+          "sumPlace": 23,
+          "top4Count": 0,
+          "winCount": 0
         }
       }
     },
@@ -9813,7 +9819,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 77보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 86보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "트위스티드 페이트",
@@ -9821,8 +9827,8 @@ window.TFT_LIVE_META = {
           "role": "메인 캐리",
           "items": [
             "구인수의 격노검",
-            "마법공학 총검",
-            "라바돈의 죽음모자"
+            "라바돈의 죽음모자",
+            "마법공학 총검"
           ],
           "alt": ""
         },
@@ -9833,7 +9839,7 @@ window.TFT_LIVE_META = {
           "items": [
             "구인수의 격노검",
             "무한의 대검",
-            "최후의 속삭임"
+            "크라켄의 분노"
           ],
           "alt": ""
         },
@@ -9858,16 +9864,16 @@ window.TFT_LIVE_META = {
           "sumPlace": 18
         },
         "SILVER": {
-          "top4Count": 3,
-          "games": 3,
+          "top4Count": 4,
+          "games": 4,
           "winCount": 0,
-          "sumPlace": 9
+          "sumPlace": 11
         },
         "GRANDMASTER": {
-          "top4Count": 10,
-          "games": 14,
+          "top4Count": 11,
+          "games": 16,
           "winCount": 2,
-          "sumPlace": 51
+          "sumPlace": 61
         },
         "EMERALD": {
           "top4Count": 5,
@@ -9876,16 +9882,16 @@ window.TFT_LIVE_META = {
           "sumPlace": 17
         },
         "CHALLENGER": {
-          "top4Count": 8,
-          "games": 15,
-          "winCount": 0,
-          "sumPlace": 65
+          "top4Count": 10,
+          "games": 17,
+          "winCount": 1,
+          "sumPlace": 68
         },
         "MASTER": {
-          "top4Count": 4,
-          "games": 6,
+          "top4Count": 5,
+          "games": 7,
           "winCount": 1,
-          "sumPlace": 23
+          "sumPlace": 25
         },
         "DIAMOND": {
           "top4Count": 13,
@@ -9894,16 +9900,16 @@ window.TFT_LIVE_META = {
           "sumPlace": 35
         },
         "PLATINUM": {
-          "top4Count": 5,
-          "games": 6,
+          "top4Count": 7,
+          "games": 8,
           "winCount": 0,
-          "sumPlace": 18
+          "sumPlace": 25
         },
         "BRONZE": {
-          "games": 5,
-          "sumPlace": 17,
-          "top4Count": 4,
-          "winCount": 1
+          "games": 6,
+          "sumPlace": 18,
+          "top4Count": 5,
+          "winCount": 2
         },
         "IRON": {
           "games": 1,
@@ -9915,230 +9921,6 @@ window.TFT_LIVE_META = {
     },
     {
       "id": "kr_live_17",
-      "name": "전쟁기계 자크",
-      "enName": "",
-      "style": "실시간 집계",
-      "difficulty": "보통",
-      "traits": [
-        "전쟁기계",
-        "재주꾼"
-      ],
-      "levelTiming": "한국 서버 누적 통계 기반",
-      "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 75보드에서 집계된 조합입니다.",
-      "carries": [
-        {
-          "name": "자크",
-          "cost": 4,
-          "role": "메인 캐리",
-          "items": [
-            "가고일 돌갑옷",
-            "크라운가드",
-            "워모그의 갑옷"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "베인",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "구인수의 격노검",
-            "최후의 속삭임",
-            "크라켄의 분노"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "그레이브즈",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "스테락의 도전",
-            "HandOfJustice",
-            "정의의 손길"
-          ],
-          "alt": ""
-        }
-      ],
-      "board": [],
-      "byTier": {
-        "GOLD": {
-          "top4Count": 4,
-          "games": 9,
-          "winCount": 0,
-          "sumPlace": 45
-        },
-        "GRANDMASTER": {
-          "top4Count": 3,
-          "games": 7,
-          "winCount": 0,
-          "sumPlace": 31
-        },
-        "MASTER": {
-          "top4Count": 2,
-          "games": 3,
-          "winCount": 0,
-          "sumPlace": 14
-        },
-        "EMERALD": {
-          "top4Count": 5,
-          "games": 11,
-          "winCount": 1,
-          "sumPlace": 55
-        },
-        "BRONZE": {
-          "top4Count": 2,
-          "games": 6,
-          "winCount": 1,
-          "sumPlace": 26
-        },
-        "IRON": {
-          "top4Count": 6,
-          "games": 11,
-          "winCount": 0,
-          "sumPlace": 53
-        },
-        "SILVER": {
-          "top4Count": 1,
-          "games": 6,
-          "winCount": 0,
-          "sumPlace": 36
-        },
-        "DIAMOND": {
-          "top4Count": 1,
-          "games": 8,
-          "winCount": 1,
-          "sumPlace": 42
-        },
-        "CHALLENGER": {
-          "top4Count": 3,
-          "games": 7,
-          "winCount": 0,
-          "sumPlace": 35
-        },
-        "PLATINUM": {
-          "top4Count": 3,
-          "games": 7,
-          "winCount": 1,
-          "sumPlace": 37
-        }
-      }
-    },
-    {
-      "id": "kr_live_18",
-      "name": "DemonVision 파이크",
-      "enName": "",
-      "style": "실시간 집계",
-      "difficulty": "보통",
-      "traits": [
-        "DemonVision",
-        "전쟁기계"
-      ],
-      "levelTiming": "한국 서버 누적 통계 기반",
-      "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 75보드에서 집계된 조합입니다.",
-      "carries": [
-        {
-          "name": "파이크",
-          "cost": 4,
-          "role": "메인 캐리",
-          "items": [
-            "피바라기",
-            "무한의 대검",
-            "도적의 장갑"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "베인",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "구인수의 격노검",
-            "KrakensFury",
-            "최후의 속삭임"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "알리스타",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "수호자의 맹세",
-            "ProtectorsVow",
-            "가고일 돌갑옷"
-          ],
-          "alt": ""
-        }
-      ],
-      "board": [],
-      "byTier": {
-        "GOLD": {
-          "top4Count": 2,
-          "games": 8,
-          "winCount": 0,
-          "sumPlace": 42
-        },
-        "GRANDMASTER": {
-          "top4Count": 2,
-          "games": 9,
-          "winCount": 1,
-          "sumPlace": 46
-        },
-        "CHALLENGER": {
-          "top4Count": 5,
-          "games": 7,
-          "winCount": 1,
-          "sumPlace": 26
-        },
-        "IRON": {
-          "top4Count": 6,
-          "games": 10,
-          "winCount": 0,
-          "sumPlace": 43
-        },
-        "SILVER": {
-          "top4Count": 9,
-          "games": 12,
-          "winCount": 1,
-          "sumPlace": 40
-        },
-        "BRONZE": {
-          "top4Count": 4,
-          "games": 8,
-          "winCount": 0,
-          "sumPlace": 32
-        },
-        "PLATINUM": {
-          "top4Count": 3,
-          "games": 7,
-          "winCount": 0,
-          "sumPlace": 38
-        },
-        "MASTER": {
-          "games": 8,
-          "sumPlace": 31,
-          "top4Count": 5,
-          "winCount": 2
-        },
-        "EMERALD": {
-          "games": 2,
-          "sumPlace": 5,
-          "top4Count": 2,
-          "winCount": 1
-        },
-        "DIAMOND": {
-          "games": 4,
-          "sumPlace": 19,
-          "top4Count": 1,
-          "winCount": 1
-        }
-      }
-    },
-    {
-      "id": "kr_live_19",
       "name": "RnB 모데카이저",
       "enName": "",
       "style": "실시간 집계",
@@ -10149,7 +9931,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 74보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 86보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "모데카이저",
@@ -10180,7 +9962,7 @@ window.TFT_LIVE_META = {
           "items": [
             "가고일 돌갑옷",
             "도적의 장갑",
-            "정령의 형상"
+            "워모그의 갑옷"
           ],
           "alt": ""
         }
@@ -10188,16 +9970,16 @@ window.TFT_LIVE_META = {
       "board": [],
       "byTier": {
         "GOLD": {
-          "top4Count": 9,
-          "games": 13,
+          "top4Count": 10,
+          "games": 14,
           "winCount": 4,
-          "sumPlace": 41
+          "sumPlace": 43
         },
         "EMERALD": {
-          "top4Count": 7,
-          "games": 12,
+          "top4Count": 8,
+          "games": 13,
           "winCount": 2,
-          "sumPlace": 50
+          "sumPlace": 54
         },
         "CHALLENGER": {
           "top4Count": 3,
@@ -10218,10 +10000,10 @@ window.TFT_LIVE_META = {
           "sumPlace": 12
         },
         "DIAMOND": {
-          "top4Count": 4,
-          "games": 7,
-          "winCount": 1,
-          "sumPlace": 29
+          "top4Count": 5,
+          "games": 10,
+          "winCount": 2,
+          "sumPlace": 44
         },
         "BRONZE": {
           "top4Count": 6,
@@ -10231,68 +10013,68 @@ window.TFT_LIVE_META = {
         },
         "PLATINUM": {
           "top4Count": 6,
-          "games": 11,
+          "games": 13,
           "winCount": 0,
-          "sumPlace": 48
+          "sumPlace": 59
         },
         "SILVER": {
-          "games": 10,
-          "sumPlace": 38,
-          "top4Count": 5,
-          "winCount": 2
+          "games": 13,
+          "sumPlace": 46,
+          "top4Count": 7,
+          "winCount": 3
         },
         "GRANDMASTER": {
-          "games": 2,
-          "sumPlace": 6,
-          "top4Count": 2,
-          "winCount": 0
+          "games": 4,
+          "sumPlace": 9,
+          "top4Count": 4,
+          "winCount": 1
         }
       }
     },
     {
-      "id": "kr_live_20",
-      "name": "Heavenscale 리 신",
+      "id": "kr_live_18",
+      "name": "전쟁기계 자크",
       "enName": "",
       "style": "실시간 집계",
       "difficulty": "보통",
       "traits": [
-        "Heavenscale",
-        "재즈"
+        "전쟁기계",
+        "재주꾼"
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 74보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 84보드에서 집계된 조합입니다.",
       "carries": [
         {
-          "name": "리 신",
+          "name": "자크",
           "cost": 4,
           "role": "메인 캐리",
           "items": [
-            "피바라기",
-            "거인의 결의",
-            "Heavenscale19_HeavenlyPrayer"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "자야",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
-            "무한의 대검",
-            "쇼진의 창",
-            "최후의 속삭임"
-          ],
-          "alt": ""
-        },
-        {
-          "name": "오공",
-          "cost": 4,
-          "role": "서브 핵심",
-          "items": [
             "가고일 돌갑옷",
-            "워모그의 갑옷",
-            "크라운가드"
+            "크라운가드",
+            "워모그의 갑옷"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "베인",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "구인수의 격노검",
+            "최후의 속삭임",
+            "크라켄의 분노"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "그레이브즈",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "스테락의 도전",
+            "정의의 손길",
+            "HandOfJustice"
           ],
           "alt": ""
         }
@@ -10301,68 +10083,180 @@ window.TFT_LIVE_META = {
       "byTier": {
         "GOLD": {
           "top4Count": 5,
-          "games": 7,
-          "winCount": 1,
-          "sumPlace": 27
-        },
-        "SILVER": {
-          "top4Count": 8,
-          "games": 13,
-          "winCount": 2,
-          "sumPlace": 51
+          "games": 11,
+          "winCount": 0,
+          "sumPlace": 54
         },
         "GRANDMASTER": {
           "top4Count": 3,
-          "games": 6,
+          "games": 8,
           "winCount": 0,
-          "sumPlace": 24
+          "sumPlace": 37
+        },
+        "MASTER": {
+          "top4Count": 2,
+          "games": 4,
+          "winCount": 0,
+          "sumPlace": 19
         },
         "EMERALD": {
           "top4Count": 6,
-          "games": 9,
-          "winCount": 3,
-          "sumPlace": 33
-        },
-        "CHALLENGER": {
-          "top4Count": 4,
-          "games": 6,
+          "games": 12,
           "winCount": 1,
-          "sumPlace": 20
-        },
-        "IRON": {
-          "top4Count": 3,
-          "games": 3,
-          "winCount": 2,
-          "sumPlace": 5
-        },
-        "MASTER": {
-          "top4Count": 7,
-          "games": 9,
-          "winCount": 3,
-          "sumPlace": 28
-        },
-        "DIAMOND": {
-          "top4Count": 4,
-          "games": 6,
-          "winCount": 1,
-          "sumPlace": 22
-        },
-        "PLATINUM": {
-          "top4Count": 8,
-          "games": 8,
-          "winCount": 3,
-          "sumPlace": 18
+          "sumPlace": 59
         },
         "BRONZE": {
-          "games": 7,
-          "sumPlace": 31,
+          "top4Count": 2,
+          "games": 6,
+          "winCount": 1,
+          "sumPlace": 26
+        },
+        "IRON": {
+          "top4Count": 7,
+          "games": 14,
+          "winCount": 0,
+          "sumPlace": 67
+        },
+        "SILVER": {
+          "top4Count": 1,
+          "games": 6,
+          "winCount": 0,
+          "sumPlace": 36
+        },
+        "DIAMOND": {
+          "top4Count": 1,
+          "games": 8,
+          "winCount": 1,
+          "sumPlace": 42
+        },
+        "CHALLENGER": {
           "top4Count": 3,
-          "winCount": 0
+          "games": 7,
+          "winCount": 0,
+          "sumPlace": 35
+        },
+        "PLATINUM": {
+          "top4Count": 3,
+          "games": 8,
+          "winCount": 1,
+          "sumPlace": 42
         }
       }
     },
     {
-      "id": "kr_live_21",
+      "id": "kr_live_19",
+      "name": "DemonVision 파이크",
+      "enName": "",
+      "style": "실시간 집계",
+      "difficulty": "보통",
+      "traits": [
+        "DemonVision",
+        "전쟁기계"
+      ],
+      "levelTiming": "한국 서버 누적 통계 기반",
+      "augments": [],
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 83보드에서 집계된 조합입니다.",
+      "carries": [
+        {
+          "name": "파이크",
+          "cost": 4,
+          "role": "메인 캐리",
+          "items": [
+            "피바라기",
+            "무한의 대검",
+            "도적의 장갑"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "베인",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "구인수의 격노검",
+            "최후의 속삭임",
+            "KrakensFury"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "알리스타",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "수호자의 맹세",
+            "ProtectorsVow",
+            "가고일 돌갑옷"
+          ],
+          "alt": ""
+        }
+      ],
+      "board": [],
+      "byTier": {
+        "GOLD": {
+          "top4Count": 3,
+          "games": 9,
+          "winCount": 0,
+          "sumPlace": 44
+        },
+        "GRANDMASTER": {
+          "top4Count": 3,
+          "games": 11,
+          "winCount": 1,
+          "sumPlace": 55
+        },
+        "CHALLENGER": {
+          "top4Count": 6,
+          "games": 8,
+          "winCount": 1,
+          "sumPlace": 28
+        },
+        "IRON": {
+          "top4Count": 6,
+          "games": 10,
+          "winCount": 0,
+          "sumPlace": 43
+        },
+        "SILVER": {
+          "top4Count": 9,
+          "games": 14,
+          "winCount": 1,
+          "sumPlace": 52
+        },
+        "BRONZE": {
+          "top4Count": 5,
+          "games": 9,
+          "winCount": 0,
+          "sumPlace": 35
+        },
+        "PLATINUM": {
+          "top4Count": 3,
+          "games": 7,
+          "winCount": 0,
+          "sumPlace": 38
+        },
+        "MASTER": {
+          "games": 8,
+          "sumPlace": 31,
+          "top4Count": 5,
+          "winCount": 2
+        },
+        "EMERALD": {
+          "games": 3,
+          "sumPlace": 13,
+          "top4Count": 2,
+          "winCount": 1
+        },
+        "DIAMOND": {
+          "games": 4,
+          "sumPlace": 19,
+          "top4Count": 1,
+          "winCount": 1
+        }
+      }
+    },
+    {
+      "id": "kr_live_20",
       "name": "Virtuosos 쓰레쉬",
       "enName": "",
       "style": "실시간 집계",
@@ -10373,7 +10267,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 73보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 81보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "쓰레쉬",
@@ -10391,8 +10285,8 @@ window.TFT_LIVE_META = {
           "cost": 4,
           "role": "서브 핵심",
           "items": [
-            "최후의 속삭임",
             "무한의 대검",
+            "최후의 속삭임",
             "죽음의 검"
           ],
           "alt": ""
@@ -10425,21 +10319,21 @@ window.TFT_LIVE_META = {
         },
         "MASTER": {
           "top4Count": 3,
-          "games": 7,
+          "games": 9,
           "winCount": 0,
-          "sumPlace": 34
+          "sumPlace": 44
         },
         "EMERALD": {
           "top4Count": 0,
-          "games": 9,
+          "games": 10,
           "winCount": 0,
-          "sumPlace": 58
+          "sumPlace": 63
         },
         "BRONZE": {
-          "top4Count": 0,
-          "games": 4,
+          "top4Count": 1,
+          "games": 6,
           "winCount": 0,
-          "sumPlace": 27
+          "sumPlace": 37
         },
         "IRON": {
           "top4Count": 3,
@@ -10449,9 +10343,9 @@ window.TFT_LIVE_META = {
         },
         "SILVER": {
           "top4Count": 3,
-          "games": 8,
+          "games": 9,
           "winCount": 0,
-          "sumPlace": 41
+          "sumPlace": 47
         },
         "DIAMOND": {
           "top4Count": 3,
@@ -10467,14 +10361,14 @@ window.TFT_LIVE_META = {
         },
         "PLATINUM": {
           "top4Count": 4,
-          "games": 12,
+          "games": 14,
           "winCount": 1,
-          "sumPlace": 65
+          "sumPlace": 79
         }
       }
     },
     {
-      "id": "kr_live_22",
+      "id": "kr_live_21",
       "name": "경호대 레오나",
       "enName": "",
       "style": "실시간 집계",
@@ -10485,7 +10379,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 73보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 81보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "레오나",
@@ -10524,10 +10418,10 @@ window.TFT_LIVE_META = {
       "board": [],
       "byTier": {
         "GOLD": {
-          "top4Count": 6,
-          "games": 7,
+          "top4Count": 8,
+          "games": 10,
           "winCount": 0,
-          "sumPlace": 25
+          "sumPlace": 36
         },
         "GRANDMASTER": {
           "top4Count": 8,
@@ -10536,10 +10430,10 @@ window.TFT_LIVE_META = {
           "sumPlace": 33
         },
         "EMERALD": {
-          "top4Count": 3,
-          "games": 5,
-          "winCount": 2,
-          "sumPlace": 18
+          "top4Count": 4,
+          "games": 6,
+          "winCount": 3,
+          "sumPlace": 19
         },
         "BRONZE": {
           "top4Count": 6,
@@ -10548,22 +10442,22 @@ window.TFT_LIVE_META = {
           "sumPlace": 40
         },
         "IRON": {
-          "top4Count": 6,
-          "games": 7,
+          "top4Count": 8,
+          "games": 9,
           "winCount": 2,
-          "sumPlace": 16
+          "sumPlace": 23
         },
         "MASTER": {
           "top4Count": 2,
-          "games": 6,
+          "games": 7,
           "winCount": 1,
-          "sumPlace": 31
+          "sumPlace": 39
         },
         "DIAMOND": {
-          "top4Count": 5,
-          "games": 7,
+          "top4Count": 6,
+          "games": 8,
           "winCount": 3,
-          "sumPlace": 23
+          "sumPlace": 25
         },
         "CHALLENGER": {
           "top4Count": 6,
@@ -10586,6 +10480,118 @@ window.TFT_LIVE_META = {
       }
     },
     {
+      "id": "kr_live_22",
+      "name": "Heavenscale 리 신",
+      "enName": "",
+      "style": "실시간 집계",
+      "difficulty": "보통",
+      "traits": [
+        "Heavenscale",
+        "재즈"
+      ],
+      "levelTiming": "한국 서버 누적 통계 기반",
+      "augments": [],
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 79보드에서 집계된 조합입니다.",
+      "carries": [
+        {
+          "name": "리 신",
+          "cost": 4,
+          "role": "메인 캐리",
+          "items": [
+            "피바라기",
+            "거인의 결의",
+            "Heavenscale19_HeavenlyPrayer"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "자야",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "무한의 대검",
+            "쇼진의 창",
+            "최후의 속삭임"
+          ],
+          "alt": ""
+        },
+        {
+          "name": "오공",
+          "cost": 4,
+          "role": "서브 핵심",
+          "items": [
+            "가고일 돌갑옷",
+            "워모그의 갑옷",
+            "정령의 형상"
+          ],
+          "alt": ""
+        }
+      ],
+      "board": [],
+      "byTier": {
+        "GOLD": {
+          "top4Count": 5,
+          "games": 7,
+          "winCount": 1,
+          "sumPlace": 27
+        },
+        "SILVER": {
+          "top4Count": 8,
+          "games": 13,
+          "winCount": 2,
+          "sumPlace": 51
+        },
+        "GRANDMASTER": {
+          "top4Count": 4,
+          "games": 7,
+          "winCount": 1,
+          "sumPlace": 25
+        },
+        "EMERALD": {
+          "top4Count": 6,
+          "games": 9,
+          "winCount": 3,
+          "sumPlace": 33
+        },
+        "CHALLENGER": {
+          "top4Count": 6,
+          "games": 8,
+          "winCount": 1,
+          "sumPlace": 25
+        },
+        "IRON": {
+          "top4Count": 3,
+          "games": 3,
+          "winCount": 2,
+          "sumPlace": 5
+        },
+        "MASTER": {
+          "top4Count": 7,
+          "games": 10,
+          "winCount": 3,
+          "sumPlace": 33
+        },
+        "DIAMOND": {
+          "top4Count": 4,
+          "games": 6,
+          "winCount": 1,
+          "sumPlace": 22
+        },
+        "PLATINUM": {
+          "top4Count": 8,
+          "games": 8,
+          "winCount": 3,
+          "sumPlace": 18
+        },
+        "BRONZE": {
+          "games": 8,
+          "sumPlace": 34,
+          "top4Count": 4,
+          "winCount": 0
+        }
+      }
+    },
+    {
       "id": "kr_live_23",
       "name": "Swiftstriker 스미치",
       "enName": "",
@@ -10597,7 +10603,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 68보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 76보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "스미치",
@@ -10642,10 +10648,10 @@ window.TFT_LIVE_META = {
           "sumPlace": 19
         },
         "GRANDMASTER": {
-          "top4Count": 7,
-          "games": 9,
+          "top4Count": 8,
+          "games": 10,
           "winCount": 2,
-          "sumPlace": 28
+          "sumPlace": 30
         },
         "MASTER": {
           "top4Count": 7,
@@ -10654,28 +10660,28 @@ window.TFT_LIVE_META = {
           "sumPlace": 23
         },
         "EMERALD": {
-          "top4Count": 7,
-          "games": 8,
+          "top4Count": 8,
+          "games": 9,
           "winCount": 1,
-          "sumPlace": 24
+          "sumPlace": 28
         },
         "BRONZE": {
-          "top4Count": 4,
-          "games": 4,
+          "top4Count": 5,
+          "games": 5,
           "winCount": 1,
-          "sumPlace": 10
+          "sumPlace": 14
         },
         "IRON": {
-          "top4Count": 4,
-          "games": 4,
-          "winCount": 1,
-          "sumPlace": 9
+          "top4Count": 5,
+          "games": 5,
+          "winCount": 2,
+          "sumPlace": 10
         },
         "SILVER": {
-          "top4Count": 6,
-          "games": 6,
+          "top4Count": 7,
+          "games": 7,
           "winCount": 1,
-          "sumPlace": 15
+          "sumPlace": 17
         },
         "DIAMOND": {
           "top4Count": 8,
@@ -10684,10 +10690,10 @@ window.TFT_LIVE_META = {
           "sumPlace": 31
         },
         "PLATINUM": {
-          "top4Count": 4,
-          "games": 5,
+          "top4Count": 6,
+          "games": 8,
           "winCount": 0,
-          "sumPlace": 18
+          "sumPlace": 29
         },
         "CHALLENGER": {
           "games": 8,
@@ -10709,7 +10715,7 @@ window.TFT_LIVE_META = {
       ],
       "levelTiming": "한국 서버 누적 통계 기반",
       "augments": [],
-      "buildUpTip": "한국 서버 챌린저~아이언 누적 66보드에서 집계된 조합입니다.",
+      "buildUpTip": "한국 서버 챌린저~아이언 누적 74보드에서 집계된 조합입니다.",
       "carries": [
         {
           "name": "그레이브즈",
@@ -10718,7 +10724,7 @@ window.TFT_LIVE_META = {
           "items": [
             "도적의 장갑",
             "스테락의 도전",
-            "죽음의 검"
+            "정의의 손길"
           ],
           "alt": ""
         },
@@ -10754,10 +10760,10 @@ window.TFT_LIVE_META = {
           "sumPlace": 32
         },
         "GRANDMASTER": {
-          "top4Count": 4,
-          "games": 4,
+          "top4Count": 5,
+          "games": 5,
           "winCount": 3,
-          "sumPlace": 6
+          "sumPlace": 9
         },
         "BRONZE": {
           "top4Count": 4,
@@ -10766,28 +10772,28 @@ window.TFT_LIVE_META = {
           "sumPlace": 13
         },
         "IRON": {
-          "top4Count": 3,
-          "games": 3,
-          "winCount": 1,
-          "sumPlace": 6
-        },
-        "MASTER": {
-          "top4Count": 9,
-          "games": 11,
-          "winCount": 1,
-          "sumPlace": 34
-        },
-        "DIAMOND": {
-          "top4Count": 11,
-          "games": 11,
-          "winCount": 3,
-          "sumPlace": 26
-        },
-        "CHALLENGER": {
           "top4Count": 4,
           "games": 4,
+          "winCount": 2,
+          "sumPlace": 7
+        },
+        "MASTER": {
+          "top4Count": 10,
+          "games": 12,
           "winCount": 1,
-          "sumPlace": 11
+          "sumPlace": 37
+        },
+        "DIAMOND": {
+          "top4Count": 12,
+          "games": 12,
+          "winCount": 3,
+          "sumPlace": 28
+        },
+        "CHALLENGER": {
+          "top4Count": 6,
+          "games": 6,
+          "winCount": 1,
+          "sumPlace": 17
         },
         "EMERALD": {
           "games": 4,
@@ -10796,15 +10802,15 @@ window.TFT_LIVE_META = {
           "winCount": 0
         },
         "PLATINUM": {
-          "games": 9,
-          "sumPlace": 33,
-          "top4Count": 5,
+          "games": 10,
+          "sumPlace": 35,
+          "top4Count": 6,
           "winCount": 2
         },
         "SILVER": {
-          "games": 5,
-          "sumPlace": 15,
-          "top4Count": 4,
+          "games": 6,
+          "sumPlace": 17,
+          "top4Count": 5,
           "winCount": 1
         }
       }
