@@ -1,6 +1,6 @@
-/* Riot API 자동 갱신 데이터 (2026. 12. 24. 오전 2:32:32 KST) */
+/* Riot API 자동 갱신 데이터 (2026. 12. 24. 오전 2:57:57 KST) */
 window.TFT_LIVE_FRIENDS = {
-  "updatedAt": "2026. 12. 24. 오전 2:32:32 KST",
+  "updatedAt": "2026. 12. 24. 오전 2:57:57 KST",
   "source": "riot_api",
   "friends": [
     {
@@ -14,24 +14,38 @@ window.TFT_LIVE_FRIENDS = {
       "games": 60,
       "wins": 34,
       "losses": 26,
-      "top4Rate": 25,
-      "winRate": 12.5,
-      "avgPlace": 5.38,
-      "favoriteComp": "DA_Juggernaut19",
+      "top4Rate": 40,
+      "winRate": 20,
+      "avgPlace": 4.6,
+      "favoriteComp": "Juggernaut",
       "mainItems": [
         "DA_SpiritVisage",
         "DA_GargoyleStoneplate",
-        "DA_GuinsoosRageblade"
+        "DA_Crownguard"
       ],
       "lastUnits": [
         {
-          "name": "DA_Smeech19",
+          "name": "DA_Olaf19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Bard19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Galio19",
           "stars": 2,
           "items": [
-            "DA_SteraksGage",
-            "DA_Bloodthirster",
-            "DA_HextechGunblade"
+            "DA_SpiritVisage",
+            "DA_GargoyleStoneplate"
           ]
+        },
+        {
+          "name": "DA_Swain19",
+          "stars": 2,
+          "items": []
         },
         {
           "name": "DA_Kayle19",
@@ -69,28 +83,123 @@ window.TFT_LIVE_FRIENDS = {
           ]
         },
         {
-          "name": "DA_Bard19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Galio19",
+          "name": "DA_Smeech19",
           "stars": 2,
           "items": [
-            "DA_SpiritVisage",
-            "DA_GargoyleStoneplate"
+            "DA_SteraksGage",
+            "DA_Bloodthirster",
+            "DA_HextechGunblade"
           ]
-        },
-        {
-          "name": "DA_Swain19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Olaf19",
-          "stars": 2,
-          "items": []
         }
+      ],
+      "recentBoards": [
+        [
+          "DA_Bard19",
+          "DA_Galio19",
+          "DA_Kayle19",
+          "DA_Yorick19",
+          "DA_Swain19",
+          "DA_Locke19",
+          "DA_Olaf19",
+          "DA_Mel19",
+          "DA_Smeech19"
+        ],
+        [
+          "DA_Galio19",
+          "DA_Bard19",
+          "DA_Swain19",
+          "DA_Pyke19",
+          "DA_Alistar19",
+          "DA_Mel19",
+          "DA_Locke19",
+          "DA_Aurora19"
+        ],
+        [
+          "DA_Gnar19",
+          "DA_Draven19",
+          "DA_Olaf19",
+          "DA_Braum19",
+          "DA_Zac19",
+          "DA_Yorick19",
+          "DA_Vayne19",
+          "DA_TwistedFate19"
+        ],
+        [
+          "DA_Kennen19",
+          "DA_Jax19",
+          "DA_Lillia19",
+          "DA_KSante19",
+          "DA_Nasus19",
+          "DA_Seraphine19_Indie",
+          "DA_Leona19",
+          "DA_Vi19",
+          "DA_Mel19",
+          "DA_Zeri19"
+        ],
+        [
+          "DA_Kennen19",
+          "DA_Qiyana19",
+          "DA_Ekko19",
+          "DA_KSante19",
+          "DA_Gragas19",
+          "DA_Aurora19",
+          "DA_Evelynn19"
+        ],
+        [
+          "DA_Karthus19",
+          "DA_Zac19",
+          "DA_Viego19",
+          "DA_Garen19",
+          "DA_Mordekaiser19",
+          "DA_Rell19",
+          "DA_Mordekaiser19",
+          "DA_Yorick19",
+          "DA_Gnar19"
+        ],
+        [
+          "DA_Braum19",
+          "DA_Galio19",
+          "DA_Jinx19",
+          "DA_Annie19",
+          "DA_Lucian19",
+          "DA_Yuumi19",
+          "DA_Mel19",
+          "DA_Shyvana19",
+          "DA_Smeech19",
+          "DA_Graves19"
+        ],
+        [
+          "DA_Swain19",
+          "DA_Olaf19",
+          "DA_Vayne19",
+          "DA_Pyke19",
+          "DA_Locke19",
+          "DA_Yorick19",
+          "DA_Gnar19",
+          "DA_TwistedFate19"
+        ],
+        [
+          "DA_Annie19",
+          "DA_Ziggs19",
+          "DA_Taric19",
+          "DA_Ashe19",
+          "DA_Lulu19",
+          "DA_Syndra19",
+          "DA_Yorick19",
+          "DA_Zac19",
+          "DA_Mel19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Taric19",
+          "DA_Vayne19",
+          "DA_Zac19",
+          "DA_Pyke19",
+          "DA_Yorick19",
+          "DA_Graves19",
+          "DA_TwistedFate19",
+          "DA_Vi19"
+        ]
       ],
       "recent": [
         1,
@@ -100,9 +209,12 @@ window.TFT_LIVE_FRIENDS = {
         6,
         7,
         6,
-        7
+        7,
+        1,
+        2
       ],
-      "memo": "Riot API 실시간 전적 (최근 8게임 기준)",
+      "noSet19Ranked": false,
+      "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
       "fetchedOk": true
     },
     {
@@ -116,28 +228,23 @@ window.TFT_LIVE_FRIENDS = {
       "games": 82,
       "wins": 45,
       "losses": 37,
-      "top4Rate": 28.6,
-      "winRate": 14.3,
-      "avgPlace": 5.43,
-      "favoriteComp": "DA_Juggernaut19",
+      "top4Rate": 30,
+      "winRate": 10,
+      "avgPlace": 5.1,
+      "favoriteComp": "Juggernaut",
       "mainItems": [
         "DA_GargoyleStoneplate",
-        "DA_StrikersFlail",
-        "DA_SpearOfShojin"
+        "DA_HandOfJustice",
+        "DA_SunfireCape"
       ],
       "lastUnits": [
         {
-          "name": "DA_TwistedFate19",
-          "stars": 1,
+          "name": "DA_Olaf19",
+          "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Rell19",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "DA_Vayne19",
+          "name": "DA_Illaoi19",
           "stars": 2,
           "items": []
         },
@@ -176,15 +283,125 @@ window.TFT_LIVE_FRIENDS = {
           ]
         },
         {
-          "name": "DA_Illaoi19",
+          "name": "DA_Vayne19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Olaf19",
-          "stars": 2,
+          "name": "DA_TwistedFate19",
+          "stars": 1,
+          "items": []
+        },
+        {
+          "name": "DA_Rell19",
+          "stars": 1,
           "items": []
         }
+      ],
+      "recentBoards": [
+        [
+          "DA_Illaoi19",
+          "DA_Braum19",
+          "DA_Kaisa19",
+          "DA_Draven19",
+          "DA_Olaf19",
+          "DA_Swain19",
+          "DA_Vayne19",
+          "DA_TwistedFate19",
+          "DA_Rell19"
+        ],
+        [
+          "DA_Taric19",
+          "DA_Olaf19",
+          "DA_Gnar19",
+          "DA_Zac19",
+          "DA_Pyke19",
+          "DA_Vayne19",
+          "DA_Yorick19",
+          "DA_Graves19",
+          "DA_Rell19"
+        ],
+        [
+          "DA_Malzahar19",
+          "DA_Amumu19",
+          "DA_Neeko19",
+          "DA_Ekko19",
+          "DA_Braum19",
+          "DA_Alune19",
+          "DA_Lux19"
+        ],
+        [
+          "DA_Gnar19",
+          "DA_Olaf19",
+          "DA_Vayne19",
+          "DA_Braum19",
+          "DA_Yorick19",
+          "DA_Pyke19",
+          "DA_Draven19",
+          "DA_Zac19",
+          "DA_Kaisa19"
+        ],
+        [
+          "DA_Jax19",
+          "DA_Gragas19",
+          "DA_Leona19",
+          "DA_Galio19",
+          "DA_Zeri19",
+          "DA_Vi19",
+          "DA_Bard19",
+          "DA_DrMundo19",
+          "DA_Nunu19"
+        ],
+        [
+          "DA_Kennen19",
+          "DA_Jax19",
+          "DA_Lillia19",
+          "DA_Seraphine19_Indie",
+          "DA_Nasus19",
+          "DA_Leona19",
+          "DA_KSante19"
+        ],
+        [
+          "DA_Qiyana19",
+          "DA_Gragas19",
+          "DA_KSante19",
+          "DA_Evelynn19",
+          "DA_Ekko19",
+          "DA_Kennen19",
+          "DA_Graves19",
+          "DA_Rell19"
+        ],
+        [
+          "DA_RenataGlasc19",
+          "DA_Sett19",
+          "DA_Taric19",
+          "DA_Illaoi19",
+          "DA_Renekton19",
+          "DA_Galio19",
+          "DA_Thresh19",
+          "DA_Syndra19",
+          "DA_Shyvana19"
+        ],
+        [
+          "DA_Illaoi19",
+          "DA_RenataGlasc19",
+          "DA_Taric19",
+          "DA_Thresh19",
+          "DA_Renekton19",
+          "DA_Shyvana19",
+          "DA_Galio19",
+          "DA_Nunu19"
+        ],
+        [
+          "DA_Garen19",
+          "DA_KSante19",
+          "DA_Yone19",
+          "DA_Leona19",
+          "DA_Alune19",
+          "DA_TwistedFate19",
+          "DA_Aphelios19",
+          "DA_Nidalee19"
+        ]
       ],
       "recent": [
         1,
@@ -194,9 +411,12 @@ window.TFT_LIVE_FRIENDS = {
         8,
         7,
         4,
-        1
+        2,
+        5,
+        6
       ],
-      "memo": "Riot API 실시간 전적 (최근 7게임 기준)",
+      "noSet19Ranked": false,
+      "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
       "fetchedOk": true
     },
     {
@@ -210,29 +430,35 @@ window.TFT_LIVE_FRIENDS = {
       "games": 18,
       "wins": 10,
       "losses": 8,
-      "top4Rate": 50,
-      "winRate": 37.5,
-      "avgPlace": 3.75,
-      "favoriteComp": "DA_Choreographer19",
+      "top4Rate": 60,
+      "winRate": 30,
+      "avgPlace": 3.6,
+      "favoriteComp": "Juggernaut",
       "mainItems": [
-        "DA_GuinsoosRageblade",
         "DA_GargoyleStoneplate",
-        "DA_InfinityEdge"
+        "DA_GuinsoosRageblade",
+        "DA_SpiritVisage"
       ],
       "lastUnits": [
         {
-          "name": "DA_Aphelios19",
-          "stars": 1,
+          "name": "DA_Kayn19",
+          "stars": 2,
           "items": []
         },
         {
-          "name": "DA_MissFortune19",
+          "name": "DA_Camille19",
           "stars": 2,
-          "items": [
-            "DA_InfinityEdge",
-            "DA_GuinsoosRageblade",
-            "DA_LastWhisper"
-          ]
+          "items": []
+        },
+        {
+          "name": "DA_Briar19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Viego19",
+          "stars": 2,
+          "items": []
         },
         {
           "name": "DA_Garen19",
@@ -258,25 +484,125 @@ window.TFT_LIVE_FRIENDS = {
           "items": []
         },
         {
-          "name": "DA_Briar19",
-          "stars": 2,
+          "name": "DA_Aphelios19",
+          "stars": 1,
           "items": []
         },
         {
-          "name": "DA_Viego19",
+          "name": "DA_MissFortune19",
           "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Camille19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Kayn19",
-          "stars": 2,
-          "items": []
+          "items": [
+            "DA_InfinityEdge",
+            "DA_GuinsoosRageblade",
+            "DA_LastWhisper"
+          ]
         }
+      ],
+      "recentBoards": [
+        [
+          "DA_Kayn19",
+          "DA_Briar19",
+          "DA_Camille19",
+          "DA_Garen19",
+          "DA_Viego19",
+          "DA_Yone19",
+          "DA_Yasuo19",
+          "DA_Aphelios19",
+          "DA_MissFortune19"
+        ],
+        [
+          "DA_Briar19",
+          "DA_Viego19",
+          "DA_Camille19",
+          "DA_Garen19",
+          "DA_Yone19",
+          "DA_19_Ahri",
+          "DA_Yasuo19",
+          "DA_Kayn19"
+        ],
+        [
+          "DA_Renekton19",
+          "DA_Jax19",
+          "DA_Ashe19",
+          "DA_Taric19",
+          "DA_KSante19",
+          "DA_Bard19",
+          "DA_Nunu19"
+        ],
+        [
+          "DA_Ziggs19",
+          "DA_Ashe19",
+          "DA_Taric19",
+          "DA_Annie19",
+          "DA_Lulu19",
+          "DA_Yorick19",
+          "DA_Syndra19",
+          "DA_Zac19",
+          "DA_Locke19"
+        ],
+        [
+          "DA_Draven19",
+          "DA_Olaf19",
+          "DA_Illaoi19",
+          "DA_Braum19",
+          "DA_Vayne19",
+          "DA_Swain19",
+          "DA_Kaisa19",
+          "DA_Rell19"
+        ],
+        [
+          "DA_Viego19",
+          "DA_Olaf19",
+          "DA_Karthus19",
+          "DA_Yorick19",
+          "DA_Mordekaiser19",
+          "DA_Mel19",
+          "DA_Garen19",
+          "DA_Rell19",
+          "DA_Nidalee19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Karthus19",
+          "DA_Viego19",
+          "DA_Yorick19",
+          "DA_Mordekaiser19",
+          "DA_Nidalee19",
+          "DA_Mel19",
+          "DA_Garen19",
+          "DA_DrMundo19"
+        ],
+        [
+          "DA_Draven19",
+          "DA_Braum19",
+          "DA_Kaisa19",
+          "DA_Swain19",
+          "DA_Olaf19",
+          "DA_Vayne19",
+          "DA_Illaoi19",
+          "DA_TwistedFate19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Swain19",
+          "DA_Yorick19",
+          "DA_Kayle19",
+          "DA_Bard19",
+          "DA_Galio19",
+          "DA_Mel19",
+          "DA_Locke19",
+          "DA_Smeech19",
+          "DA_Rakan19"
+        ],
+        [
+          "DA_Ziggs19",
+          "DA_Annie19",
+          "DA_Lulu19",
+          "DA_Syndra19",
+          "DA_Ashe19",
+          "DA_Taric19",
+          "DA_Locke19"
+        ]
       ],
       "recent": [
         5,
@@ -286,9 +612,12 @@ window.TFT_LIVE_FRIENDS = {
         1,
         1,
         5,
-        1
+        1,
+        3,
+        3
       ],
-      "memo": "Riot API 실시간 전적 (최근 8게임 기준)",
+      "noSet19Ranked": false,
+      "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
       "fetchedOk": true
     },
     {
@@ -302,10 +631,10 @@ window.TFT_LIVE_FRIENDS = {
       "games": 16,
       "wins": 9,
       "losses": 7,
-      "top4Rate": 62.5,
-      "winRate": 12.5,
-      "avgPlace": 3.88,
-      "favoriteComp": "DA_Frontman19",
+      "top4Rate": 60,
+      "winRate": 10,
+      "avgPlace": 4,
+      "favoriteComp": "Frontman",
       "mainItems": [
         "DA_GargoyleStoneplate",
         "DA_JeweledGauntlet",
@@ -313,21 +642,24 @@ window.TFT_LIVE_FRIENDS = {
       ],
       "lastUnits": [
         {
-          "name": "DA_Rakan19",
+          "name": "DA_Olaf19",
           "stars": 2,
-          "items": [
-            "DA_JeweledGauntlet",
-            "DA_Mosher19_Emblem",
-            "DA_EdgeOfNight"
-          ]
+          "items": []
         },
         {
-          "name": "DA_Smeech19",
+          "name": "DA_Bard19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Swain19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Galio19",
           "stars": 1,
-          "items": [
-            "DA_SteraksGage",
-            "DA_Component_NegatronCloak"
-          ]
+          "items": []
         },
         {
           "name": "DA_Kayle19",
@@ -362,25 +694,126 @@ window.TFT_LIVE_FRIENDS = {
           "items": []
         },
         {
-          "name": "DA_Bard19",
+          "name": "DA_Rakan19",
           "stars": 2,
-          "items": []
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_Mosher19_Emblem",
+            "DA_EdgeOfNight"
+          ]
         },
         {
-          "name": "DA_Swain19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Galio19",
+          "name": "DA_Smeech19",
           "stars": 1,
-          "items": []
-        },
-        {
-          "name": "DA_Olaf19",
-          "stars": 2,
-          "items": []
+          "items": [
+            "DA_SteraksGage",
+            "DA_Component_NegatronCloak"
+          ]
         }
+      ],
+      "recentBoards": [
+        [
+          "DA_Olaf19",
+          "DA_Bard19",
+          "DA_Kayle19",
+          "DA_Yorick19",
+          "DA_Swain19",
+          "DA_Mel19",
+          "DA_Rakan19",
+          "DA_Smeech19",
+          "DA_Galio19",
+          "DA_Locke19"
+        ],
+        [
+          "DA_Ziggs19",
+          "DA_Kobuko19",
+          "DA_Seraphine19_Indie",
+          "DA_Tristana19",
+          "DA_Lulu19",
+          "DA_Swain19",
+          "DA_Teemo19",
+          "DA_Alistar19"
+        ],
+        [
+          "DA_Ziggs19",
+          "DA_Kobuko19",
+          "DA_Seraphine19_Indie",
+          "DA_Swain19",
+          "DA_Lulu19",
+          "DA_Tristana19",
+          "DA_Teemo19",
+          "DA_Alistar19"
+        ],
+        [
+          "DA_Senna19",
+          "DA_Yasuo19",
+          "DA_Briar19",
+          "DA_Ekko19",
+          "DA_Viego19",
+          "DA_Akali_TrueDamage19",
+          "DA_Yone19",
+          "DA_Neeko19"
+        ],
+        [
+          "DA_Aurora19",
+          "DA_Bard19",
+          "DA_Galio19",
+          "DA_Alistar19",
+          "DA_Swain19",
+          "DA_Pyke19",
+          "DA_Mel19",
+          "DA_Locke19"
+        ],
+        [
+          "DA_Galio19",
+          "DA_Illaoi19",
+          "DA_Garen19",
+          "DA_Leona19",
+          "DA_19_Ahri",
+          "DA_KSante19",
+          "DA_Yuumi19",
+          "DA_Lucian19"
+        ],
+        [
+          "DA_Lillia19",
+          "DA_Kennen19",
+          "DA_Seraphine19_Indie",
+          "DA_KSante19",
+          "DA_Jax19",
+          "DA_Nasus19",
+          "DA_Leona19"
+        ],
+        [
+          "DA_Xayah19",
+          "DA_Wukong19",
+          "DA_Yone19",
+          "DA_Leona19",
+          "DA_Janna19",
+          "DA_Alistar19",
+          "DA_Alune19",
+          "DA_KSante19"
+        ],
+        [
+          "DA_Elise19",
+          "DA_Tibbers19",
+          "DA_Jinx19",
+          "DA_Leona19",
+          "DA_Gwen19",
+          "DA_Shyvana19",
+          "DA_Aurora19",
+          "DA_DrMundo19",
+          "DA_MissFortune19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Taric19",
+          "DA_Zac19",
+          "DA_Vayne19",
+          "DA_Yorick19",
+          "DA_Pyke19",
+          "DA_Graves19",
+          "DA_TwistedFate19"
+        ]
       ],
       "recent": [
         2,
@@ -390,9 +823,12 @@ window.TFT_LIVE_FRIENDS = {
         2,
         6,
         4,
+        6,
+        3,
         6
       ],
-      "memo": "Riot API 실시간 전적 (최근 8게임 기준)",
+      "noSet19Ranked": false,
+      "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
       "fetchedOk": true
     },
     {
@@ -406,34 +842,25 @@ window.TFT_LIVE_FRIENDS = {
       "games": 16,
       "wins": 8,
       "losses": 8,
-      "top4Rate": 50,
-      "winRate": 25,
-      "avgPlace": 4.38,
-      "favoriteComp": "DA_Bodyguard19",
+      "top4Rate": 55.6,
+      "winRate": 11.1,
+      "avgPlace": 4,
+      "favoriteComp": "Heartsteel",
       "mainItems": [
         "DA_SpearOfShojin",
-        "DA_Bloodthirster",
-        "DA_TitansResolve"
+        "DA_WarmogsArmor",
+        "DA_GargoyleStoneplate"
       ],
       "lastUnits": [
         {
-          "name": "DA_Leona19",
-          "stars": 2,
-          "items": [
-            "DA_SpiritVisage"
-          ]
-        },
-        {
-          "name": "DA_KSante19",
-          "stars": 2,
+          "name": "DA_Lillia19",
+          "stars": 3,
           "items": []
         },
         {
-          "name": "DA_Bard19",
-          "stars": 1,
-          "items": [
-            "DA_Bard19_UniqueItem"
-          ]
+          "name": "DA_Kennen19",
+          "stars": 2,
+          "items": []
         },
         {
           "name": "DA_Jax19",
@@ -462,27 +889,132 @@ window.TFT_LIVE_FRIENDS = {
           ]
         },
         {
-          "name": "DA_Lillia19",
-          "stars": 3,
+          "name": "DA_KSante19",
+          "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Kennen19",
+          "name": "DA_Bard19",
+          "stars": 1,
+          "items": [
+            "DA_Bard19_UniqueItem"
+          ]
+        },
+        {
+          "name": "DA_Leona19",
           "stars": 2,
-          "items": []
+          "items": [
+            "DA_SpiritVisage"
+          ]
         }
+      ],
+      "recentBoards": [
+        [
+          "DA_Jax19",
+          "DA_Lillia19",
+          "DA_Kennen19",
+          "DA_Nasus19",
+          "DA_KSante19",
+          "DA_Ashe19",
+          "DA_Leona19",
+          "DA_Bard19"
+        ],
+        [
+          "DA_Jax19",
+          "DA_Kennen19",
+          "DA_Lillia19",
+          "DA_Seraphine19_Indie",
+          "DA_Nasus19",
+          "DA_KSante19",
+          "DA_Leona19",
+          "DA_Vi19",
+          "DA_Zeri19"
+        ],
+        [
+          "DA_Malzahar19",
+          "DA_Neeko19",
+          "DA_Lux19",
+          "DA_Braum19",
+          "DA_Amumu19",
+          "DA_Ekko19",
+          "DA_Alune19",
+          "DA_BaronNashor19"
+        ],
+        [
+          "DA_Braum19",
+          "DA_Ekko19",
+          "DA_Amumu19",
+          "DA_Neeko19",
+          "DA_Lux19",
+          "DA_Malzahar19",
+          "DA_Alune19"
+        ],
+        [
+          "DA_Jax19",
+          "DA_Kennen19",
+          "DA_Lillia19",
+          "DA_Seraphine19_Indie",
+          "DA_KSante19",
+          "DA_Nasus19",
+          "DA_Leona19",
+          "DA_DrMundo19"
+        ],
+        [
+          "DA_Ziggs19",
+          "DA_Kobuko19",
+          "DA_Seraphine19_Indie",
+          "DA_Tristana19",
+          "DA_Lulu19",
+          "DA_Swain19",
+          "DA_Teemo19",
+          "DA_Garen19",
+          "DA_Senna19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Swain19",
+          "DA_Galio19",
+          "DA_Bard19",
+          "DA_Kayle19",
+          "DA_Locke19",
+          "DA_Mel19",
+          "DA_Yorick19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Gnar19",
+          "DA_Swain19",
+          "DA_Vayne19",
+          "DA_Yorick19",
+          "DA_Camille19",
+          "DA_Locke19",
+          "DA_Pyke19",
+          "DA_TwistedFate19"
+        ],
+        [
+          "DA_Draven19",
+          "DA_Samira19",
+          "DA_Kaisa19",
+          "DA_Gragas19",
+          "DA_Braum19",
+          "DA_Lillia19",
+          "DA_Leona19",
+          "DA_Vayne19"
+        ]
       ],
       "recent": [
         6,
         1,
+        2,
+        7,
+        5,
+        2,
         3,
-        1,
-        3,
-        8,
         6,
-        7
+        4
       ],
-      "memo": "Riot API 실시간 전적 (최근 8게임 기준)",
+      "noSet19Ranked": false,
+      "memo": "19시즌 랭크 게임 기준 (최근 9판 집계)",
       "fetchedOk": true
     },
     {
@@ -496,10 +1028,10 @@ window.TFT_LIVE_FRIENDS = {
       "games": 9,
       "wins": 6,
       "losses": 3,
-      "top4Rate": 62.5,
-      "winRate": 12.5,
-      "avgPlace": 4.63,
-      "favoriteComp": "DA_Juggernaut19",
+      "top4Rate": 66.7,
+      "winRate": 11.1,
+      "avgPlace": 4.56,
+      "favoriteComp": "Juggernaut",
       "mainItems": [
         "DA_KrakensFury",
         "DA_ProtectorsVow",
@@ -507,8 +1039,30 @@ window.TFT_LIVE_FRIENDS = {
       ],
       "lastUnits": [
         {
-          "name": "DA_TwistedFate19",
+          "name": "DA_Gnar19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Olaf19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Camille19",
           "stars": 1,
+          "items": []
+        },
+        {
+          "name": "DA_Draven19",
+          "stars": 2,
+          "items": [
+            "DA_InfinityEdge"
+          ]
+        },
+        {
+          "name": "DA_Braum19",
+          "stars": 2,
           "items": []
         },
         {
@@ -538,32 +1092,106 @@ window.TFT_LIVE_FRIENDS = {
           ]
         },
         {
-          "name": "DA_Draven19",
-          "stars": 2,
-          "items": [
-            "DA_InfinityEdge"
-          ]
-        },
-        {
-          "name": "DA_Braum19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Camille19",
+          "name": "DA_TwistedFate19",
           "stars": 1,
           "items": []
-        },
-        {
-          "name": "DA_Gnar19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Olaf19",
-          "stars": 2,
-          "items": []
         }
+      ],
+      "recentBoards": [
+        [
+          "DA_Gnar19",
+          "DA_Olaf19",
+          "DA_Draven19",
+          "DA_Braum19",
+          "DA_Zac19",
+          "DA_Vayne19",
+          "DA_Yorick19",
+          "DA_TwistedFate19",
+          "DA_Camille19"
+        ],
+        [
+          "DA_Gnar19",
+          "DA_Draven19",
+          "DA_Kaisa19",
+          "DA_Olaf19",
+          "DA_Zac19",
+          "DA_Vayne19",
+          "DA_Braum19",
+          "DA_Yorick19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Gnar19",
+          "DA_Draven19",
+          "DA_Braum19",
+          "DA_Vayne19",
+          "DA_Zac19",
+          "DA_Yorick19",
+          "DA_TwistedFate19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Gnar19",
+          "DA_Braum19",
+          "DA_Kaisa19",
+          "DA_Draven19",
+          "DA_Vayne19",
+          "DA_Zac19",
+          "DA_Yorick19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Braum19",
+          "DA_Gnar19",
+          "DA_Draven19",
+          "DA_Vayne19",
+          "DA_Yorick19",
+          "DA_Zac19",
+          "DA_TwistedFate19",
+          "DA_Swain19"
+        ],
+        [
+          "DA_Gnar19",
+          "DA_Olaf19",
+          "DA_Braum19",
+          "DA_Draven19",
+          "DA_Yorick19",
+          "DA_Vayne19",
+          "DA_Zac19",
+          "DA_TwistedFate19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Gnar19",
+          "DA_Vayne19",
+          "DA_Draven19",
+          "DA_Braum19",
+          "DA_TwistedFate19",
+          "DA_Yorick19",
+          "DA_Zac19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Galio19",
+          "DA_Swain19",
+          "DA_Yorick19",
+          "DA_Bard19",
+          "DA_Kayle19",
+          "DA_Mel19",
+          "DA_Locke19",
+          "DA_Rell19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Bard19",
+          "DA_Mel19",
+          "DA_Kayle19",
+          "DA_Galio19",
+          "DA_Swain19",
+          "DA_Yorick19",
+          "DA_Locke19",
+          "DA_Zeri19"
+        ]
       ],
       "recent": [
         8,
@@ -573,9 +1201,11 @@ window.TFT_LIVE_FRIENDS = {
         4,
         3,
         7,
-        1
+        1,
+        4
       ],
-      "memo": "Riot API 실시간 전적 (최근 8게임 기준)",
+      "noSet19Ranked": false,
+      "memo": "19시즌 랭크 게임 기준 (최근 9판 집계)",
       "fetchedOk": true
     },
     {
@@ -586,94 +1216,19 @@ window.TFT_LIVE_FRIENDS = {
       "tier": "UNRANKED",
       "division": "",
       "lp": 0,
-      "games": 8,
+      "games": 0,
       "wins": 0,
       "losses": 0,
-      "top4Rate": 87.5,
-      "winRate": 12.5,
-      "avgPlace": 3,
-      "favoriteComp": "DarkStar",
-      "mainItems": [
-        "TFT_Item_InfinityEdge",
-        "TFT_Item_Redemption",
-        "TFT_Item_GuinsoosRageblade"
-      ],
-      "lastUnits": [
-        {
-          "name": "TFT17_Summon",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "TFT17_Karma",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "TFT17_Riven",
-          "stars": 1,
-          "items": [
-            "TFT_Item_Bloodthirster",
-            "TFT17_Item_DarkStarEmblemItem",
-            "TFT9_Item_OrnnHullbreaker"
-          ]
-        },
-        {
-          "name": "TFT17_Illaoi",
-          "stars": 2,
-          "items": [
-            "TFT_Item_GargoyleStoneplate",
-            "TFT_Item_RedBuff",
-            "TFT_Item_NightHarvester"
-          ]
-        },
-        {
-          "name": "TFT17_Kaisa",
-          "stars": 3,
-          "items": [
-            "TFT_Item_InfinityEdge",
-            "TFT_Item_MadredsBloodrazor",
-            "TFT_Item_PowerGauntlet"
-          ]
-        },
-        {
-          "name": "TFT17_IvernMinion",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "TFT17_Mordekaiser",
-          "stars": 2,
-          "items": [
-            "TFT_Item_SpectralGauntlet",
-            "TFT_Item_WarmogsArmor"
-          ]
-        },
-        {
-          "name": "TFT17_Chogath",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "TFT17_Lissandra",
-          "stars": 1,
-          "items": [
-            "TFT_Item_LastWhisper",
-            "TFT_Item_BFSword"
-          ]
-        }
-      ],
-      "recent": [
-        2,
-        7,
-        2,
-        2,
-        4,
-        1,
-        3,
-        3
-      ],
-      "memo": "Riot API 실시간 전적 (최근 8게임 기준)",
+      "top4Rate": 0,
+      "winRate": 0,
+      "avgPlace": 0,
+      "favoriteComp": "",
+      "mainItems": [],
+      "lastUnits": [],
+      "recentBoards": [],
+      "recent": [],
+      "noSet19Ranked": true,
+      "memo": "19시즌 랭크 게임 전적이 없습니다",
       "fetchedOk": true
     },
     {
@@ -684,88 +1239,19 @@ window.TFT_LIVE_FRIENDS = {
       "tier": "UNRANKED",
       "division": "",
       "lp": 0,
-      "games": 8,
+      "games": 0,
       "wins": 0,
       "losses": 0,
-      "top4Rate": 66.7,
-      "winRate": 16.7,
-      "avgPlace": 3.5,
-      "favoriteComp": "Bruiser",
-      "mainItems": [
-        "TFT_Item_BrambleVest",
-        "TFT_Item_InfinityEdge",
-        "TFT_Item_GargoyleStoneplate"
-      ],
-      "lastUnits": [
-        {
-          "name": "TFT16_Galio",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "TFT16_Taric",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "TFT16_Garen",
-          "stars": 2,
-          "items": [
-            "TFT_Item_GargoyleStoneplate",
-            "TFT_Item_BrambleVest",
-            "TFT_Item_Redemption"
-          ]
-        },
-        {
-          "name": "TFT16_Lux",
-          "stars": 1,
-          "items": [
-            "TFT_Item_Leviathan",
-            "TFT_Item_JeweledGauntlet",
-            "TFT_Item_AdaptiveHelm"
-          ]
-        },
-        {
-          "name": "TFT16_Vayne",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "TFT16_XinZhao",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "TFT16_Poppy",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "TFT16_JarvanIV",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "TFT16_Sona",
-          "stars": 1,
-          "items": [
-            "TFT_Item_StatikkShiv",
-            "TFT_Item_Morellonomicon",
-            "TFT_Item_MadredsBloodrazor"
-          ]
-        }
-      ],
-      "recent": [
-        8,
-        1,
-        2,
-        2,
-        5,
-        4,
-        1,
-        7
-      ],
-      "memo": "Riot API 실시간 전적 (최근 6게임 기준)",
+      "top4Rate": 0,
+      "winRate": 0,
+      "avgPlace": 0,
+      "favoriteComp": "",
+      "mainItems": [],
+      "lastUnits": [],
+      "recentBoards": [],
+      "recent": [],
+      "noSet19Ranked": true,
+      "memo": "19시즌 랭크 게임 전적이 없습니다",
       "fetchedOk": true
     },
     {
@@ -779,10 +1265,10 @@ window.TFT_LIVE_FRIENDS = {
       "games": 5,
       "wins": 2,
       "losses": 3,
-      "top4Rate": 33.3,
-      "winRate": 16.7,
-      "avgPlace": 4.17,
-      "favoriteComp": "DA_Frontman19",
+      "top4Rate": 40,
+      "winRate": 20,
+      "avgPlace": 4,
+      "favoriteComp": "Frontman",
       "mainItems": [
         "DA_GuinsoosRageblade",
         "DA_InfinityEdge",
@@ -790,12 +1276,26 @@ window.TFT_LIVE_FRIENDS = {
       ],
       "lastUnits": [
         {
-          "name": "DA_Rell19",
+          "name": "DA_Lucian19",
           "stars": 2,
           "items": [
-            "DA_SteadfastHeart",
-            "DA_SteadfastHeart"
+            "DA_Mosher19_Emblem"
           ]
+        },
+        {
+          "name": "DA_Annie19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Braum19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Galio19",
+          "stars": 2,
+          "items": []
         },
         {
           "name": "DA_Shyvana19",
@@ -833,39 +1333,75 @@ window.TFT_LIVE_FRIENDS = {
           ]
         },
         {
-          "name": "DA_Braum19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Galio19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Lucian19",
+          "name": "DA_Rell19",
           "stars": 2,
           "items": [
-            "DA_Mosher19_Emblem"
+            "DA_SteadfastHeart",
+            "DA_SteadfastHeart"
           ]
-        },
-        {
-          "name": "DA_Annie19",
-          "stars": 2,
-          "items": []
         }
+      ],
+      "recentBoards": [
+        [
+          "DA_Braum19",
+          "DA_Lucian19",
+          "DA_Annie19",
+          "DA_Galio19",
+          "DA_Shyvana19",
+          "DA_Jinx19",
+          "DA_Yuumi19",
+          "DA_Mel19",
+          "DA_Rell19"
+        ],
+        [
+          "DA_Illaoi19",
+          "DA_Sett19",
+          "DA_Draven19",
+          "DA_Galio19",
+          "DA_Braum19",
+          "DA_Kaisa19",
+          "DA_Shyvana19"
+        ],
+        [
+          "DA_Qiyana19",
+          "DA_Evelynn19",
+          "DA_Ekko19",
+          "DA_Aurora19",
+          "DA_Graves19",
+          "DA_Leona19",
+          "DA_Yasuo19",
+          "DA_Akali_TrueDamage19"
+        ],
+        [
+          "DA_Ziggs19",
+          "DA_Ashe19",
+          "DA_Taric19",
+          "DA_Syndra19",
+          "DA_Annie19",
+          "DA_Bard19",
+          "DA_Zac19"
+        ],
+        [
+          "DA_Annie19",
+          "DA_Elise19",
+          "DA_Aurora19",
+          "DA_Tibbers19",
+          "DA_Jinx19",
+          "DA_Gwen19",
+          "DA_Shyvana19",
+          "DA_MissFortune19",
+          "DA_Leona19"
+        ]
       ],
       "recent": [
         1,
         6,
         5,
         5,
-        3,
-        3,
-        6,
-        5
+        3
       ],
-      "memo": "Riot API 실시간 전적 (최근 6게임 기준)",
+      "noSet19Ranked": false,
+      "memo": "19시즌 랭크 게임 기준 (최근 5판 집계)",
       "fetchedOk": true
     },
     {
@@ -876,96 +1412,19 @@ window.TFT_LIVE_FRIENDS = {
       "tier": "UNRANKED",
       "division": "",
       "lp": 0,
-      "games": 8,
+      "games": 0,
       "wins": 0,
       "losses": 0,
-      "top4Rate": 50,
-      "winRate": 12.5,
-      "avgPlace": 3.75,
-      "favoriteComp": "DA_RnB19",
-      "mainItems": [
-        "DA_GargoyleStoneplate",
-        "DA_JeweledGauntlet",
-        "DA_ProtectorsVow"
-      ],
-      "lastUnits": [
-        {
-          "name": "DA_19_Ahri",
-          "stars": 2,
-          "items": [
-            "DA_Arcanist19_Emblem",
-            "DA_JeweledGauntlet",
-            "DA_SpearOfShojin"
-          ]
-        },
-        {
-          "name": "DA_Mel19",
-          "stars": 2,
-          "items": [
-            "DA_ArchangelsStaff",
-            "DA_VoidStaff",
-            "DA_Morellonomicon"
-          ]
-        },
-        {
-          "name": "DA_Leona19",
-          "stars": 2,
-          "items": [
-            "DA_IllBeats19_Emblem"
-          ]
-        },
-        {
-          "name": "DA_Garen19",
-          "stars": 2,
-          "items": [
-            "DA_GargoyleStoneplate",
-            "DA_ProtectorsVow",
-            "DA_DragonsClaw"
-          ]
-        },
-        {
-          "name": "DA_Yone19",
-          "stars": 2,
-          "items": [
-            "DA_ThiefsGloves",
-            "DA_SteraksGage",
-            "DA_Bloodthirster"
-          ]
-        },
-        {
-          "name": "DA_Yorick19",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "DA_Braum19",
-          "stars": 1,
-          "items": [
-            "DA_KDA19_Emblem"
-          ]
-        },
-        {
-          "name": "DA_Viego19",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "DA_Malzahar19",
-          "stars": 2,
-          "items": []
-        }
-      ],
-      "recent": [
-        5,
-        2,
-        5,
-        1,
-        3,
-        5,
-        3,
-        6
-      ],
-      "memo": "Riot API 실시간 전적 (최근 8게임 기준)",
+      "top4Rate": 0,
+      "winRate": 0,
+      "avgPlace": 0,
+      "favoriteComp": "",
+      "mainItems": [],
+      "lastUnits": [],
+      "recentBoards": [],
+      "recent": [],
+      "noSet19Ranked": true,
+      "memo": "19시즌 랭크 게임 전적이 없습니다",
       "fetchedOk": true
     }
   ]
