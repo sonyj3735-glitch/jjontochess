@@ -1,0 +1,14 @@
+{
+  "friends": [
+    { "id": "f1", "name": "명사수", "riotId": "명사수", "tag": "ADC" },
+    { "id": "f2", "name": "난 슬플때 드럼통에 들어가", "riotId": "난 슬플때 드럼통에 들어가", "tag": "자살안함" },
+    { "id": "f3", "name": "Bugatti Chiron", "riotId": "Bugatti Chiron", "tag": "blue" },
+    { "id": "f4", "name": "I U", "riotId": "I U", "tag": "밤편지" },
+    { "id": "f5", "name": "도 현", "riotId": "도 현", "tag": "ehgus" },
+    { "id": "f6", "name": "이 샤", "riotId": "이 샤", "tag": "isha" },
+    { "id": "f7", "name": "투덜투덜", "riotId": "투덜투덜", "tag": "KR2" },
+    { "id": "f8", "name": "XGRANDMASTERX", "riotId": "XGRANDMASTERX", "tag": "KR1" },
+    { "id": "f9", "name": "몰라그냥해쫌", "riotId": "몰라그냥해쫌", "tag": "KR1" },
+    { "id": "f10", "name": "팜하니", "riotId": "팜하니", "tag": "팜지노" }
+  ]
+}
