@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 24. 오전 12:34:57 KST",
+  "updatedAt": "2026. 12. 24. 오전 1:34:12 KST",
   "source": "riot_api",
   "friends": [
     {
@@ -491,25 +491,32 @@
       "tag": "isha",
       "tier": "BRONZE",
       "division": "I",
-      "lp": 37,
-      "games": 7,
-      "wins": 5,
-      "losses": 2,
-      "top4Rate": 75,
-      "winRate": 25,
-      "avgPlace": 3.75,
+      "lp": 38,
+      "games": 9,
+      "wins": 6,
+      "losses": 3,
+      "top4Rate": 62.5,
+      "winRate": 12.5,
+      "avgPlace": 4.63,
       "favoriteComp": "DA_Juggernaut19",
       "mainItems": [
         "DA_KrakensFury",
-        "DA_GuinsoosRageblade",
-        "DA_ProtectorsVow"
+        "DA_ProtectorsVow",
+        "DA_GuinsoosRageblade"
       ],
       "lastUnits": [
         {
           "name": "DA_TwistedFate19",
           "stars": 1,
+          "items": []
+        },
+        {
+          "name": "DA_Zac19",
+          "stars": 2,
           "items": [
-            "DA_AdaptiveHelm"
+            "DA_ProtectorsVow",
+            "DA_SteadfastHeart",
+            "DA_ProtectorsVow"
           ]
         },
         {
@@ -522,60 +529,49 @@
           ]
         },
         {
-          "name": "DA_Zac19",
-          "stars": 2,
-          "items": [
-            "DA_SpiritVisage",
-            "DA_ProtectorsVow",
-            "DA_SteadfastHeart"
-          ]
-        },
-        {
           "name": "DA_Yorick19",
-          "stars": 2,
+          "stars": 1,
           "items": [
             "DA_DragonsClaw",
-            "DA_SpiritVisage",
-            "DA_SunfireCape"
+            "DA_Crownguard"
           ]
         },
         {
           "name": "DA_Draven19",
-          "stars": 1,
+          "stars": 2,
           "items": [
-            "DA_GiantSlayer",
-            "DA_InfinityEdge",
-            "DA_LastWhisper"
+            "DA_InfinityEdge"
           ]
         },
         {
           "name": "DA_Braum19",
           "stars": 2,
-          "items": [
-            "DA_ThiefsGloves",
-            "DA_Morellonomicon",
-            "DA_InfinityEdge"
-          ]
+          "items": []
         },
         {
-          "name": "DA_Olaf19",
-          "stars": 2,
+          "name": "DA_Camille19",
+          "stars": 1,
           "items": []
         },
         {
           "name": "DA_Gnar19",
           "stars": 2,
           "items": []
+        },
+        {
+          "name": "DA_Olaf19",
+          "stars": 2,
+          "items": []
         }
       ],
       "recent": [
+        8,
+        4,
         4,
         6,
         4,
         3,
         7,
-        1,
-        4,
         1
       ],
       "memo": "Riot API 실시간 전적 (최근 8게임 기준)",
@@ -776,90 +772,97 @@
       "name": "몰라그냥해쫌",
       "riotId": "몰라그냥해쫌",
       "tag": "KR1",
-      "tier": "UNRANKED",
-      "division": "",
-      "lp": 0,
-      "games": 8,
-      "wins": 0,
-      "losses": 0,
-      "top4Rate": 16.7,
-      "winRate": 0,
-      "avgPlace": 5.33,
-      "favoriteComp": "OldMentor",
+      "tier": "BRONZE",
+      "division": "II",
+      "lp": 45,
+      "games": 5,
+      "wins": 2,
+      "losses": 3,
+      "top4Rate": 33.3,
+      "winRate": 16.7,
+      "avgPlace": 4.17,
+      "favoriteComp": "DA_Frontman19",
       "mainItems": [
-        "DA_WarmogsArmor",
-        "TFT_Item_GuinsoosRageblade",
-        "TFT_Item_PowerGauntlet"
+        "DA_GuinsoosRageblade",
+        "DA_InfinityEdge",
+        "DA_WarmogsArmor"
       ],
       "lastUnits": [
         {
-          "name": "DA_Akali_TrueDamage19",
-          "stars": 1,
+          "name": "DA_Rell19",
+          "stars": 2,
           "items": [
-            "DA_Renegade19_Emblem",
-            "DA_Bloodthirster",
-            "DA_IonicSpark"
+            "DA_SteadfastHeart",
+            "DA_SteadfastHeart"
           ]
         },
         {
-          "name": "DA_Aurora19",
+          "name": "DA_Shyvana19",
+          "stars": 2,
+          "items": [
+            "DA_GargoyleStoneplate",
+            "DA_SunfireCape",
+            "DA_Juggernaut19_Emblem"
+          ]
+        },
+        {
+          "name": "DA_Jinx19",
+          "stars": 2,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_Artifact_TitanicHydra",
+            "DA_InfinityEdge"
+          ]
+        },
+        {
+          "name": "DA_Yuumi19",
+          "stars": 2,
+          "items": [
+            "DA_BlueBuff",
+            "DA_Arcanist19_Emblem"
+          ]
+        },
+        {
+          "name": "DA_Mel19",
+          "stars": 2,
+          "items": [
+            "DA_LastWhisper",
+            "DA_BlueBuff",
+            "DA_RabadonsDeathcap"
+          ]
+        },
+        {
+          "name": "DA_Braum19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Graves19",
-          "stars": 2,
-          "items": [
-            "DA_SteraksGage",
-            "DA_TrueDamage19_Emblem"
-          ]
-        },
-        {
-          "name": "DA_Leona19",
+          "name": "DA_Galio19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Yasuo19",
+          "name": "DA_Lucian19",
           "stars": 2,
           "items": [
-            "DA_ThiefsGloves",
-            "DA_WarmogsArmor",
-            "DA_NashorsTooth"
+            "DA_Mosher19_Emblem"
           ]
         },
         {
-          "name": "DA_Evelynn19",
+          "name": "DA_Annie19",
           "stars": 2,
           "items": []
-        },
-        {
-          "name": "DA_Ekko19",
-          "stars": 2,
-          "items": [
-            "DA_Evenshroud",
-            "DA_SpiritVisage"
-          ]
-        },
-        {
-          "name": "DA_Qiyana19",
-          "stars": 3,
-          "items": [
-            "DA_HandOfJustice",
-            "DA_EdgeOfNight",
-            "DA_SteraksGage"
-          ]
         }
       ],
       "recent": [
+        1,
+        6,
         5,
         5,
         3,
         3,
         6,
-        5,
-        6,
-        8
+        5
       ],
       "memo": "Riot API 실시간 전적 (최근 6게임 기준)",
       "fetchedOk": true
