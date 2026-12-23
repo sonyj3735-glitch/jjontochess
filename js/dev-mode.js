@@ -29,16 +29,25 @@ window.TFTDev = (function () {
   }
 
   function deepMergeOverrides(base, local) {
+    /* 배포된 dev-overrides.js의 exportedAt이 브라우저 localStorage보다 최신이면 배포 파일을 우선 적용 */
+    const baseTs = base && base.exportedAt ? Date.parse(base.exportedAt) : 0;
+    const localTs = local && (local.updatedAt || local.exportedAt) ? Date.parse(local.updatedAt || local.exportedAt) : 0;
+    const useBaseFirst = Boolean(baseTs && (!localTs || baseTs > localTs));
+    const pri = useBaseFirst ? (base || {}) : (local || {});
+    const sec = useBaseFirst ? (local || {}) : (base || {});
+
     return {
-      pwHash: local.pwHash || base.pwHash || hashPw(DEFAULT_PW),
-      champInfo: { ...(base.champInfo || {}), ...(local.champInfo || {}) },
-      traitDesc: { ...(base.traitDesc || {}), ...(local.traitDesc || {}) },
-      items: { ...(base.items || {}), ...(local.items || {}) },
-      comps: local.comps || base.comps || null,
-      videos: local.videos || base.videos || null,
-      tips: local.tips || base.tips || null,
-      cheese: local.cheese || base.cheese || null,
-      friends: local.friends || base.friends || null,
+      updatedAt: pri.updatedAt || pri.exportedAt || sec.updatedAt || sec.exportedAt || null,
+      exportedAt: (base && base.exportedAt) || null,
+      pwHash: pri.pwHash || sec.pwHash || hashPw(DEFAULT_PW),
+      champInfo: { ...(sec.champInfo || {}), ...(pri.champInfo || {}) },
+      traitDesc: { ...(sec.traitDesc || {}), ...(pri.traitDesc || {}) },
+      items: { ...(sec.items || {}), ...(pri.items || {}) },
+      comps: pri.comps || sec.comps || null,
+      videos: pri.videos || sec.videos || null,
+      tips: pri.tips || sec.tips || null,
+      cheese: pri.cheese || sec.cheese || null,
+      friends: pri.friends || sec.friends || null,
     };
   }
 
@@ -46,6 +55,7 @@ window.TFTDev = (function () {
 
   function saveLocal() {
     try {
+      overrides.updatedAt = new Date().toISOString();
       localStorage.setItem(LS_KEY, JSON.stringify(overrides));
     } catch (e) {
       console.warn('dev overrides save failed', e);

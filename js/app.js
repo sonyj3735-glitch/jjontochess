@@ -284,6 +284,10 @@
     rankingSearch: '',
     rankingTier: 'ALL',
 
+    metaView: 'comps', // 'comps' | 'buildups'
+    metaItemFilter: 'ALL', // 'ALL' | 'guinsoo' | 'ie' | 'jg' | 'bruiser'
+    activeBuildupId: 'guinsoo1',
+
     metaSelectedTiers: [...ALL_RANK_TIERS],
     metaGradeFilter: 'ALL',
     metaStyle: 'ALL',
@@ -717,7 +721,8 @@
     }
     if (ok) {
       const ts = scope === 'ranking' ? state.updatedAt : state.metaUpdatedAt;
-      toast(`${label} 새로고침 완료! (기준: ${ts})`);
+      const nowStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+      toast(`${label} 최신 확인 완료 (${nowStr}) · 서버 집계: ${ts}`);
     } else if (window.location.protocol === 'file:') {
       toast('로컬 파일 모드입니다. 배포된 사이트에서는 최신 서버 데이터로 즉시 새로고침됩니다.');
     } else {
@@ -1116,6 +1121,328 @@
     return map;
   }
 
+  /* 19시즌 무난한 4~6렙 연승 빌드업 8종 (구인수 1·2 / 인피 1·2 / 보건 1·2 / 브루저 1·2) */
+  const WIN_STREAK_BUILDUPS = [
+    {
+      id: 'guinsoo1',
+      tabLabel: '구인수 1',
+      subLabel: '유나라',
+      iconItem: '구인수의 격노검',
+      title: '구인수 1 · 유나라 Ionic 신속 빌드업 (5렙)',
+      levelNote: '4~6렙 연승 · 3 Ionic Spark + 2 신속타격대 + 2 프론트맨',
+      transitions: ['Ionic 징크스', '재즈 케일', '신속타격대 케일', '애쉬 리롤'],
+      tip: '• 4렙: 엘리스·코부코·유나라·직스로 2프론트맨 + 2신속 + 2하이퍼팝 스타트.\n• 5렙: 애니를 넣어 3 Ionic Spark(팬 편지 회복·방마저) + 2 비전 마법사 완성!\n• 6렙: 브라이어나 레오나 등 앞라인 2성 추가 후 구인수 연승으로 8~9렙 직행.',
+      units: [
+        { name: '엘리스', row: 0, col: 2, stars: 2 },
+        { name: '코부코', row: 0, col: 3, stars: 2 },
+        { name: '애니', row: 0, col: 4, stars: 2, items: ['가고일 돌갑옷', '워모그의 갑옷'] },
+        { name: '직스', row: 3, col: 0, stars: 2 },
+        { name: '유나라', row: 3, col: 6, stars: 2, items: ['구인수의 격노검', '크라켄의 분노'] },
+      ],
+    },
+    {
+      id: 'guinsoo2',
+      tabLabel: '구인수 2',
+      subLabel: '나르',
+      iconItem: '구인수의 격노검',
+      title: '구인수 2 · 나르 펜타킬·재주꾼 빌드업 (5렙)',
+      levelNote: '4~6렙 연승 · 2 재주꾼 + 2 전쟁기계 (6렙 3 펜타킬)',
+      transitions: ['드레이븐 리롤', '베인 그브', '4전쟁 베인', '안무가 모데 밸류'],
+      tip: '• 4렙: 올라프·타릭 앞라인 + 나르·사미라 뒷라인으로 2전쟁기계 + 2재주꾼 완성.\n• 5렙: 일라오이(또는 브라움)로 앞라인 보강, 6렙에 카서스/비에고 추가 시 3 펜타킬!\n• 구인수·라위 템을 나르가 완벽하게 소화하다 후반 베인·카이사·모데로 자연스럽게 토스.',
+      units: [
+        { name: '올라프', row: 0, col: 2, stars: 2 },
+        { name: '타릭', row: 0, col: 3, stars: 2 },
+        { name: '일라오이', row: 0, col: 4, stars: 2, items: ['가고일 돌갑옷', '정령의 형상'] },
+        { name: '사미라', row: 3, col: 1, stars: 2 },
+        { name: '나르', row: 3, col: 6, stars: 2, items: ['구인수의 격노검', '최후의 속삭임'] },
+      ],
+    },
+    {
+      id: 'ie1',
+      tabLabel: '인피 1',
+      subLabel: '사미라',
+      iconItem: '무한의 대검',
+      title: '인피 1 · 사미라 클래식·무법자 빌드업 (5렙)',
+      levelNote: '4~6렙 연승 · 2 클래식 + 2 무법자 + 2 재주꾼 + 2 경호대',
+      transitions: ['클래식 진', '드레이븐 리롤', '키아나 리롤', '4전쟁 베인'],
+      tip: '• 4렙: 나서스·케넨 앞라인 + 사미라·나르로 2경호대 + 2재주꾼 + 2클래식.\n• 5렙: 키아나(또는 에코)를 넣어 2 무법자 + 2 True Damage까지 시너지 5개 동시 활성!\n• 인피·라위 효율이 최상급이며, 6렙에 레나타나 드레이븐을 얹어 3스테이지 연승 유지.',
+      units: [
+        { name: '나서스', row: 0, col: 2, stars: 2, items: ['가고일 돌갑옷', '태양불꽃 망토'] },
+        { name: '케넨', row: 0, col: 4, stars: 2 },
+        { name: '키아나', row: 1, col: 3, stars: 2 },
+        { name: '나르', row: 3, col: 0, stars: 2 },
+        { name: '사미라', row: 3, col: 6, stars: 2, items: ['무한의 대검', '최후의 속삭임'] },
+      ],
+    },
+    {
+      id: 'ie2',
+      tabLabel: '인피 2',
+      subLabel: '바루스',
+      iconItem: '무한의 대검',
+      title: '인피 2 · 바루스 3락·앙코르 빌드업 (5렙)',
+      levelNote: '4~6렙 연승 · 3 락(지옥의 우상) + 2 앙코르',
+      transitions: ['고풍 자야', '베인 그브', '트루 대미지 세나', '클래식 진'],
+      tip: '• 4렙: 올라프·카밀·바루스로 빠르게 3 락(지옥의 우상 소환!)을 켜서 초반 체력 압도.\n• 5렙: 세트(앞라인) + 루시안(2 앙코르)으로 우상 + 이중 투사체 폭딜 완성.\n• 6렙에 트리스타나/세나를 추가하면 2 스타 제조기까지 깔끔하게 연결됩니다.',
+      units: [
+        { name: '올라프', row: 0, col: 2, stars: 2 },
+        { name: '세트', row: 0, col: 3, stars: 2, items: ['워모그의 갑옷', '가고일 돌갑옷'] },
+        { name: '카밀', row: 1, col: 4, stars: 2 },
+        { name: '루시안', row: 3, col: 1, stars: 2 },
+        { name: '바루스', row: 3, col: 6, stars: 2, items: ['무한의 대검', '쇼진의 창'] },
+      ],
+      specialHexes: [{ type: 'rock_idol', label: '지옥의 우상', row: 3, col: 2 }],
+    },
+    {
+      id: 'jg1',
+      tabLabel: '보건 1',
+      subLabel: '조이',
+      iconItem: '보석 건틀릿',
+      title: '보건 1 · 조이 비치팝·비전 마법사 빌드업 (5렙)',
+      levelNote: '4~6렙 연승 · 3 비치 팝(악기) + 2 비전 마법사 + 2 전쟁기계',
+      transitions: ['로크 오로라', '유미 아리', '6전쟁 유미', '재즈 케일'],
+      tip: '• 4렙: 타릭·레넥톤·조이로 3 비치 팝 악기를 켜고 애니/직스로 2 비전 마법사 완성.\n• 5렙: 타릭·애니 2전쟁기계 + 악기 인접 배치로 조이가 마나를 빠르게 채워 스킬 난사!\n• 6렙에 룰루/신드라를 추가해 AP 연승을 굴린 뒤 8~9렙 오로라·아리·유미로 토스.',
+      units: [
+        { name: '타릭', row: 0, col: 2, stars: 2, items: ['가고일 돌갑옷', '이온 충격기'] },
+        { name: '레넥톤', row: 0, col: 3, stars: 2 },
+        { name: '애니', row: 0, col: 4, stars: 2 },
+        { name: '직스', row: 3, col: 5, stars: 2 },
+        { name: '조이', row: 3, col: 6, stars: 2, items: ['보석 건틀릿', '쇼진의 창'] },
+      ],
+      specialHexes: [{ type: 'beach_inst', label: '비치팝 악기', row: 2, col: 5 }],
+    },
+    {
+      id: 'jg2',
+      tabLabel: '보건 2',
+      subLabel: '럭스',
+      iconItem: '보석 건틀릿',
+      title: '보건 2 · 럭스 신동·경호대 빌드업 (5렙)',
+      levelNote: '4~6렙 연승 · 2 신동 + 2 경호대 + 3 K/DA★ (6렙 3 Ionic)',
+      transitions: ['말자하', '로크 오로라', '유미 아리', '바드 리롤'],
+      tip: '• 4렙: 릴리아·케넨 2경호대 앞라인 + 니코·럭스 2신동 마나 재생 스타트.\n• 5렙: 애니를 추가해 앞라인과 AP 화력을 보강하고 럭스에게 보건·블루/쇼진 장착.\n• 6렙에 엘리스(또는 유나라)를 넣으면 3 Ionic Spark까지 켜져 3스테이지 최강 안정감!',
+      units: [
+        { name: '릴리아', row: 0, col: 2, stars: 2 },
+        { name: '케넨', row: 0, col: 3, stars: 2 },
+        { name: '애니', row: 0, col: 4, stars: 2, items: ['가고일 돌갑옷', '정령의 형상'] },
+        { name: '니코', row: 3, col: 1, stars: 2 },
+        { name: '럭스', row: 3, col: 6, stars: 2, items: ['보석 건틀릿', '푸른 파수꾼'] },
+      ],
+    },
+    {
+      id: 'bruiser1',
+      tabLabel: '브루저 1',
+      subLabel: '케인',
+      iconItem: '피바라기',
+      title: '브루저 1 · 케인 학살자·HEARTSTEEL 빌드업 (5렙)',
+      levelNote: '4~6렙 연승 · 3 HEARTSTEEL(최애) + 2 학살자 + 2 프론트맨',
+      transitions: ['비에고 리롤', '안무가 모데 밸류', '트루 대미지 세나'],
+      tip: '• 4렙: 세트·일라오이 2프론트맨 + 케인·카밀 2학살자로 피바라기·거결 케인이 적진 파괴.\n• 5렙: 이즈리얼을 넣어 3 HEARTSTEEL(최애 스킬 강화!)을 케인에게 몰아주면 연승 확정.\n• 6렙에 크산테/비에고를 추가해 중반 템포를 유지한 뒤 비에고·모데·야스오로 전환.',
+      units: [
+        { name: '세트', row: 0, col: 2, stars: 2, items: ['워모그의 갑옷', '가고일 돌갑옷'] },
+        { name: '일라오이', row: 0, col: 4, stars: 2 },
+        { name: '케인', row: 1, col: 2, stars: 2, items: ['피바라기', '거인의 결의'] },
+        { name: '카밀', row: 1, col: 4, stars: 2 },
+        { name: '이즈리얼', row: 3, col: 6, stars: 2 },
+      ],
+    },
+    {
+      id: 'bruiser2',
+      tabLabel: '브루저 2',
+      subLabel: '잭스',
+      iconItem: '피바라기',
+      title: '브루저 2 · 잭스 4경호대·신속 빌드업 (5렙)',
+      levelNote: '4~6렙 연승 · 4 경호대 + 2 신속타격대',
+      transitions: ['세라핀 잭스', '키아나 리롤', '안무가 모데 밸류', '베인 그브'],
+      tip: '• 4렙: 릴리아·케넨·나서스·잭스로 초반부터 4 경호대(압도적 방어력·마저)를 완성!\n• 5렙: 직스(또는 유나라)를 추가해 2 신속타격대를 켜면 피바라기·거결 잭스가 불사신급 연승.\n• 6렙에 세라핀이 뜨면 그대로 세라핀 잭스 리롤, 아니면 8~9렙 운영 브루저 덱으로 전환.',
+      units: [
+        { name: '나서스', row: 0, col: 1, stars: 2, items: ['가고일 돌갑옷', '정령의 형상'] },
+        { name: '릴리아', row: 0, col: 3, stars: 2 },
+        { name: '케넨', row: 0, col: 5, stars: 2 },
+        { name: '잭스', row: 1, col: 2, stars: 2, items: ['피바라기', '거인의 결의', '쇼진의 창'] },
+        { name: '직스', row: 3, col: 6, stars: 2 },
+      ],
+    },
+  ];
+
+  const META_ITEM_FILTERS = [
+    { id: 'ALL', label: '전체 덱', sub: '19개 전체', iconItem: null },
+    { id: 'guinsoo', label: '구인수', sub: '공속 캐리', iconItem: '구인수의 격노검', matchItems: ['구인수의 격노검'] },
+    { id: 'ie', label: '인피', sub: 'AD 폭딜', iconItem: '무한의 대검', matchItems: ['무한의 대검'] },
+    { id: 'jg', label: '보건', sub: 'AP 캐리', iconItem: '보석 건틀릿', matchItems: ['보석 건틀릿'] },
+    { id: 'bruiser', label: '브루저', sub: '피바·근접', iconItem: '피바라기', matchItems: ['피바라기', '스테락의 도전', '거인의 결의', '밤의 끝자락', '정의의 손길'] },
+  ];
+
+  function compMatchesItemFilter(comp, filterId) {
+    if (!filterId || filterId === 'ALL') return true;
+    const def = META_ITEM_FILTERS.find((x) => x.id === filterId);
+    if (!def || !def.matchItems) return true;
+    const allItems = new Set();
+    (comp.carries || []).forEach((u) => (u.items || []).forEach((it) => allItems.add(NORM.itemName(it))));
+    (comp.units || []).forEach((u) => (u.items || []).forEach((it) => allItems.add(NORM.itemName(it))));
+    const defBoard = comp.levelBoards && comp.levelBoards[comp.targetLevel || 8];
+    (defBoard || []).forEach((u) => (u.items || []).forEach((it) => allItems.add(NORM.itemName(it))));
+    return def.matchItems.some((target) => allItems.has(target));
+  }
+
+  function renderWinStreakBuildups() {
+    const cur = WIN_STREAK_BUILDUPS.find((b) => b.id === state.activeBuildupId) || WIN_STREAK_BUILDUPS[0];
+    const COSTS = (window.TFT_SET19 && window.TFT_SET19.costs) || {};
+    const INFO = window.TFT_SET19_INFO || {};
+    const PICS = window.TFT_PORTRAITS || {};
+    const TRAIT_ICONS = window.TFT_TRAIT_ICONS || {};
+
+    const placed = cur.units.map((u) => ({
+      ...u,
+      cost: COSTS[u.name] || 1,
+      items: u.items || [],
+    }));
+    const boardTraits = NORM.calcBoardTraits(placed);
+    const specialHexes = NORM.computeSpecialHexes ? NORM.computeSpecialHexes(placed, cur, true) : [];
+    const totalComps = NORM.calcTotalComponents(placed.filter((u) => u.items.length));
+
+    const rowsHtml = [0, 1, 2, 3].map((r) => {
+      const cells = [0, 1, 2, 3, 4, 5, 6].map((c) => {
+        const u = placed.find((x) => x.row === r && x.col === c);
+        if (!u) {
+          const sp = specialHexes.find((x) => x.row === r && x.col === c);
+          if (sp) {
+            const spImg = sp.type === 'beach_inst' ? (TRAIT_ICONS['비치 팝'] || '') : 'img/rock-idol.png';
+            const spBadge = sp.type === 'beach_inst' ? '악기' : '락 시너지';
+            const spCls = sp.type === 'rock_idol' ? 'hex-portrait' : 'hex-special-icon';
+            return `
+              <div class="hex-slot special special-${esc(sp.type)}" title="${esc(sp.tip || sp.label)}">
+                <div class="hex-special-tag">${spBadge}</div>
+                <div class="hex-shape">
+                  <div class="hex-shape-inner">
+                    ${spImg ? `<img class="${spCls}" src="${esc(spImg)}" alt="${esc(sp.label)}" loading="lazy" />` : ''}
+                    <div class="hex-champ-name">${esc(sp.label)}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+          return '<div class="hex-slot"><div class="hex-shape"><div class="hex-shape-inner"></div></div></div>';
+        }
+        const imgUrl = PICS[u.name] || '';
+        const isLocked = Boolean(INFO[u.name]?.unlock);
+        const stars = '★'.repeat(u.stars || 2);
+        const itemsHtml = (u.items || []).slice(0, 3).map((itName) => {
+          const itObj = NORM.itemObj(itName);
+          return itObj?.icon ? `<img class="hex-item-img" src="${esc(itObj.icon)}" alt="${esc(itName)}" title="${esc(itName)}" />` : '';
+        }).join('');
+        return `
+          <div class="hex-slot occupied cost-${u.cost}" data-champ="${esc(u.name)}" tabindex="0">
+            <div class="hex-stars star-${u.stars || 2}">${stars}</div>
+            ${isLocked ? '<div class="hex-lock" title="해금 기물">🔒</div>' : ''}
+            <div class="hex-shape">
+              <div class="hex-shape-inner">
+                ${imgUrl ? `<img class="hex-portrait" src="${esc(imgUrl)}" alt="${esc(u.name)}" loading="lazy" />` : ''}
+                <div class="hex-champ-name">${esc(u.name.replace(/\s*\(.*?\)/g, ''))}</div>
+              </div>
+            </div>
+            ${itemsHtml ? `<div class="hex-items">${itemsHtml}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      return `<div class="hex-row ${r % 2 === 1 ? 'offset' : ''}">${cells}</div>`;
+    }).join('');
+
+    return `
+      <div class="buildup-panel-card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px">
+          <div style="display:flex;align-items:center;gap:10px">
+            ${NORM.itemObj(cur.iconItem)?.icon ? `<img src="${esc(NORM.itemObj(cur.iconItem).icon)}" alt="${esc(cur.iconItem)}" style="width:36px;height:36px;border-radius:8px;border:1.5px solid rgba(240,192,90,0.65)" />` : ''}
+            <div>
+              <h2 style="margin:0;font-size:18px;font-weight:800">${esc(cur.title)}</h2>
+              <div style="font-size:12.5px;color:var(--cyan);font-weight:600">${esc(cur.levelNote)}</div>
+            </div>
+          </div>
+          <div class="chip-row">
+            ${(cur.transitions || []).map((tr) => `<span class="tag tag-gold">→ ${esc(tr)}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="comp-builder-layout">
+          <aside class="synergy-col" aria-label="활성 시너지">
+            ${boardTraits.map((t) => {
+              const tierCls = t.tierStyle || (t.active ? 'bronze' : 'inactive');
+              const bpHtml = !t.active
+                ? `<span>${t.count}/${t.breakpoints[0]}</span>`
+                : t.breakpoints.map((bp, idx) => {
+                    const hit = t.count >= bp && (idx === t.breakpoints.length - 1 || t.count < t.breakpoints[idx + 1]);
+                    return `${idx > 0 ? '<span>▸</span>' : ''}<span class="${hit ? 'bp-on' : ''}">${bp}</span>`;
+                  }).join('');
+              return `
+                <div class="synergy-pill ${t.active ? 'active' : 'inactive'} tier-${esc(tierCls)}">
+                  <div class="synergy-hex-wrap">
+                    <div class="synergy-hex-inner">
+                      ${t.icon ? `<img class="synergy-hex-icon" src="${esc(t.icon)}" alt="${esc(t.name)}" loading="lazy" />` : `<span style="font-size:11px;font-weight:800">${t.count}</span>`}
+                    </div>
+                  </div>
+                  ${t.active ? `<div class="synergy-count-box">${t.count}</div>` : ''}
+                  <div class="synergy-info">
+                    <div class="synergy-name">${esc(t.name)}</div>
+                    <div class="synergy-bps">${bpHtml}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </aside>
+
+          <section class="hex-center-col">
+            <div class="hex-board-stage">${rowsHtml}</div>
+            <!-- 레벨 칸 대신 구인수/인피/보건/브루저 각 2종 선택 바 -->
+            <div class="buildup-tabs-bar" role="tablist" aria-label="4~6렙 연승 빌드업 선택">
+              ${WIN_STREAK_BUILDUPS.map((b) => {
+                const ic = NORM.itemObj(b.iconItem)?.icon || '';
+                return `
+                  <button class="buildup-tab-btn ${cur.id === b.id ? 'active' : ''}" data-buildup-id="${esc(b.id)}" type="button">
+                    ${ic ? `<img src="${esc(ic)}" alt="${esc(b.iconItem)}" />` : ''}
+                    <div>
+                      <div class="buildup-tab-main">${esc(b.tabLabel)}</div>
+                      <div class="buildup-tab-sub">${esc(b.subLabel)}</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            <div class="side-panel-box" style="width:100%">
+              <div class="side-panel-title"><span>4~6레벨 연승 빌드업 포인트</span></div>
+              <div style="font-size:12.5px;color:var(--text-sub);line-height:1.65;white-space:pre-line">${esc(cur.tip)}</div>
+            </div>
+          </section>
+
+          <aside class="comp-side-col">
+            <div class="side-panel-box">
+              <div class="side-panel-title">
+                <span>초반 핵심 조합 재료</span>
+                <span style="color:var(--text-muted);font-weight:600">총 ${totalComps.reduce((s, x) => s + x.count, 0)}개</span>
+              </div>
+              <div class="comp-count-grid">
+                ${totalComps.map((c) => `
+                  <div class="comp-count-chip" title="${esc(c.name)} ${c.count}개">
+                    ${c.icon ? `<img src="${esc(c.icon)}" alt="${esc(c.name)}" />` : `<span style="font-size:10px">${esc(c.name.slice(0, 2))}</span>`}
+                    <span class="comp-count-num">${c.count}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="side-panel-box">
+              <div class="side-panel-title"><span>후반 전환 추천 덱</span></div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                ${(cur.transitions || []).map((tName) => {
+                  const found = state.comps.find((c) => c.name === tName);
+                  return found
+                    ? `<button class="btn btn-sm" data-comp-id="${esc(found.id)}" type="button" style="justify-content:space-between"><span>${esc(tName)}</span><span class="tag tag-gold">${esc(found.tier)}</span></button>`
+                    : `<div class="tag" style="padding:6px 10px">${esc(tName)}</div>`;
+                }).join('')}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    `;
+  }
+
   function renderMeta() {
     const selectedTiers = state.metaSelectedTiers.length ? state.metaSelectedTiers : [...ALL_RANK_TIERS];
     const totalGamesMap = getTierTotalGamesMap();
@@ -1139,6 +1466,7 @@
 
     if (state.metaGradeFilter !== 'ALL') list = list.filter((x) => x.stat.tier === state.metaGradeFilter);
     if (state.metaStyle !== 'ALL') list = list.filter((x) => x.comp.style === state.metaStyle);
+    if (state.metaItemFilter !== 'ALL') list = list.filter((x) => compMatchesItemFilter(x.comp, state.metaItemFilter));
     const q = state.metaSearch.trim();
     if (q) {
       list = list.filter(({ comp }) => {
@@ -1188,6 +1516,30 @@
           종합 표본 <strong>${totalSelectedSamples.toLocaleString()}보드</strong>
         </div>
         <span style="font-size:12px;color:var(--text-muted)">갱신: ${esc(state.metaUpdatedAt)}</span>
+      </div>
+
+      <!-- 메타 티어덱 / 무난한 연승 빌드업 전환 탭 -->
+      <div class="subtabs">
+        <button class="subtab-btn ${state.metaView !== 'buildups' ? 'active' : ''}" data-meta-view="comps" type="button">메타 티어덱 (${state.comps.length})</button>
+        <button class="subtab-btn ${state.metaView === 'buildups' ? 'active' : ''}" data-meta-view="buildups" type="button">🔥 무난한 연승 빌드업 (4~6렙)</button>
+      </div>
+
+      ${state.metaView === 'buildups' ? renderWinStreakBuildups() : `
+      <!-- 시작 아이템별 티어덱 빠른 필터 (구인수 · 인피 · 보건 · 브루저) -->
+      <div class="item-archetype-bar" role="group" aria-label="핵심 아이템별 티어덱 필터">
+        ${META_ITEM_FILTERS.map((f) => {
+          const ic = f.iconItem ? (NORM.itemObj(f.iconItem)?.icon || '') : '';
+          const cnt = state.comps.filter((c) => compMatchesItemFilter(c, f.id)).length;
+          return `
+            <button class="item-archetype-btn ${state.metaItemFilter === f.id ? 'active' : ''}" data-meta-item="${esc(f.id)}" type="button">
+              ${ic ? `<img src="${esc(ic)}" alt="${esc(f.label)}" />` : `<span class="archetype-all-icon">★</span>`}
+              <div class="archetype-text">
+                <strong>${esc(f.label)} <span class="archetype-cnt">${cnt}</span></strong>
+                <small>${esc(f.sub)}</small>
+              </div>
+            </button>
+          `;
+        }).join('')}
       </div>
 
       <!-- 10개 티어(챌린저~아이언) 다중 선택 & 종합 패널 -->
@@ -1296,6 +1648,7 @@
         </div>
       ` : `<div class="empty-state"><strong>선택한 조건에 맞는 메타 조합이 없어요.</strong>티어나 검색어 필터를 넓혀 보세요.</div>`}
       </div>
+      `}
     `;
   }
 
@@ -3772,7 +4125,16 @@
       el.onclick = () => openFriendDetail(el.dataset.friendId);
     });
 
-    /* 2. 메타 조합 (10개 티어 다중 선택 & 종합 집계) */
+    /* 2. 메타 조합 (10개 티어 다중 선택 & 종합 집계 + 아이템 필터 + 연승 빌드업) */
+    document.querySelectorAll('[data-meta-view]').forEach((el) => {
+      el.onclick = () => { state.metaView = el.dataset.metaView; render(); };
+    });
+    document.querySelectorAll('[data-meta-item]').forEach((el) => {
+      el.onclick = () => { state.metaItemFilter = el.dataset.metaItem; render(); };
+    });
+    document.querySelectorAll('[data-buildup-id]').forEach((el) => {
+      el.onclick = () => { state.activeBuildupId = el.dataset.buildupId; render(); };
+    });
     const refreshMetaBtn = document.getElementById('refreshMetaBtn');
     if (refreshMetaBtn) refreshMetaBtn.onclick = () => handleQuickRefresh(refreshMetaBtn, 'meta', '메타 조합');
 

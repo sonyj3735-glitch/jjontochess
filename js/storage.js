@@ -46,19 +46,32 @@ window.TFTStorage = (function () {
     });
   }
 
-  /* HTTP 환경(배포 사이트)에서 data/*.json 파일이 있으면 자동 읽어 최신화 */
+  /* HTTP 환경(배포 사이트)에서 data/*.json 파일이 있으면 자동 읽어 최신화
+   * GitHub Pages(*.github.io/repo/)에서는 CDN 캐시 지연을 피하기 위해 raw.githubusercontent.com을 우선 조회 */
   async function tryFetchJson(relativePath) {
     if (window.location.protocol === 'file:') {
       return { ok: false, reason: 'file_protocol' };
     }
-    try {
-      const res = await fetch(relativePath + '?t=' + Date.now(), { cache: 'no-store' });
-      if (!res.ok) return { ok: false, reason: 'http_' + res.status };
-      const data = await res.json();
-      return { ok: true, data };
-    } catch (err) {
-      return { ok: false, reason: err.message };
+    const cleanPath = String(relativePath || '').replace(/^\.\//, '');
+    const urls = [];
+    const hostMatch = window.location.hostname.match(/^([^.]+)\.github\.io$/i);
+    if (hostMatch) {
+      const owner = hostMatch[1];
+      const segs = window.location.pathname.split('/').filter(Boolean);
+      const repo = segs[0] || `${owner}.github.io`;
+      urls.push(`https://raw.githubusercontent.com/${owner}/${repo}/main/${cleanPath}?t=${Date.now()}`);
     }
+    urls.push(`./${cleanPath}?t=${Date.now()}`);
+
+    for (const url of urls) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        return { ok: true, data };
+      } catch {}
+    }
+    return { ok: false, reason: 'fetch_failed' };
   }
 
   function exportAll(state) {
