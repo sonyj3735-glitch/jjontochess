@@ -1,6 +1,6 @@
-/* 한국 서버 누적 Riot API 메타 & 아이템 Delta (2026. 12. 25. 오전 3:10:45 KST · 총 19608보드) */
+/* 한국 서버 누적 Riot API 메타 & 아이템 Delta (2026. 12. 25. 오전 4:04:11 KST · 총 19608보드) */
 window.TFT_LIVE_META = {
-  "updatedAt": "2026. 12. 25. 오전 3:10:45 KST",
+  "updatedAt": "2026. 12. 25. 오전 4:04:11 KST",
   "source": "riot_api_kr",
   "patch": "19.2b",
   "gamePatch": "",
