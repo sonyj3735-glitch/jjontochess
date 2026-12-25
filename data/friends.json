@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026. 12. 24. 오후 8:33:01 KST",
+  "updatedAt": "2026. 12. 26. 오전 12:37:11 KST",
   "source": "riot_api",
   "friends": [
     {
@@ -222,82 +222,130 @@
       "riotId": "난 슬플때 드럼통에 들어가",
       "tag": "자살안함",
       "tier": "PLATINUM",
-      "division": "IV",
-      "lp": 7,
-      "games": 84,
-      "wins": 45,
-      "losses": 39,
-      "top4Rate": 30,
-      "winRate": 10,
-      "avgPlace": 5.2,
+      "division": "III",
+      "lp": 35,
+      "games": 88,
+      "wins": 48,
+      "losses": 40,
+      "top4Rate": 40,
+      "winRate": 30,
+      "avgPlace": 4.1,
       "favoriteComp": "Juggernaut",
       "mainItems": [
         "DA_GargoyleStoneplate",
-        "DA_SpiritVisage",
-        "DA_GuinsoosRageblade"
+        "DA_GuinsoosRageblade",
+        "DA_KrakensFury"
       ],
       "lastUnits": [
         {
-          "name": "DA_Illaoi19",
+          "name": "DA_Olaf19",
           "stars": 2,
           "items": []
         },
         {
           "name": "DA_Braum19",
           "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Draven19",
+          "stars": 1,
           "items": [
-            "DA_SpiritVisage",
-            "DA_GargoyleStoneplate",
-            "DA_WarmogsArmor"
+            "DA_Component_NeedlesslyLargeRod"
           ]
         },
         {
-          "name": "DA_Galio19",
-          "stars": 1,
-          "items": []
+          "name": "DA_Zac19",
+          "stars": 2,
+          "items": [
+            "DA_WarmogsArmor",
+            "DA_ProtectorsVow",
+            "DA_GargoyleStoneplate"
+          ]
         },
         {
-          "name": "DA_Bard19",
-          "stars": 1,
-          "items": []
+          "name": "DA_Vayne19",
+          "stars": 2,
+          "items": [
+            "DA_GuinsoosRageblade",
+            "DA_KrakensFury",
+            "DA_GiantSlayer"
+          ]
+        },
+        {
+          "name": "DA_Yorick19",
+          "stars": 2,
+          "items": [
+            "DA_SunfireCape"
+          ]
+        },
+        {
+          "name": "DA_Pyke19",
+          "stars": 2,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_LastWhisper",
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "name": "DA_Rakan19",
+          "stars": 2,
+          "items": [
+            "DA_ThiefsGloves",
+            "DA_NashorsTooth",
+            "DA_BrambleVest"
+          ]
         },
         {
           "name": "DA_TwistedFate19",
-          "stars": 1,
-          "items": [
-            "DA_GuinsoosRageblade",
-            "DA_JeweledGauntlet"
-          ]
-        },
-        {
-          "name": "DA_Zeri19",
-          "stars": 2,
-          "items": [
-            "DA_SpearOfShojin",
-            "DA_InfinityEdge",
-            "DA_GuinsoosRageblade"
-          ]
-        },
-        {
-          "name": "DA_Vi19",
-          "stars": 2,
-          "items": [
-            "DA_Manager19_Emblem",
-            "DA_Bloodthirster"
-          ]
-        },
-        {
-          "name": "DA_DrMundo19",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "DA_Rell19",
           "stars": 1,
           "items": []
         }
       ],
       "recentBoards": [
+        [
+          "DA_Olaf19",
+          "DA_Zac19",
+          "DA_Vayne19",
+          "DA_Pyke19",
+          "DA_Yorick19",
+          "DA_Braum19",
+          "DA_Rakan19",
+          "DA_Draven19",
+          "DA_TwistedFate19"
+        ],
+        [
+          "DA_Draven19",
+          "DA_Kaisa19",
+          "DA_Olaf19",
+          "DA_Vayne19",
+          "DA_Braum19",
+          "DA_Illaoi19",
+          "DA_Swain19"
+        ],
+        [
+          "DA_Olaf19",
+          "DA_Illaoi19",
+          "DA_Braum19",
+          "DA_Kaisa19",
+          "DA_Draven19",
+          "DA_Swain19",
+          "DA_Vayne19",
+          "DA_TwistedFate19"
+        ],
+        [
+          "DA_Illaoi19",
+          "DA_Garen19",
+          "DA_Galio19",
+          "DA_KSante19",
+          "DA_Yuumi19",
+          "DA_Lucian19",
+          "DA_19_Ahri",
+          "DA_Leona19",
+          "DA_DrMundo19",
+          "DA_Smeech19"
+        ],
         [
           "DA_Braum19",
           "DA_Illaoi19",
@@ -361,60 +409,19 @@
           "DA_Draven19",
           "DA_Zac19",
           "DA_Kaisa19"
-        ],
-        [
-          "DA_Jax19",
-          "DA_Gragas19",
-          "DA_Leona19",
-          "DA_Galio19",
-          "DA_Zeri19",
-          "DA_Vi19",
-          "DA_Bard19",
-          "DA_DrMundo19",
-          "DA_Nunu19"
-        ],
-        [
-          "DA_Kennen19",
-          "DA_Jax19",
-          "DA_Lillia19",
-          "DA_Seraphine19_Indie",
-          "DA_Nasus19",
-          "DA_Leona19",
-          "DA_KSante19"
-        ],
-        [
-          "DA_Qiyana19",
-          "DA_Gragas19",
-          "DA_KSante19",
-          "DA_Evelynn19",
-          "DA_Ekko19",
-          "DA_Kennen19",
-          "DA_Graves19",
-          "DA_Rell19"
-        ],
-        [
-          "DA_RenataGlasc19",
-          "DA_Sett19",
-          "DA_Taric19",
-          "DA_Illaoi19",
-          "DA_Renekton19",
-          "DA_Galio19",
-          "DA_Thresh19",
-          "DA_Syndra19",
-          "DA_Shyvana19"
         ]
       ],
       "recent": [
+        2,
+        6,
+        1,
+        1,
         5,
         7,
         1,
         5,
         8,
-        5,
-        8,
-        7,
-        4,
-        2
+        5
       ],
       "noSet19Ranked": false,
       "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
@@ -628,94 +635,95 @@
       "tag": "밤편지",
       "tier": "GOLD",
       "division": "III",
-      "lp": 27,
-      "games": 18,
-      "wins": 11,
+      "lp": 64,
+      "games": 19,
+      "wins": 12,
       "losses": 7,
-      "top4Rate": 70,
+      "top4Rate": 80,
       "winRate": 20,
-      "avgPlace": 3.4,
+      "avgPlace": 3.1,
       "favoriteComp": "Frontman",
       "mainItems": [
         "DA_GargoyleStoneplate",
-        "DA_ThiefsGloves",
-        "DA_SpiritVisage"
+        "DA_SpiritVisage",
+        "DA_JeweledGauntlet"
       ],
       "lastUnits": [
         {
-          "name": "DA_Elise19",
+          "name": "DA_Lucian19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Annie19",
+          "name": "DA_Nasus19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Tibbers19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Jinx19",
+          "name": "DA_KSante19",
           "stars": 2,
           "items": [
-            "DA_GuinsoosRageblade",
-            "DA_StrikersFlail",
-            "DA_InfinityEdge"
+            "DA_IonicSpark19_Emblem",
+            "DA_Evenshroud"
           ]
         },
         {
-          "name": "DA_Shyvana19",
+          "name": "DA_Galio19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Thresh19",
           "stars": 2,
           "items": [
             "DA_SpiritVisage",
-            "DA_GargoyleStoneplate",
-            "DA_GargoyleStoneplate"
-          ]
-        },
-        {
-          "name": "DA_Aurora19",
-          "stars": 2,
-          "items": [
-            "DA_ThiefsGloves",
-            "DA_ArchangelsStaff",
-            "DA_Morellonomicon"
-          ]
-        },
-        {
-          "name": "DA_Leona19",
-          "stars": 2,
-          "items": [
-            "DA_SunfireCape",
-            "DA_Evenshroud",
+            "DA_SpiritVisage",
             "DA_WarmogsArmor"
           ]
         },
         {
-          "name": "DA_Gwen19",
-          "stars": 2,
-          "items": [
-            "DA_IonicSpark",
-            "DA_StrikersFlail",
-            "DA_GiantSlayer"
-          ]
-        },
-        {
-          "name": "DA_MissFortune19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_DrMundo19",
+          "name": "DA_Mel19",
           "stars": 1,
           "items": [
-            "DA_DragonsClaw"
+            "DA_Virtuosos19_Emblem"
           ]
+        },
+        {
+          "name": "DA_Jhin19",
+          "stars": 2,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_Hitmaker19_Emblem",
+            "DA_Deathblade"
+          ]
+        },
+        {
+          "name": "DA_Vladimir19",
+          "stars": 1,
+          "items": [
+            "DA_Morellonomicon",
+            "DA_VoidStaff",
+            "DA_JeweledGauntlet"
+          ]
+        },
+        {
+          "name": "DA_Smeech19",
+          "stars": 1,
+          "items": []
         }
       ],
       "recentBoards": [
+        [
+          "DA_Thresh19",
+          "DA_Lucian19",
+          "DA_KSante19",
+          "DA_Nasus19",
+          "DA_Vladimir19",
+          "DA_Mel19",
+          "DA_Jhin19",
+          "DA_Galio19",
+          "DA_Smeech19"
+        ],
         [
           "DA_Annie19",
           "DA_Elise19",
@@ -809,19 +817,10 @@
           "DA_Jax19",
           "DA_Nasus19",
           "DA_Leona19"
-        ],
-        [
-          "DA_Xayah19",
-          "DA_Wukong19",
-          "DA_Yone19",
-          "DA_Leona19",
-          "DA_Janna19",
-          "DA_Alistar19",
-          "DA_Alune19",
-          "DA_KSante19"
         ]
       ],
       "recent": [
+        3,
         2,
         1,
         2,
@@ -830,8 +829,7 @@
         1,
         2,
         6,
-        4,
-        6
+        4
       ],
       "noSet19Ranked": false,
       "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
@@ -1029,77 +1027,98 @@
       "riotId": "이 샤",
       "tag": "isha",
       "tier": "SILVER",
-      "division": "IV",
-      "lp": 58,
-      "games": 12,
-      "wins": 8,
-      "losses": 4,
+      "division": "III",
+      "lp": 4,
+      "games": 14,
+      "wins": 9,
+      "losses": 5,
       "top4Rate": 60,
       "winRate": 0,
       "avgPlace": 4.7,
-      "favoriteComp": "Juggernaut",
+      "favoriteComp": "Illbeats",
       "mainItems": [
         "DA_KrakensFury",
-        "DA_GuinsoosRageblade",
-        "DA_ProtectorsVow"
+        "DA_InfinityEdge",
+        "DA_SpiritVisage"
       ],
       "lastUnits": [
         {
-          "name": "DA_Olaf19",
+          "name": "DA_Sett19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Gnar19",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "DA_Kaisa19",
+          "name": "DA_Illaoi19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Draven19",
+          "name": "DA_Lucian19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Galio19",
           "stars": 2,
           "items": [
-            "DA_LastWhisper",
-            "DA_Component_BFSword"
+            "DA_SteadfastHeart"
           ]
         },
         {
-          "name": "DA_Braum19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Vayne19",
+          "name": "DA_Yuumi19",
           "stars": 2,
           "items": [
-            "DA_GuinsoosRageblade",
-            "DA_KrakensFury",
-            "DA_GiantSlayer"
+            "DA_NashorsTooth",
+            "DA_RedBuff",
+            "DA_SpearOfShojin"
           ]
         },
         {
-          "name": "DA_Zac19",
+          "name": "DA_Xayah19",
           "stars": 1,
           "items": [
-            "DA_Component_ChainVest",
-            "DA_Choreographer19_Emblem"
+            "DA_InfinityEdge",
+            "DA_SpearOfShojin",
+            "DA_Artifact_GamblersBlade"
           ]
         },
         {
-          "name": "DA_Yorick19",
+          "name": "DA_Wukong19",
           "stars": 2,
           "items": [
+            "DA_GargoyleStoneplate",
             "DA_SpiritVisage",
-            "DA_SunfireCape",
-            "DA_Crownguard"
+            "DA_ProtectorsVow"
           ]
+        },
+        {
+          "name": "DA_Rell19",
+          "stars": 1,
+          "items": []
         }
       ],
       "recentBoards": [
+        [
+          "DA_Sett19",
+          "DA_Illaoi19",
+          "DA_Galio19",
+          "DA_Lucian19",
+          "DA_Yuumi19",
+          "DA_Rell19",
+          "DA_Xayah19",
+          "DA_Wukong19"
+        ],
+        [
+          "DA_Nasus19",
+          "DA_KSante19",
+          "DA_Thresh19",
+          "DA_Lucian19",
+          "DA_Mel19",
+          "DA_Jhin19",
+          "DA_Galio19",
+          "DA_Vladimir19",
+          "DA_Smeech19"
+        ],
         [
           "DA_Olaf19",
           "DA_Kaisa19",
@@ -1182,29 +1201,11 @@
           "DA_Zac19",
           "DA_TwistedFate19",
           "DA_Swain19"
-        ],
-        [
-          "DA_Gnar19",
-          "DA_Olaf19",
-          "DA_Braum19",
-          "DA_Draven19",
-          "DA_Yorick19",
-          "DA_Vayne19",
-          "DA_Zac19",
-          "DA_TwistedFate19"
-        ],
-        [
-          "DA_Olaf19",
-          "DA_Gnar19",
-          "DA_Vayne19",
-          "DA_Draven19",
-          "DA_Braum19",
-          "DA_TwistedFate19",
-          "DA_Yorick19",
-          "DA_Zac19"
         ]
       ],
       "recent": [
+        7,
+        3,
         5,
         4,
         2,
@@ -1212,9 +1213,7 @@
         4,
         4,
         6,
-        4,
-        3,
-        7
+        4
       ],
       "noSet19Ranked": false,
       "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
@@ -1272,84 +1271,125 @@
       "riotId": "몰라그냥해쫌",
       "tag": "KR1",
       "tier": "SILVER",
-      "division": "III",
-      "lp": 64,
-      "games": 9,
-      "wins": 6,
-      "losses": 3,
-      "top4Rate": 66.7,
-      "winRate": 22.2,
-      "avgPlace": 3.44,
-      "favoriteComp": "Juggernaut",
+      "division": "I",
+      "lp": 8,
+      "games": 13,
+      "wins": 9,
+      "losses": 4,
+      "top4Rate": 80,
+      "winRate": 20,
+      "avgPlace": 3.4,
+      "favoriteComp": "Frontman",
       "mainItems": [
         "DA_GargoyleStoneplate",
         "DA_GuinsoosRageblade",
-        "DA_InfinityEdge"
+        "DA_SunfireCape"
       ],
       "lastUnits": [
         {
-          "name": "DA_Kennen19",
+          "name": "DA_Lucian19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Gragas19",
-          "stars": 3,
+          "name": "DA_Annie19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Braum19",
+          "stars": 2,
           "items": [
-            "DA_GargoyleStoneplate",
+            "DA_Evenshroud"
+          ]
+        },
+        {
+          "name": "DA_Galio19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Jinx19",
+          "stars": 2,
+          "items": [
+            "DA_InfinityEdge",
+            "DA_GuinsoosRageblade",
+            "DA_GiantSlayer"
+          ]
+        },
+        {
+          "name": "DA_Yuumi19",
+          "stars": 2,
+          "items": [
+            "DA_BlueBuff",
+            "DA_JeweledGauntlet",
+            "DA_VoidStaff"
+          ]
+        },
+        {
+          "name": "DA_Shyvana19",
+          "stars": 2,
+          "items": [
             "DA_ProtectorsVow",
-            "DA_IonicSpark"
+            "DA_GargoyleStoneplate",
+            "DA_SunfireCape"
           ]
         },
         {
-          "name": "DA_Qiyana19",
-          "stars": 3,
-          "items": [
-            "DA_Deathblade",
-            "DA_HandOfJustice",
-            "DA_EdgeOfNight"
-          ]
-        },
-        {
-          "name": "DA_Evelynn19",
-          "stars": 3,
-          "items": [
-            "DA_RabadonsDeathcap",
-            "DA_NashorsTooth",
-            "DA_RabadonsDeathcap"
-          ]
-        },
-        {
-          "name": "DA_Ekko19",
+          "name": "DA_Mel19",
           "stars": 2,
-          "items": [
-            "DA_Renegade19_Emblem"
-          ]
+          "items": []
         },
         {
-          "name": "DA_KSante19",
-          "stars": 2,
-          "items": [
-            "DA_Evenshroud",
-            "DA_SunfireCape",
-            "DA_GargoyleStoneplate"
-          ]
-        },
-        {
-          "name": "DA_Aurora19",
-          "stars": 2,
-          "items": [
-            "DA_AdaptiveHelm",
-            "DA_SpearOfShojin"
-          ]
-        },
-        {
-          "name": "DA_Graves19",
+          "name": "DA_Smeech19",
           "stars": 1,
           "items": []
         }
       ],
       "recentBoards": [
+        [
+          "DA_Lucian19",
+          "DA_Annie19",
+          "DA_Braum19",
+          "DA_Jinx19",
+          "DA_Galio19",
+          "DA_Yuumi19",
+          "DA_Shyvana19",
+          "DA_Mel19",
+          "DA_Smeech19"
+        ],
+        [
+          "DA_Gragas19",
+          "DA_Braum19",
+          "DA_Swain19",
+          "DA_Galio19",
+          "DA_Jhin19",
+          "DA_KSante19",
+          "DA_Lucian19",
+          "DA_Mel19"
+        ],
+        [
+          "DA_Galio19",
+          "DA_Swain19",
+          "DA_Olaf19",
+          "DA_Bard19",
+          "DA_Kayle19",
+          "DA_Mel19",
+          "DA_Locke19",
+          "DA_Yorick19",
+          "DA_Nunu19"
+        ],
+        [
+          "DA_KSante19",
+          "DA_Leona19",
+          "DA_Yuumi19",
+          "DA_Galio19",
+          "DA_Illaoi19",
+          "DA_Garen19",
+          "DA_Lucian19",
+          "DA_19_Ahri",
+          "DA_Smeech19"
+        ],
         [
           "DA_Gragas19",
           "DA_Qiyana19",
@@ -1413,51 +1453,22 @@
           "DA_Braum19",
           "DA_Kaisa19",
           "DA_Shyvana19"
-        ],
-        [
-          "DA_Qiyana19",
-          "DA_Evelynn19",
-          "DA_Ekko19",
-          "DA_Aurora19",
-          "DA_Graves19",
-          "DA_Leona19",
-          "DA_Yasuo19",
-          "DA_Akali_TrueDamage19"
-        ],
-        [
-          "DA_Ziggs19",
-          "DA_Ashe19",
-          "DA_Taric19",
-          "DA_Syndra19",
-          "DA_Annie19",
-          "DA_Bard19",
-          "DA_Zac19"
-        ],
-        [
-          "DA_Annie19",
-          "DA_Elise19",
-          "DA_Aurora19",
-          "DA_Tibbers19",
-          "DA_Jinx19",
-          "DA_Gwen19",
-          "DA_Shyvana19",
-          "DA_MissFortune19",
-          "DA_Leona19"
         ]
       ],
       "recent": [
+        3,
+        8,
+        3,
+        2,
         1,
         2,
         4,
         4,
         1,
-        6,
-        5,
-        5,
-        3
+        6
       ],
       "noSet19Ranked": false,
-      "memo": "19시즌 랭크 게임 기준 (최근 9판 집계)",
+      "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
       "fetchedOk": true
     },
     {
