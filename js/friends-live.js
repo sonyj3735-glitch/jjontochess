@@ -1,6 +1,6 @@
-/* Riot API 자동 갱신 데이터 (2026. 12. 26. 오전 12:37:11 KST) */
+/* Riot API 자동 갱신 데이터 (2026. 12. 26. 오전 1:16:12 KST) */
 window.TFT_LIVE_FRIENDS = {
-  "updatedAt": "2026. 12. 26. 오전 12:37:11 KST",
+  "updatedAt": "2026. 12. 26. 오전 1:16:12 KST",
   "source": "riot_api",
   "friends": [
     {
@@ -1273,10 +1273,10 @@ window.TFT_LIVE_FRIENDS = {
       "tag": "KR1",
       "tier": "SILVER",
       "division": "I",
-      "lp": 8,
-      "games": 13,
+      "lp": 0,
+      "games": 14,
       "wins": 9,
-      "losses": 4,
+      "losses": 5,
       "top4Rate": 80,
       "winRate": 20,
       "avgPlace": 3.4,
@@ -1288,66 +1288,81 @@ window.TFT_LIVE_FRIENDS = {
       ],
       "lastUnits": [
         {
-          "name": "DA_Lucian19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Annie19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Braum19",
-          "stars": 2,
+          "name": "DA_Ziggs19",
+          "stars": 3,
           "items": [
-            "DA_Evenshroud"
-          ]
-        },
-        {
-          "name": "DA_Galio19",
-          "stars": 2,
-          "items": []
-        },
-        {
-          "name": "DA_Jinx19",
-          "stars": 2,
-          "items": [
-            "DA_InfinityEdge",
             "DA_GuinsoosRageblade",
-            "DA_GiantSlayer"
+            "DA_GuinsoosRageblade",
+            "DA_StrikersFlail"
           ]
         },
         {
-          "name": "DA_Yuumi19",
-          "stars": 2,
+          "name": "DA_Kobuko19",
+          "stars": 3,
           "items": [
-            "DA_BlueBuff",
-            "DA_JeweledGauntlet",
-            "DA_VoidStaff"
-          ]
-        },
-        {
-          "name": "DA_Shyvana19",
-          "stars": 2,
-          "items": [
-            "DA_ProtectorsVow",
+            "DA_SpiritVisage",
             "DA_GargoyleStoneplate",
-            "DA_SunfireCape"
+            "DA_GargoyleStoneplate"
           ]
         },
         {
-          "name": "DA_Mel19",
+          "name": "DA_Seraphine19_Indie",
+          "stars": 3,
+          "items": [
+            "DA_RedBuff",
+            "DA_VoidStaff",
+            "DA_JeweledGauntlet"
+          ]
+        },
+        {
+          "name": "DA_Lulu19",
+          "stars": 3,
+          "items": [
+            "DA_StrikersFlail"
+          ]
+        },
+        {
+          "name": "DA_Tristana19",
+          "stars": 3,
+          "items": []
+        },
+        {
+          "name": "DA_Swain19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Smeech19",
+          "name": "DA_Garen19",
+          "stars": 2,
+          "items": []
+        },
+        {
+          "name": "DA_Teemo19",
+          "stars": 1,
+          "items": [
+            "DA_JeweledGauntlet",
+            "DA_BlueBuff",
+            "DA_NashorsTooth"
+          ]
+        },
+        {
+          "name": "DA_Rell19",
           "stars": 1,
           "items": []
         }
       ],
       "recentBoards": [
+        [
+          "DA_Ziggs19",
+          "DA_Kobuko19",
+          "DA_Seraphine19_Indie",
+          "DA_Lulu19",
+          "DA_Tristana19",
+          "DA_Garen19",
+          "DA_Swain19",
+          "DA_Teemo19",
+          "DA_Rell19"
+        ],
         [
           "DA_Lucian19",
           "DA_Annie19",
@@ -1445,18 +1460,10 @@ window.TFT_LIVE_FRIENDS = {
           "DA_Yuumi19",
           "DA_Mel19",
           "DA_Rell19"
-        ],
-        [
-          "DA_Illaoi19",
-          "DA_Sett19",
-          "DA_Draven19",
-          "DA_Galio19",
-          "DA_Braum19",
-          "DA_Kaisa19",
-          "DA_Shyvana19"
         ]
       ],
       "recent": [
+        6,
         3,
         8,
         3,
@@ -1465,8 +1472,7 @@ window.TFT_LIVE_FRIENDS = {
         2,
         4,
         4,
-        1,
-        6
+        1
       ],
       "noSet19Ranked": false,
       "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
