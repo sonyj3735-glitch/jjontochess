@@ -1,6 +1,6 @@
-/* Riot API 자동 갱신 데이터 (2026. 12. 26. 오전 8:09:43 KST) */
+/* Riot API 자동 갱신 데이터 (2026. 12. 26. 오전 8:44:33 KST) */
 window.TFT_LIVE_FRIENDS = {
-  "updatedAt": "2026. 12. 26. 오전 8:09:43 KST",
+  "updatedAt": "2026. 12. 26. 오전 8:44:33 KST",
   "source": "riot_api",
   "friends": [
     {
