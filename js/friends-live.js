@@ -1,6 +1,6 @@
-/* Riot API 자동 갱신 데이터 (2026. 12. 26. 오후 4:36:36 KST) */
+/* Riot API 자동 갱신 데이터 (2026. 12. 26. 오후 5:31:40 KST) */
 window.TFT_LIVE_FRIENDS = {
-  "updatedAt": "2026. 12. 26. 오후 4:36:36 KST",
+  "updatedAt": "2026. 12. 26. 오후 5:31:40 KST",
   "source": "riot_api",
   "friends": [
     {
@@ -1273,9 +1273,9 @@ window.TFT_LIVE_FRIENDS = {
       "tag": "KR1",
       "tier": "SILVER",
       "division": "I",
-      "lp": 20,
-      "games": 16,
-      "wins": 10,
+      "lp": 32,
+      "games": 17,
+      "wins": 11,
       "losses": 6,
       "top4Rate": 70,
       "winRate": 10,
@@ -1283,71 +1283,81 @@ window.TFT_LIVE_FRIENDS = {
       "favoriteComp": "Frontman",
       "mainItems": [
         "DA_GargoyleStoneplate",
-        "DA_GuinsoosRageblade",
-        "DA_InfinityEdge"
+        "DA_JeweledGauntlet",
+        "DA_GuinsoosRageblade"
       ],
       "lastUnits": [
         {
-          "name": "DA_Elise19",
+          "name": "DA_Olaf19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Annie19",
+          "name": "DA_Swain19",
           "stars": 2,
           "items": []
         },
         {
-          "name": "DA_Jinx19",
+          "name": "DA_Galio19",
           "stars": 2,
           "items": [
+            "DA_DemonVision19_Emblem"
+          ]
+        },
+        {
+          "name": "DA_Bard19",
+          "stars": 1,
+          "items": [
+            "DA_RedBuff"
+          ]
+        },
+        {
+          "name": "DA_Kayle19",
+          "stars": 2,
+          "items": [
+            "DA_Mosher19_Emblem",
             "DA_GuinsoosRageblade",
-            "DA_StrikersFlail",
-            "DA_InfinityEdge"
+            "DA_JeweledGauntlet"
           ]
         },
         {
-          "name": "DA_Shyvana19",
+          "name": "DA_Yorick19",
           "stars": 2,
           "items": [
-            "DA_GargoyleStoneplate",
-            "DA_Crownguard",
-            "DA_SpiritVisage"
+            "DA_WarmogsArmor",
+            "DA_SpiritVisage",
+            "DA_GargoyleStoneplate"
           ]
         },
         {
-          "name": "DA_Leona19",
-          "stars": 2,
-          "items": [
-            "DA_IonicSpark19_Emblem",
-            "DA_SunfireCape"
-          ]
-        },
-        {
-          "name": "DA_Aurora19",
-          "stars": 2,
-          "items": [
-            "DA_SpearOfShojin",
-            "DA_GiantSlayer"
-          ]
-        },
-        {
-          "name": "DA_Gwen19",
+          "name": "DA_Locke19",
           "stars": 1,
-          "items": []
+          "items": [
+            "DA_Mosher19_Emblem",
+            "DA_JeweledGauntlet"
+          ]
         },
         {
-          "name": "DA_DrMundo19",
-          "stars": 1,
-          "items": []
-        },
-        {
-          "name": "DA_MissFortune19",
+          "name": "DA_Mel19",
           "stars": 2,
-          "items": []
+          "items": [
+            "DA_GiantSlayer",
+            "DA_JeweledGauntlet",
+            "DA_SpearOfShojin"
+          ]
         }
       ],
       "recentBoards": [
+        [
+          "DA_Swain19",
+          "DA_Olaf19",
+          "DA_Kayle19",
+          "DA_Galio19",
+          "DA_Bard19",
+          "DA_Yorick19",
+          "DA_Locke19",
+          "DA_Mel19"
+        ],
         [
           "DA_Elise19",
           "DA_Annie19",
@@ -1441,21 +1451,10 @@ window.TFT_LIVE_FRIENDS = {
           "DA_Taric19",
           "DA_TwistedFate19",
           "DA_Rakan19"
-        ],
-        [
-          "DA_Sett19",
-          "DA_Leona19",
-          "DA_Ezreal19",
-          "DA_Kayn19",
-          "DA_Alune19",
-          "DA_Yone19",
-          "DA_Aphelios19",
-          "DA_TwistedFate19",
-          "DA_DrMundo19",
-          "DA_KSante19"
         ]
       ],
       "recent": [
+        4,
         3,
         8,
         6,
@@ -1464,8 +1463,7 @@ window.TFT_LIVE_FRIENDS = {
         3,
         2,
         1,
-        2,
-        4
+        2
       ],
       "noSet19Ranked": false,
       "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
