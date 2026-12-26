@@ -1,6 +1,6 @@
-/* Riot API 자동 갱신 데이터 (2026. 12. 26. 오후 7:09:14 KST) */
+/* Riot API 자동 갱신 데이터 (2026. 12. 26. 오후 7:45:28 KST) */
 window.TFT_LIVE_FRIENDS = {
-  "updatedAt": "2026. 12. 26. 오후 7:09:14 KST",
+  "updatedAt": "2026. 12. 26. 오후 7:45:28 KST",
   "source": "riot_api",
   "friends": [
     {
@@ -1271,15 +1271,15 @@ window.TFT_LIVE_FRIENDS = {
       "name": "몰라그냥해쫌",
       "riotId": "몰라그냥해쫌",
       "tag": "KR1",
-      "tier": "SILVER",
-      "division": "I",
-      "lp": 32,
-      "games": 17,
-      "wins": 11,
+      "tier": "GOLD",
+      "division": "IV",
+      "lp": 20,
+      "games": 18,
+      "wins": 12,
       "losses": 6,
       "top4Rate": 70,
-      "winRate": 10,
-      "avgPlace": 4,
+      "winRate": 20,
+      "avgPlace": 3.9,
       "favoriteComp": "Frontman",
       "mainItems": [
         "DA_GargoyleStoneplate",
@@ -1288,66 +1288,84 @@ window.TFT_LIVE_FRIENDS = {
       ],
       "lastUnits": [
         {
-          "name": "DA_Olaf19",
+          "name": "DA_Elise19",
           "stars": 2,
           "items": []
+        },
+        {
+          "name": "DA_Briar19",
+          "stars": 3,
+          "items": [
+            "DA_Frontman19_Emblem",
+            "DA_IonicSpark",
+            "DA_SteadfastHeart"
+          ]
         },
         {
           "name": "DA_Swain19",
-          "stars": 2,
+          "stars": 1,
           "items": []
         },
         {
-          "name": "DA_Galio19",
+          "name": "DA_Jinx19",
           "stars": 2,
           "items": [
-            "DA_DemonVision19_Emblem"
-          ]
-        },
-        {
-          "name": "DA_Bard19",
-          "stars": 1,
-          "items": [
-            "DA_RedBuff"
-          ]
-        },
-        {
-          "name": "DA_Kayle19",
-          "stars": 2,
-          "items": [
-            "DA_Mosher19_Emblem",
+            "DA_InfinityEdge",
             "DA_GuinsoosRageblade",
-            "DA_JeweledGauntlet"
+            "DA_LastWhisper"
           ]
         },
         {
-          "name": "DA_Yorick19",
+          "name": "DA_Shyvana19",
           "stars": 2,
           "items": [
-            "DA_WarmogsArmor",
-            "DA_SpiritVisage",
+            "DA_GargoyleStoneplate",
+            "DA_GargoyleStoneplate",
             "DA_GargoyleStoneplate"
           ]
         },
         {
-          "name": "DA_Locke19",
-          "stars": 1,
+          "name": "DA_Aurora19",
+          "stars": 2,
           "items": [
-            "DA_Mosher19_Emblem",
+            "DA_BlueBuff",
+            "DA_Morellonomicon",
+            "DA_Component_RecurveBow"
+          ]
+        },
+        {
+          "name": "DA_Gwen19",
+          "stars": 2,
+          "items": [
+            "DA_Crownguard",
             "DA_JeweledGauntlet"
           ]
         },
         {
-          "name": "DA_Mel19",
+          "name": "DA_MissFortune19",
           "stars": 2,
           "items": [
-            "DA_GiantSlayer",
-            "DA_JeweledGauntlet",
-            "DA_SpearOfShojin"
+            "DA_IonicSpark19_Emblem"
           ]
+        },
+        {
+          "name": "DA_Rakan19",
+          "stars": 2,
+          "items": []
         }
       ],
       "recentBoards": [
+        [
+          "DA_Briar19",
+          "DA_Elise19",
+          "DA_Swain19",
+          "DA_Jinx19",
+          "DA_Shyvana19",
+          "DA_Gwen19",
+          "DA_Aurora19",
+          "DA_MissFortune19",
+          "DA_Rakan19"
+        ],
         [
           "DA_Swain19",
           "DA_Olaf19",
@@ -1440,20 +1458,10 @@ window.TFT_LIVE_FRIENDS = {
           "DA_KSante19",
           "DA_Aurora19",
           "DA_Graves19"
-        ],
-        [
-          "DA_Olaf19",
-          "DA_Vayne19",
-          "DA_Pyke19",
-          "DA_Yorick19",
-          "DA_Zac19",
-          "DA_Graves19",
-          "DA_Taric19",
-          "DA_TwistedFate19",
-          "DA_Rakan19"
         ]
       ],
       "recent": [
+        1,
         4,
         3,
         8,
@@ -1462,8 +1470,7 @@ window.TFT_LIVE_FRIENDS = {
         8,
         3,
         2,
-        1,
-        2
+        1
       ],
       "noSet19Ranked": false,
       "memo": "19시즌 랭크 게임 기준 (최근 10판 집계)",
